@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SkyBlur HD — 10 Multi-Level Neon Games & Wallet Hub</title>
-  <!-- Pro Inline SVG Favicon (No 404 Error on GitHub Pages) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237dd3fc'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23041b33'/%3E%3Cpath d='M36 10L16 36h14l-4 18 22-28H34z' fill='url(%23g)'/%3E%3C/svg%3E" />
+  <title>SkyBlur HD — 14 Multi-Level Neon Games & Ludo Hub</title>
+  <!-- HD Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='50%25' stop-color='%237dd3fc'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23041b33'/%3E%3Cpath d='M32 6L54 17V34C54 46 44 55 32 58C20 55 10 46 10 34V17L32 6Z' fill='%2307325a' stroke='%2338bdf8' stroke-width='2.5'/%3E%3Cpath d='M36 13L18 35H30L26 51L46 28H33L36 13Z' fill='url(%23g)'/%3E%3C/svg%3E" />
   <style>
     :root {
       --sky-deep: #041b33;
@@ -80,17 +80,17 @@
 
     header {
       position: sticky;
-      top: 14px;
+      top: 12px;
       z-index: 50;
       max-width: 1400px;
-      margin: 14px auto 0;
-      padding: 14px 24px;
+      margin: 12px auto 0;
+      padding: 12px 22px;
       border-radius: 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
     }
 
     .brand {
@@ -101,14 +101,14 @@
     }
 
     .brand-logo {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #0ea5e9, #0369a1);
-      border: 1px solid rgba(186, 230, 253, 0.45);
+      width: 50px;
+      height: 50px;
+      border-radius: 15px;
+      background: linear-gradient(145deg, #0ea5e9, #0369a1 60%, #041b33);
+      border: 1.5px solid rgba(186, 230, 253, 0.6);
       display: grid;
       place-items: center;
-      box-shadow: 0 0 22px rgba(56, 189, 248, 0.65);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.7), inset 0 2px 4px rgba(255, 255, 255, 0.35);
       flex-shrink: 0;
     }
 
@@ -132,14 +132,14 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .wallet-pill {
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 8px 16px;
+      padding: 7px 14px;
       border-radius: 14px;
       background: rgba(4, 27, 51, 0.55);
       border: 1px solid rgba(125, 211, 252, 0.45);
@@ -153,7 +153,7 @@
     }
 
     .wallet-label {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--text-muted);
       display: block;
     }
@@ -168,7 +168,7 @@
     button:active { transform: scale(0.96); }
 
     .btn-primary {
-      padding: 10px 20px;
+      padding: 10px 18px;
       border-radius: 12px;
       color: #031528;
       background: linear-gradient(135deg, #7dd3fc, #38bdf8);
@@ -180,7 +180,7 @@
     }
 
     .btn-glass {
-      padding: 10px 16px;
+      padding: 10px 15px;
       border-radius: 12px;
       color: var(--text-main);
       background: rgba(255, 255, 255, 0.12);
@@ -189,15 +189,35 @@
     }
     .btn-glass:hover { background: rgba(56, 189, 248, 0.28); }
 
+    .btn-apk-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-decoration: none;
+      background: linear-gradient(135deg, #10b981, #0ea5e9);
+      border: 1px solid rgba(167, 243, 208, 0.55);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.4);
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
+    }
+    .btn-apk-header:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.65);
+    }
+
     main {
       max-width: 1400px;
-      margin: 24px auto 90px;
+      margin: 22px auto 110px;
       padding: 0 18px;
     }
 
     .hero {
       border-radius: 26px;
-      padding: 32px;
+      padding: 30px;
       margin-bottom: 28px;
       display: grid;
       grid-template-columns: 1.5fr 1fr;
@@ -220,7 +240,7 @@
     }
 
     .hero h2 {
-      font-size: clamp(1.7rem, 3vw, 2.5rem);
+      font-size: clamp(1.65rem, 3vw, 2.45rem);
       line-height: 1.15;
       margin-bottom: 10px;
     }
@@ -230,6 +250,45 @@
       line-height: 1.6;
       max-width: 650px;
     }
+
+    /* Play-Store-Style APK Install Bar inside Hero */
+    .apk-hero-bar {
+      margin-top: 18px;
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      border-radius: 18px;
+      background: rgba(4, 27, 51, 0.6);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      box-shadow: 0 10px 28px rgba(2, 18, 38, 0.45);
+    }
+
+    .apk-install-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 22px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #22c55e, #0ea5e9);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(34, 197, 94, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .apk-install-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(34, 197, 94, 0.65);
+    }
+    .apk-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+    .apk-meta strong { color: #6ee7b7; display: block; }
 
     .hero-stats {
       display: grid;
@@ -317,8 +376,8 @@
 
     .card-preview {
       position: relative;
-      height: 165px;
-      background: radial-gradient(circle at 30% 20%, rgba(56, 189, 248, 0.35), rgba(3, 21, 40, 0.94));
+      height: 175px;
+      background: radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.42), rgba(4, 24, 48, 0.96) 78%);
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -327,22 +386,42 @@
 
     .preview-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 
+    /* Ultra HD High-Graphic Icon Container */
     .pro-game-logo {
       position: relative;
       z-index: 2;
-      width: 92px;
-      height: 92px;
-      border-radius: 22px;
-      background: rgba(4, 27, 51, 0.65);
-      border: 1px solid rgba(125, 211, 252, 0.45);
-      backdrop-filter: blur(10px);
+      width: 106px;
+      height: 106px;
+      border-radius: 26px;
+      background: linear-gradient(155deg, rgba(14, 165, 233, 0.34), rgba(3, 21, 40, 0.9) 70%);
+      border: 1.5px solid rgba(186, 230, 253, 0.55);
+      backdrop-filter: blur(12px);
       display: grid;
       place-items: center;
-      box-shadow: 0 10px 28px rgba(2, 18, 38, 0.65), 0 0 24px rgba(56, 189, 248, 0.35);
-      transition: transform 0.25s ease;
+      box-shadow:
+        0 14px 32px rgba(2, 14, 32, 0.78),
+        0 0 28px rgba(56, 189, 248, 0.42),
+        inset 0 2px 6px rgba(255, 255, 255, 0.28);
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+      overflow: hidden;
+    }
+    .pro-game-logo::after {
+      content: '';
+      position: absolute;
+      top: -45%;
+      left: -30%;
+      width: 160%;
+      height: 85%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.22), rgba(255,255,255,0));
+      transform: rotate(-16deg);
+      pointer-events: none;
     }
     .game-card:hover .pro-game-logo {
-      transform: scale(1.08) translateY(-2px);
+      transform: scale(1.09) translateY(-3px);
+      box-shadow:
+        0 18px 38px rgba(2, 14, 32, 0.85),
+        0 0 38px rgba(125, 211, 252, 0.65),
+        inset 0 2px 8px rgba(255, 255, 255, 0.4);
     }
 
     .card-badge-lvl {
@@ -353,7 +432,7 @@
       border-radius: 999px;
       font-size: 0.75rem;
       font-weight: 800;
-      background: rgba(3, 21, 40, 0.75);
+      background: rgba(3, 21, 40, 0.78);
       backdrop-filter: blur(8px);
       border: 1px solid rgba(125, 211, 252, 0.45);
       color: #7dd3fc;
@@ -367,7 +446,7 @@
       border-radius: 999px;
       font-size: 0.75rem;
       font-weight: 800;
-      background: rgba(6, 78, 59, 0.78);
+      background: rgba(6, 78, 59, 0.82);
       backdrop-filter: blur(8px);
       border: 1px solid rgba(52, 211, 153, 0.55);
       color: #6ee7b7;
@@ -566,52 +645,53 @@
       font-size: 0.83rem;
     }
 
-    /* Floating APK Download Corner Button */
+    /* Elevated SkyBlur Floating APK Download Corner Button */
     .apk-float-btn {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
+      bottom: 88px;
+      right: 22px;
       z-index: 95;
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background: linear-gradient(135deg, #16a34a, #0ea5e9);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.95), rgba(14, 165, 233, 0.95));
       color: #ffffff;
-      padding: 11px 18px;
+      padding: 12px 20px;
       border-radius: 50px;
-      border: 1px solid rgba(186, 230, 253, 0.55);
+      border: 1.5px solid rgba(186, 230, 253, 0.7);
       text-decoration: none;
       font-size: 14px;
       font-weight: 800;
-      box-shadow: 0 8px 25px rgba(2, 18, 38, 0.55), 0 0 18px rgba(22, 163, 74, 0.45);
-      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 28px rgba(2, 18, 38, 0.65), 0 0 22px rgba(16, 185, 129, 0.5);
+      backdrop-filter: blur(14px);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     .apk-float-btn:hover {
-      transform: translateY(-3px) scale(1.03);
-      box-shadow: 0 12px 30px rgba(2, 18, 38, 0.7), 0 0 24px rgba(56, 189, 248, 0.65);
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 14px 34px rgba(2, 18, 38, 0.75), 0 0 28px rgba(56, 189, 248, 0.75);
     }
     .apk-float-btn small {
       display: block;
       font-size: 10px;
       font-weight: 600;
-      opacity: 0.9;
-      line-height: 1;
+      opacity: 0.92;
+      line-height: 1.1;
     }
 
+    /* Toast positioned below header so it never overlaps APK buttons */
     .toast {
       position: fixed;
-      bottom: 84px;
-      right: 20px;
+      top: 92px;
+      right: 22px;
       z-index: 200;
       padding: 13px 20px;
       border-radius: 14px;
-      background: rgba(6, 78, 59, 0.94);
+      background: rgba(6, 78, 59, 0.95);
       border: 1px solid #34d399;
       color: #ecfdf5;
       font-weight: 700;
       backdrop-filter: blur(12px);
-      transform: translateY(100px);
+      transform: translateY(-30px);
       opacity: 0;
       pointer-events: none;
       transition: all 0.3s ease;
@@ -624,15 +704,17 @@
 
     @media (max-width: 600px) {
       .apk-float-btn {
-        bottom: 14px;
+        bottom: 74px;
         right: 14px;
-        padding: 9px 14px;
+        padding: 10px 15px;
         font-size: 13px;
       }
       .toast {
-        bottom: 72px;
+        top: 84px;
         right: 14px;
+        left: 14px;
         font-size: 13px;
+        text-align: center;
       }
     }
   </style>
@@ -649,21 +731,25 @@
   <header class="glass">
     <div class="brand" onclick="exitToHub()">
       <div class="brand-logo" aria-label="SkyBlur HD Arcade Logo">
-        <svg width="30" height="30" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="brandBolt" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+            <linearGradient id="hdShield" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#031528" stop-opacity="0.9"/>
+            </linearGradient>
+            <linearGradient id="hdBolt" x1="16" y1="10" x2="48" y2="54" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stop-color="#ffffff"/>
-              <stop offset="55%" stop-color="#bae6fd"/>
+              <stop offset="50%" stop-color="#bae6fd"/>
               <stop offset="100%" stop-color="#38bdf8"/>
             </linearGradient>
           </defs>
-          <path d="M32 4L56 16V34C56 47.5 45.6 56.8 32 60C18.4 56.8 8 47.5 8 34V16L32 4Z" fill="rgba(4,27,51,0.55)" stroke="#7dd3fc" stroke-width="2.5"/>
-          <path d="M36 13L19 35H31L27 51L45 28H33L36 13Z" fill="url(#brandBolt)"/>
+          <path d="M32 4L56 16V34C56 47.5 45.6 56.8 32 60C18.4 56.8 8 47.5 8 34V16L32 4Z" fill="url(#hdShield)" stroke="#bae6fd" stroke-width="2.5"/>
+          <path d="M36 12L18 35H30.5L26.5 52L46 28H33.5L36 12Z" fill="url(#hdBolt)"/>
         </svg>
       </div>
       <div>
         <h1>SkyBlur HD Arcade</h1>
-        <span>10 Multi-Level Full HD Games</span>
+        <span>14 Multi-Level Full HD Games</span>
       </div>
     </div>
 
@@ -675,6 +761,17 @@
         </div>
         <button class="btn-primary" onclick="openWithdrawModal()">Withdraw</button>
       </div>
+      <a
+        href="./downloads/SkyBlur-HD-Arcade.apk"
+        download="SkyBlur-HD-Arcade.apk"
+        type="application/vnd.android.package-archive"
+        class="btn-apk-header"
+        onclick="handleApkDownload()"
+        title="Direct Chrome APK Download"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24c-1.39-.59-2.92-.91-4.47-.91s-3.08.32-4.47.91L5.65 5.67c-.19-.29-.58-.38-.87-.2-.28.18-.37.54-.22.83L6.4 9.48C3.3 11.25 1.28 14.44 1 18h22c-.28-3.56-2.3-6.75-5.4-8.52zM7 15.25c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25zm10 0c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z"/></svg>
+        <span>Get APK</span>
+      </a>
       <button class="btn-glass" id="sound-toggle-btn" onclick="toggleSound()">🔊 SFX: ON</button>
     </div>
   </header>
@@ -683,12 +780,30 @@
     <section id="hub-view">
       <div class="hero glass">
         <div>
-          <div class="hero-badge">✨ FULL HD 1920×1080 CANVAS • SKY BLUR GLASS UI</div>
-          <h2>Play 10 Dynamic Games. Clear Levels. Earn $0.08 Per Level!</h2>
+          <div class="hero-badge">✨ FULL HD 1920×1080 CANVAS • LUDO &amp; ARCADE HUB</div>
+          <h2>Play 14 Dynamic HD Games &amp; Ludo. Earn $0.08 Per Level!</h2>
           <p>
             Every game features escalating multi-level gameplay with 60FPS neon sky-blue graphics and synthesized audio.
-            Clear any level across all 10 games to earn <strong>+$0.08</strong>, with up to a <strong>$10.00 max withdrawal limit</strong> per request.
+            Clear any level across all 14 games (including Neon Ludo, Air Hockey, Turbo Racer &amp; Blade Slicer) to earn <strong>+$0.08</strong>!
           </p>
+
+          <!-- Play Store Style Direct APK Download Card -->
+          <div class="apk-hero-bar">
+            <a
+              href="./downloads/SkyBlur-HD-Arcade.apk"
+              download="SkyBlur-HD-Arcade.apk"
+              type="application/vnd.android.package-archive"
+              class="apk-install-btn"
+              onclick="handleApkDownload()"
+            >
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+              <span>Download Android APK</span>
+            </a>
+            <div class="apk-meta">
+              <strong>✓ Chrome Direct Download • All Android Phones</strong>
+              <span>SkyBlur HD Arcade v2.0 • 14 Games + Ludo</span>
+            </div>
+          </div>
         </div>
 
         <div class="hero-stats">
@@ -713,7 +828,7 @@
       </div>
 
       <div class="section-title">
-        <h3>🎮 All 10 Full HD Multi-Level Games</h3>
+        <h3>🎮 All 14 Full HD Multi-Level Games (With Ludo)</h3>
         <span style="color: var(--text-muted); font-size: 0.9rem;">Click any game to launch in Full HD 16:9 Stage</span>
       </div>
 
@@ -723,7 +838,7 @@
     <section id="game-stage-view">
       <div class="stage-topbar glass">
         <div class="stage-info">
-          <button class="btn-glass" onclick="exitToHub()">← Back to 10 Games</button>
+          <button class="btn-glass" onclick="exitToHub()">← Back to 14 Games</button>
           <h3 id="stage-game-title" style="font-size: 1.2rem;">Game Title</h3>
           <span class="stage-pill" id="stage-level-pill">Level 1</span>
           <span class="stage-pill" id="stage-objective-pill" style="color: #7dd3fc;">Objective: 0 / 10</span>
@@ -770,7 +885,7 @@
     <div class="modal-box">
       <div class="modal-header">
         <div>
-          <h3 style="font-size: 1.35rem;">💳 Wallet & Withdrawal</h3>
+          <h3 style="font-size: 1.35rem;">💳 Wallet &amp; Withdrawal</h3>
           <span style="font-size: 0.8rem; color: var(--sky-cyan);">Max Withdrawal Limit: $10.00 per request</span>
         </div>
         <button class="btn-glass" onclick="closeWithdrawModal()">✕</button>
@@ -829,10 +944,11 @@
     </div>
   </div>
 
-  <!-- APK Download Floating Corner Button -->
+  <!-- Elevated Floating Corner APK Download Button -->
   <a
     href="./downloads/SkyBlur-HD-Arcade.apk"
     download="SkyBlur-HD-Arcade.apk"
+    type="application/vnd.android.package-archive"
     class="apk-float-btn"
     title="Download SkyBlur HD Android App (APK)"
     onclick="handleApkDownload()"
@@ -842,7 +958,7 @@
     </svg>
     <div>
       <span>Download APK</span>
-      <small>Android App</small>
+      <small>Direct Chrome Install</small>
     </div>
   </a>
 
@@ -855,6 +971,7 @@
     const STORAGE_KEY = 'skyblur_hd_arcade_v1';
     const REWARD_PER_LEVEL = 0.08;
     const MAX_WITHDRAW_LIMIT = 10.00;
+    const TOTAL_GAMES = 14;
 
     let appState = loadState();
     let soundEnabled = true;
@@ -865,13 +982,16 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.levels) && parsed.levels.length === 10) return parsed;
+          if (parsed && Array.isArray(parsed.levels)) {
+            while (parsed.levels.length < TOTAL_GAMES) parsed.levels.push(1);
+            return parsed;
+          }
         }
       } catch (e) {}
       return {
         balance: 0,
         totalCleared: 0,
-        levels: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+        levels: Array(TOTAL_GAMES).fill(1),
         withdrawals: []
       };
     }
@@ -918,13 +1038,13 @@
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2800);
+      setTimeout(() => t.classList.remove('show'), 3200);
     }
 
     function handleApkDownload() {
       playTone(660, 0.09, 'triangle', 0.14);
       setTimeout(() => playTone(880, 0.12, 'triangle', 0.12), 80);
-      showToast('📲 Downloading SkyBlur HD Arcade APK...');
+      showToast('📲 Downloading SkyBlur HD APK in Chrome... Tap Open to Install!');
     }
 
     /* ============================================================
@@ -969,7 +1089,7 @@
     })();
 
     /* ============================================================
-       3. GAME METADATA & PROFESSIONAL CUSTOM SVG LOGOS
+       3. 14 GAMES METADATA & HIGH-GRAPHIC HD VECTOR SVG LOGOS
     ============================================================ */
     const GAMES = [
       { id: 0, title: 'Sky Neon Breaker', genre: 'Arcade Brick', icon: '🧱', desc: 'Smash glowing sky-blue crystal walls with plasma energy balls across multi-pattern levels.', hint: 'Move Mouse or Left/Right Arrow keys to bounce the plasma ball.' },
@@ -981,82 +1101,167 @@
       { id: 6, title: 'Pulse Memory Matrix', genre: 'Brain Synth', icon: '🟦', desc: 'Watch and repeat holographic sky-blue light sequences with musical synth tones.', hint: 'Click or tap the glowing holographic pads in exact sequence.' },
       { id: 7, title: 'Sky Runner Dash', genre: 'Cyber Runner', icon: '⚡', desc: 'Sprint & double-jump across illuminated skyline obstacles to reach each level portal.', hint: 'Space, Up Arrow, Click, or Tap to Jump & Double-Jump.' },
       { id: 8, title: 'Astro Asteroid Blast', genre: 'Space Turret', icon: '☄️', desc: 'Aim 360° plasma cannons and shatter incoming sky-meteors before shields deplete.', hint: 'Aim with Mouse & Click/Hold (or Space) to shoot. WASD/Arrows move turret.' },
-      { id: 9, title: 'Bubble Sky Pop', genre: 'Precision Pop', icon: '🫧', desc: 'Pop kinetic neon sky bubbles for target points before time hits zero. Avoid red mines!', hint: 'Click or Tap floating blue/gold bubbles quickly!' }
+      { id: 9, title: 'Bubble Sky Pop', genre: 'Precision Pop', icon: '🫧', desc: 'Pop kinetic neon sky bubbles for target points before time hits zero. Avoid red mines!', hint: 'Click or Tap floating blue/gold bubbles quickly!' },
+      { id: 10, title: 'Sky Neon Ludo', genre: 'Board Classic', icon: '🎲', desc: 'Roll the 3D neon dice, capture rival tokens, use safe stars & race your tokens to Home!', hint: 'Click the Dice (or press Space) to roll, then click a glowing Blue token to move!' },
+      { id: 11, title: 'Cyber Air Hockey', genre: 'Arcade Sports', icon: '🏒', desc: 'Defend your neon goal and smash supersonic pucks past smart AI strikers in 60FPS!', hint: 'Move your Blue Striker with Mouse / Touch or Arrow Keys / WASD.' },
+      { id: 12, title: 'Turbo Sky Racer', genre: 'Highway Drift', icon: '🏎️', desc: 'Weave through 4-lane cyber traffic at high speed, grab nitro boosts & reach the finish!', hint: 'Left/Right Arrow keys, A/D, or tap/drag lanes to steer your Turbo Car.' },
+      { id: 13, title: 'Sky Blade Slicer', genre: 'Action Swipe', icon: '⚔️', desc: 'Slice airborne neon crystals and golden stars in mid-air while dodging explosive mines!', hint: 'Hold Click & Drag (or Swipe on phone) across crystals to slice them!' }
     ];
 
     function getGameLogoSVG(id) {
       switch (id) {
-        case 0: // Sky Neon Breaker
-          return `<svg width="62" height="62" viewBox="0 0 64 64" fill="none">
-            <rect x="8" y="10" width="22" height="9" rx="3" fill="#38bdf8"/>
-            <rect x="34" y="10" width="22" height="9" rx="3" fill="#7dd3fc"/>
-            <rect x="8" y="23" width="14" height="9" rx="3" fill="#0ea5e9"/>
-            <rect x="26" y="23" width="30" height="9" rx="3" fill="#bae6fd"/>
-            <circle cx="32" cy="40" r="5" fill="#fbbf24"/>
-            <rect x="14" y="50" width="36" height="7" rx="3.5" fill="#e0f2fe"/>
+        case 0: // Sky Neon Breaker HD
+          return `<svg width="76" height="76" viewBox="0 0 80 80" fill="none">
+            <defs>
+              <linearGradient id="g0a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e0f2fe"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
+              <radialGradient id="g0b" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#ffffff"/><stop offset="50%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#ea580c"/></radialGradient>
+            </defs>
+            <rect x="10" y="12" width="27" height="11" rx="3.5" fill="url(#g0a)" stroke="#bae6fd" stroke-width="1.2"/>
+            <rect x="43" y="12" width="27" height="11" rx="3.5" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.2"/>
+            <rect x="10" y="27" width="17" height="11" rx="3.5" fill="#0ea5e9" stroke="#7dd3fc" stroke-width="1.2"/>
+            <rect x="32" y="27" width="38" height="11" rx="3.5" fill="url(#g0a)" stroke="#ffffff" stroke-width="1.2"/>
+            <path d="M24 41L36 47" stroke="#fbbf24" stroke-width="2" stroke-dasharray="3 3" opacity="0.7"/>
+            <circle cx="40" cy="49" r="7.5" fill="url(#g0b)"/>
+            <rect x="16" y="62" width="48" height="9" rx="4.5" fill="url(#g0a)" stroke="#ffffff" stroke-width="1.5"/>
           </svg>`;
-        case 1: // Aero Strike X
-          return `<svg width="62" height="62" viewBox="0 0 64 64" fill="none">
-            <path d="M32 7L40 26L56 38V44L39 39L37 51L44 56V59L32 56L20 59V56L27 51L25 39L8 44V38L24 26L32 7Z" fill="#7dd3fc" stroke="#e0f2fe" stroke-width="1.8" stroke-linejoin="round"/>
-            <circle cx="32" cy="24" r="3.5" fill="#041b33"/>
-            <path d="M29 57L32 63L35 57" fill="#fbbf24"/>
+        case 1: // Aero Strike X HD
+          return `<svg width="76" height="76" viewBox="0 0 80 80" fill="none">
+            <defs>
+              <linearGradient id="g1a" x1="40" y1="6" x2="40" y2="68" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff"/><stop offset="50%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#0369a1"/></linearGradient>
+              <linearGradient id="g1b" x1="40" y1="58" x2="40" y2="76" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fde047"/><stop offset="100%" stop-color="#f97316"/></linearGradient>
+            </defs>
+            <path d="M36 62L40 76L44 62H36Z" fill="url(#g1b)"/>
+            <path d="M40 8L49 30L70 46V53L48 47L46 61L55 67V71L40 67L25 71V67L34 61L32 47L10 53V46L31 30L40 8Z" fill="url(#g1a)" stroke="#e0f2fe" stroke-width="1.8" stroke-linejoin="round"/>
+            <ellipse cx="40" cy="29" rx="4.5" ry="9" fill="#041b33" stroke="#bae6fd" stroke-width="1.2"/>
+            <circle cx="24" cy="20" r="2.5" fill="#fb7185"/>
+            <circle cx="56" cy="20" r="2.5" fill="#fb7185"/>
           </svg>`;
         case 2: // Cyber Snake HD
-          return `<svg width="62" height="62" viewBox="0 0 64 64" fill="none">
-            <path d="M14 48H36C44 48 48 44 48 37C48 30 43 27 35 27H24C18 27 14 23 14 17C14 12 19 9 27 9H42" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"/>
-            <circle cx="44" cy="11" r="6" fill="#e0f2fe"/>
-            <circle cx="46" cy="10" r="1.8" fill="#041b33"/>
-            <circle cx="18" cy="48" r="5" fill="#fbbf24"/>
+          return `<svg width="76" height="76" viewBox="0 0 80 80" fill="none">
+            <defs>
+              <linearGradient id="g2a" x1="12" y1="12" x2="68" y2="68" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#bae6fd"/><stop offset="55%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
+              <radialGradient id="g2b" cx="40%" cy="35%" r="60%"><stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#f59e0b"/></radialGradient>
+            </defs>
+            <path d="M16 58H46C56 58 61 53 61 45C61 37 55 34 45 34H29C21 34 17 29 17 22C17 15 23 12 34 12H54" stroke="url(#g2a)" stroke-width="10" stroke-linecap="round"/>
+            <circle cx="56" cy="14" r="8" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2"/>
+            <circle cx="59" cy="12.5" r="2.2" fill="#041b33"/>
+            <path d="M64 14L70 11M64 14L70 17" stroke="#fb7185" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="22" cy="58" r="6.5" fill="url(#g2b)"/>
           </svg>`;
-        case 3: // Sky Flappy Jet
-          return `<svg width="62" height="62" viewBox="0 0 64 64" fill="none">
-            <rect x="44" y="6" width="10" height="18" rx="3" fill="#0ea5e9"/>
-            <rect x="44" y="40" width="10" height="18" rx="3" fill="#0ea5e9"/>
-            <path d="M12 32C12 24 20 20 30 22L40 32L30 42C20 44 12 40 12 32Z" fill="#fbbf24" stroke="#ffffff" stroke-width="2"/>
-            <path d="M8 29L14 32L8 35" stroke="#fb7185" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="29" cy="29" r="2.5" fill="#041b33"/>
+        case 3: // Sky Flappy Jet HD
+          return `<svg width="76" height="76" viewBox="0 0 80 80" fill="none">
+            <defs>
+              <linearGradient id="g3a" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0369a1"/></linearGradient>
+              <linearGradient id="g3b" x1="12" y1="24" x2="50" y2="56" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient>
+            </defs>
+            <rect x="55" y="7" width="13" height="23" rx="4" fill="url(#g3a)" stroke="#bae6fd" stroke-width="1.5"/>
+            <rect x="55" y="50" width="13" height="23" rx="4" fill="url(#g3a)" stroke="#bae6fd" stroke-width="1.5"/>
+            <path d="M8 36L18 40L8 44" stroke="#fb7185" stroke-width="4" stroke-linecap="round"/>
+            <path d="M16 40C16 28 26 24 38 26L50 40L38 54C26 56 16 52 16 40Z" fill="url(#g3b)" stroke="#ffffff" stroke-width="2"/>
+            <circle cx="37" cy="36" r="3.5" fill="#041b33"/>
+            <circle cx="38" cy="35" r="1.2" fill="#ffffff"/>
           </svg>`;
-        case 4: // Orbit Dodge
-          return `<svg width="62" height="62" viewBox="0 0 64 64" fill="none">
-            <ellipse cx="32" cy="32" rx="24" ry="11" transform="rotate(-30 32 32)" stroke="#7dd3fc" stroke-width="2.5"/>
-            <ellipse cx="32" cy="32" rx="24" ry="11" transform="rotate(30 32 32)" stroke="#38bdf8" stroke-width="2.5"/>
-            <path d="M32 19L35.5 28.5L45 32L35.5 35.5L32 45L28.5 35.5L19 32L28.5 28.5L32 19Z" fill="#fbbf24"/>
-            <circle cx="51" cy="21" r="4" fill="#fb7185"/>
-            <circle cx="13" cy="43" r="4" fill="#fb7185"/>
+        case 4: // Orbit Dodge HD
+          return `<svg width="76" height="76" viewBox="0 0 80 80" fill="none">
+            <defs>
+              <radialGradient id="g4a" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffffff"/><stop offset="50%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#d97706"/></radialGradient>
+            </defs>
+            <ellipse cx="40" cy="40" rx="31" ry="13" transform="rotate(-32 40 40)" stroke="#7dd3fc" stroke-width="2.8"/>
+            <ellipse cx="40" cy="40" rx="31" ry="13" transform="rotate(32 40 40)" stroke="#38bdf8" stroke-width="2.8"/>
+            <path d="M40 22L44.8 35.2L58 40L44.8 44.8L40 58L35.2 44.8L22 40L35.2 35.2L40 22Z" fill="url(#g4a)" stroke="#ffffff" stroke-width="1.2"/>
+            <circle cx="64" cy="25" r="5.5" fill="#fb7185" stroke="#ffffff" stroke-width="1.4"/>
+            <circle cx="16" cy="55" r="5.5" fill="#fb7185" stroke="#ffffff" stroke-width="1.4"/>
           </svg>`;
-        case 5: // Crystal Catcher
-          return `<svg width="62" height="62" viewBox="0 0 64 64" fill="none">
-            <path d="M32 7L49 23L32 49L15 23L32 7Z" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2"/>
-            <path d="M32 7L39 23L32 49L25 23L32 7Z" fill="#bae6fd" opacity="0.65"/>
-            <path d="M15 23H49" stroke="#e0f2fe" stroke-width="1.8"/>
-            <rect x="14" y="53" width="36" height="5" rx="2.5" fill="#34d399"/>
+        case 5: // Crystal Catcher HD
+          return `<svg width="76" height="76" viewBox="0 0 80 80" fill="none">
+            <defs>
+              <linearGradient id="g5a" x1="20" y1="8" x2="60" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff"/><stop offset="45%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
+            </defs>
+            <path d="M40 8L61 28L40 59L19 28L40 8Z" fill="url(#g5a)" stroke="#ffffff" stroke-width="2"/>
+            <path d="M40 8L49 28L40 59L31 28L40 8Z" fill="#e0f2fe" opacity="0.55"/>
+            <path d="M19 28H61" stroke="#ffffff" stroke-width="1.8"/>
+            <rect x="16" y="65" width="48" height="7" rx="3.5" fill="#34d399" stroke="#ecfdf5" stroke-width="1.2"/>
           </svg>`;
-        case 6: // Pulse Memory Matrix
-          return `<svg width="62" height="62" viewBox="0 0 64 64" fill="none">
-            <rect x="10" y="10" width="20" height="20" rx="5" fill="#38bdf8"/>
-            <rect x="34" y="10" width="20" height="20" rx="5" fill="rgba(52,211,153,0.35)" stroke="#34d399" stroke-width="2.5"/>
-            <rect x="10" y="34" width="20" height="20" rx="5" fill="rgba(251,191,36,0.35)" stroke="#fbbf24" stroke-width="2.5"/>
-            <rect x="34" y="34" width="20" height="20" rx="5" fill="#a78bfa"/>
+        case 6: // Pulse Memory Matrix HD
+          return `<svg width="76" height="76" viewBox="0 0 80 80" fill="none">
+            <rect x="12" y="12" width="25" height="25" rx="6" fill="#38bdf8" stroke="#ffffff" stroke-width="1.8"/>
+            <rect x="43" y="12" width="25" height="25" rx="6" fill="rgba(52,211,153,0.35)" stroke="#34d399" stroke-width="2.5"/>
+            <rect x="12" y="43" width="25" height="25" rx="6" fill="rgba(251,191,36,0.35)" stroke="#fbbf24" stroke-width="2.5"/>
+            <rect x="43" y="43" width="25" height="25" rx="6" fill="#a78bfa" stroke="#ffffff" stroke-width="1.8"/>
+            <circle cx="24.5" cy="24.5" r="4" fill="#ffffff"/>
+            <circle cx="55.5" cy="55.5" r="4" fill="#ffffff"/>
           </svg>`;
-        case 7: // Sky Runner Dash
-          return `<svg width="62" height="62" viewBox="0 0 64 64" fill="none">
-            <path d="M36 7L17 34H30L25 55L47 26H33L36 7Z" fill="#7dd3fc" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
-            <path d="M10 55H54" stroke="#34d399" stroke-width="3.5" stroke-linecap="round"/>
+        case 7: // Sky Runner Dash HD
+          return `<svg width="76" height="76" viewBox="0 0 80 80" fill="none">
+            <defs>
+              <linearGradient id="g7a" x1="20" y1="8" x2="58" y2="68" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff"/><stop offset="50%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#0ea5e9"/></linearGradient>
+            </defs>
+            <path d="M46 8L21 42H37L31 67L59 32H42L46 8Z" fill="url(#g7a)" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M12 69H68" stroke="#34d399" stroke-width="4" stroke-linecap="round"/>
+            <path d="M14 26H26M10 35H20" stroke="#bae6fd" stroke-width="2.5" stroke-linecap="round" opacity="0.75"/>
           </svg>`;
-        case 8: // Astro Asteroid Blast
-          return `<svg width="62" height="62" viewBox="0 0 64 64" fill="none">
-            <circle cx="32" cy="32" r="20" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="6 4"/>
-            <path d="M32 7V15M32 49V57M7 32H15M49 32H57" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"/>
-            <polygon points="32,19 43,27 39,41 24,42 20,28" fill="#94a3b8" stroke="#e0f2fe" stroke-width="2"/>
-            <circle cx="32" cy="32" r="3" fill="#fbbf24"/>
+        case 8: // Astro Asteroid Blast HD
+          return `<svg width="76" height="76" viewBox="0 0 80 80" fill="none">
+            <circle cx="40" cy="40" r="25" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="7 5"/>
+            <path d="M40 8V18M40 62V72M8 40H18M62 40H72" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
+            <polygon points="40,22 54,32 49,51 30,52 24,34" fill="#94a3b8" stroke="#ffffff" stroke-width="2"/>
+            <circle cx="35" cy="34" r="3" fill="#475569"/>
+            <circle cx="44" cy="43" r="4" fill="#475569"/>
+            <circle cx="40" cy="40" r="3.5" fill="#fbbf24"/>
           </svg>`;
-        case 9: // Bubble Sky Pop
+        case 9: // Bubble Sky Pop HD
+          return `<svg width="76" height="76" viewBox="0 0 80 80" fill="none">
+            <defs>
+              <radialGradient id="g9a" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.8"/><stop offset="60%" stop-color="#38bdf8" stop-opacity="0.45"/><stop offset="100%" stop-color="#0284c7" stop-opacity="0.85"/></radialGradient>
+            </defs>
+            <circle cx="32" cy="43" r="20" fill="url(#g9a)" stroke="#bae6fd" stroke-width="2.5"/>
+            <path d="M22 35C24 30 27 28 32 28" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="56" cy="25" r="12" fill="rgba(251,191,36,0.45)" stroke="#fde047" stroke-width="2.5"/>
+            <circle cx="58" cy="57" r="9" fill="rgba(52,211,153,0.45)" stroke="#6ee7b7" stroke-width="2.2"/>
+          </svg>`;
+        case 10: // Sky Neon Ludo HD
+          return `<svg width="76" height="76" viewBox="0 0 80 80" fill="none">
+            <rect x="10" y="10" width="26" height="26" rx="6" fill="#fb7185" stroke="#ffffff" stroke-width="1.5"/>
+            <rect x="44" y="10" width="26" height="26" rx="6" fill="#fbbf24" stroke="#ffffff" stroke-width="1.5"/>
+            <rect x="10" y="44" width="26" height="26" rx="6" fill="#38bdf8" stroke="#ffffff" stroke-width="1.5"/>
+            <rect x="44" y="44" width="26" height="26" rx="6" fill="#34d399" stroke="#ffffff" stroke-width="1.5"/>
+            <rect x="27" y="27" width="26" height="26" rx="6" fill="#ffffff" stroke="#041b33" stroke-width="2.2"/>
+            <circle cx="34" cy="34" r="2.6" fill="#041b33"/>
+            <circle cx="46" cy="34" r="2.6" fill="#041b33"/>
+            <circle cx="40" cy="40" r="2.6" fill="#0ea5e9"/>
+            <circle cx="34" cy="46" r="2.6" fill="#041b33"/>
+            <circle cx="46" cy="46" r="2.6" fill="#041b33"/>
+          </svg>`;
+        case 11: // Cyber Air Hockey HD
+          return `<svg width="76" height="76" viewBox="0 0 80 80" fill="none">
+            <rect x="8" y="18" width="64" height="44" rx="10" fill="rgba(4,27,51,0.8)" stroke="#7dd3fc" stroke-width="2.5"/>
+            <line x1="40" y1="18" x2="40" y2="62" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3"/>
+            <circle cx="40" cy="40" r="9" stroke="#38bdf8" stroke-width="2"/>
+            <circle cx="22" cy="40" r="7.5" fill="#38bdf8" stroke="#ffffff" stroke-width="2"/>
+            <circle cx="58" cy="40" r="7.5" fill="#fb7185" stroke="#ffffff" stroke-width="2"/>
+            <circle cx="40" cy="40" r="4.5" fill="#fbbf24"/>
+          </svg>`;
+        case 12: // Turbo Sky Racer HD
+          return `<svg width="76" height="76" viewBox="0 0 80 80" fill="none">
+            <defs>
+              <linearGradient id="g12a" x1="40" y1="10" x2="40" y2="68" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#bae6fd"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
+            </defs>
+            <rect x="24" y="12" width="32" height="56" rx="10" fill="url(#g12a)" stroke="#ffffff" stroke-width="2"/>
+            <rect x="29" y="22" width="22" height="14" rx="4" fill="#041b33" stroke="#7dd3fc" stroke-width="1.2"/>
+            <rect x="29" y="45" width="22" height="9" rx="3" fill="#041b33"/>
+            <rect x="19" y="20" width="5" height="12" rx="2" fill="#0f172a"/>
+            <rect x="56" y="20" width="5" height="12" rx="2" fill="#0f172a"/>
+            <rect x="19" y="50" width="5" height="12" rx="2" fill="#0f172a"/>
+            <rect x="56" y="50" width="5" height="12" rx="2" fill="#0f172a"/>
+            <path d="M34 68L40 76L46 68" fill="#fbbf24"/>
+          </svg>`;
+        case 13: // Sky Blade Slicer HD
         default:
-          return `<svg width="62" height="62" viewBox="0 0 64 64" fill="none">
-            <circle cx="26" cy="34" r="16" fill="rgba(56,189,248,0.35)" stroke="#7dd3fc" stroke-width="2.5"/>
-            <path d="M18 28C19 24 22 22 26 22" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
-            <circle cx="45" cy="21" r="10" fill="rgba(251,191,36,0.4)" stroke="#fbbf24" stroke-width="2.5"/>
-            <circle cx="46" cy="46" r="7" fill="rgba(52,211,153,0.35)" stroke="#34d399" stroke-width="2"/>
+          return `<svg width="76" height="76" viewBox="0 0 80 80" fill="none">
+            <path d="M16 62L62 16" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+            <path d="M16 62L62 16" stroke="#38bdf8" stroke-width="9" stroke-linecap="round" opacity="0.4"/>
+            <path d="M33 22L45 30L30 45L22 33L33 22Z" fill="#7dd3fc" stroke="#ffffff" stroke-width="1.8"/>
+            <path d="M50 38L58 50L47 58L38 47L50 38Z" fill="#fbbf24" stroke="#ffffff" stroke-width="1.8"/>
           </svg>`;
       }
     }
@@ -1070,7 +1275,7 @@
         card.className = 'game-card glass';
         card.innerHTML = `
           <div class="card-preview">
-            <canvas class="preview-canvas" data-preview="${idx}" width="320" height="170"></canvas>
+            <canvas class="preview-canvas" data-preview="${idx}" width="320" height="175"></canvas>
             <div class="pro-game-logo">${getGameLogoSVG(g.id)}</div>
             <span class="card-badge-lvl">LVL ${lvl}</span>
             <span class="card-badge-earn">+$0.08 / Lvl</span>
@@ -1348,7 +1553,11 @@
         initMemoryMatrix,
         initSkyRunner,
         initAstroBlast,
-        initBubblePop
+        initBubblePop,
+        initSkyLudo,
+        initAirHockey,
+        initTurboRacer,
+        initSkyBlade
       ];
       activeCleanup = builders[idx](level, {
         win: () => handleLevelCleared(idx, level),
@@ -1395,7 +1604,7 @@
     }
 
     /* ============================================================
-       6. THE 10 FULL HD MULTI-LEVEL GAMES
+       6. THE 14 FULL HD MULTI-LEVEL GAMES
     ============================================================ */
 
     // GAME 0: SKY NEON BREAKER
@@ -1424,9 +1633,7 @@
         const t = now * 0.001;
         if (keys['ArrowLeft'] || keys['KeyA']) paddle.x -= 20;
         if (keys['ArrowRight'] || keys['KeyD']) paddle.x += 20;
-        if (pointer.active) {
-          paddle.x += (pointer.x - paddle.w / 2 - paddle.x) * 0.25;
-        }
+        if (pointer.active) paddle.x += (pointer.x - paddle.w / 2 - paddle.x) * 0.25;
         paddle.x = Math.max(20, Math.min(W - paddle.w - 20, paddle.x));
 
         ball.x += ball.vx; ball.y += ball.vy;
@@ -2344,6 +2551,792 @@
       };
     }
 
+    // GAME 10: SKY NEON LUDO (AUTHENTIC 15x15 BOARD + DICE + SMART AI)
+    function initSkyLudo(level, cb) {
+      let animId, stopped = false;
+      const timers = [];
+      const S = 62, BX = 160, BY = 75;
+      const TRACK = [
+        [6,13],[6,12],[6,11],[6,10],[6,9],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8],[0,7],[0,6],
+        [1,6],[2,6],[3,6],[4,6],[5,6],[6,5],[6,4],[6,3],[6,2],[6,1],[6,0],[7,0],[8,0],
+        [8,1],[8,2],[8,3],[8,4],[8,5],[9,6],[10,6],[11,6],[12,6],[13,6],[14,6],[14,7],[14,8],
+        [13,8],[12,8],[11,8],[10,8],[9,8],[8,9],[8,10],[8,11],[8,12],[8,13],[8,14],[7,14],[6,14]
+      ];
+      const START_IDX = [0, 13, 26, 39];
+      const SAFE_TRACK = new Set([0, 8, 13, 21, 26, 34, 39, 47]);
+      const HOME_LANES = [
+        [[7,13],[7,12],[7,11],[7,10],[7,9],[7,7.9]], // 0: Blue (You)
+        [[1,7],[2,7],[3,7],[4,7],[5,7],[6.1,7]],     // 1: Red
+        [[7,1],[7,2],[7,3],[7,4],[7,5],[7,6.1]],     // 2: Gold
+        [[13,7],[12,7],[11,7],[10,7],[9,7],[7.9,7]]  // 3: Green
+      ];
+      const BASE_SLOTS = [
+        [[1.6,10.6],[3.4,10.6],[1.6,12.4],[3.4,12.4]], // Blue
+        [[1.6,1.6],[3.4,1.6],[1.6,3.4],[3.4,3.4]],     // Red
+        [[10.6,1.6],[12.4,1.6],[10.6,3.4],[12.4,3.4]], // Gold
+        [[10.6,10.6],[12.4,10.6],[10.6,12.4],[12.4,12.4]] // Green
+      ];
+      const P_INFO = [
+        { name: 'YOU (Sky Blue)', color: '#38bdf8', dark: '#0369a1' },
+        { name: 'BOT 1 (Rose Red)', color: '#fb7185', dark: '#9f1239' },
+        { name: 'BOT 2 (Solar Gold)', color: '#fbbf24', dark: '#92400e' },
+        { name: 'BOT 3 (Emerald)', color: '#34d399', dark: '#065f46' }
+      ];
+
+      const activePlayers = level === 1 ? [0, 2] : (level === 2 ? [0, 1, 2] : [0, 1, 2, 3]);
+      const targetHome = Math.min(1 + level, 4);
+      const tokens = [[], [], [], []];
+      activePlayers.forEach(p => {
+        tokens[p] = [0, 1, 2, 3].map(id => ({ id, pos: -1 }));
+      });
+
+      let turnPtr = 0;
+      let phase = 'ROLL'; // ROLL | ANIM | MOVE
+      let diceVal = 6;
+      let diceAnim = 0;
+      let statusMsg = 'Your Turn! Tap the Dice or press Space to roll.';
+      const diceBox = { x: 1210, y: 120, w: 560, h: 270 };
+
+      function getHomeCount(p) {
+        return tokens[p].filter(t => t.pos === 56).length;
+      }
+
+      function updateObj() {
+        cb.obj(`Your Home: ${getHomeCount(0)} / ${targetHome} Tokens`);
+      }
+      updateObj();
+
+      function getTokenCoords(p, tIdx) {
+        const pos = tokens[p][tIdx].pos;
+        if (pos === -1) {
+          const s = BASE_SLOTS[p][tIdx];
+          return { x: BX + (s[0] + 0.5) * S, y: BY + (s[1] + 0.5) * S };
+        }
+        if (pos <= 50) {
+          const cell = TRACK[(START_IDX[p] + pos) % 52];
+          return { x: BX + (cell[0] + 0.5) * S, y: BY + (cell[1] + 0.5) * S };
+        }
+        const hCell = HOME_LANES[p][pos - 51];
+        return { x: BX + (hCell[0] + 0.5) * S, y: BY + (hCell[1] + 0.5) * S };
+      }
+
+      function getValidTokens(p, val) {
+        const valid = [];
+        tokens[p].forEach((t, idx) => {
+          if (t.pos === -1 && val === 6) valid.push(idx);
+          else if (t.pos >= 0 && t.pos + val <= 56) valid.push(idx);
+        });
+        return valid;
+      }
+
+      function nextTurn() {
+        turnPtr = (turnPtr + 1) % activePlayers.length;
+        const curP = activePlayers[turnPtr];
+        phase = 'ROLL';
+        if (curP === 0) {
+          statusMsg = 'Your Turn! Tap the Dice or press Space.';
+        } else {
+          statusMsg = `${P_INFO[curP].name} is rolling...`;
+          timers.push(setTimeout(() => { if (!stopped) rollDice(); }, 520));
+        }
+      }
+
+      function executeMove(p, tIdx) {
+        const tok = tokens[p][tIdx];
+        let bonus = diceVal === 6;
+        if (tok.pos === -1) {
+          tok.pos = 0;
+          playTone(540, 0.09, 'triangle');
+        } else {
+          tok.pos += diceVal;
+          playTone(620 + tok.pos * 4, 0.08, 'triangle');
+          if (tok.pos === 56) {
+            bonus = true;
+            playTone(920, 0.16, 'triangle');
+          }
+        }
+
+        // Check capture on main track
+        if (tok.pos >= 0 && tok.pos <= 50) {
+          const gIdx = (START_IDX[p] + tok.pos) % 52;
+          if (!SAFE_TRACK.has(gIdx)) {
+            activePlayers.forEach(op => {
+              if (op === p) return;
+              tokens[op].forEach(ot => {
+                if (ot.pos >= 0 && ot.pos <= 50) {
+                  const ogIdx = (START_IDX[op] + ot.pos) % 52;
+                  if (ogIdx === gIdx) {
+                    ot.pos = -1;
+                    bonus = true;
+                    playTone(260, 0.2, 'sawtooth');
+                    statusMsg = `${P_INFO[p].name} captured a rival token! Bonus Roll!`;
+                  }
+                }
+              });
+            });
+          }
+        }
+
+        updateObj();
+        if (getHomeCount(p) >= targetHome) {
+          stopped = true;
+          if (p === 0) cb.win();
+          else cb.lose(`${P_INFO[p].name} reached Home first!`);
+          return;
+        }
+
+        if (bonus) {
+          phase = 'ROLL';
+          if (p === 0) statusMsg = 'Bonus Turn! Roll the Dice again!';
+          else {
+            statusMsg = `${P_INFO[p].name} got a Bonus Roll!`;
+            timers.push(setTimeout(() => { if (!stopped) rollDice(); }, 520));
+          }
+        } else {
+          nextTurn();
+        }
+      }
+
+      function pickAIMove(p, valid) {
+        for (const idx of valid) {
+          const cur = tokens[p][idx].pos;
+          const nxt = cur === -1 ? 0 : cur + diceVal;
+          if (nxt === 56) return idx;
+          if (nxt <= 50) {
+            const gIdx = (START_IDX[p] + nxt) % 52;
+            if (!SAFE_TRACK.has(gIdx)) {
+              for (const op of activePlayers) {
+                if (op === p) continue;
+                if (tokens[op].some(ot => ot.pos >= 0 && ot.pos <= 50 && ((START_IDX[op] + ot.pos) % 52) === gIdx)) {
+                  return idx;
+                }
+              }
+            }
+          }
+        }
+        const outIdx = valid.find(i => tokens[p][i].pos >= 0);
+        return outIdx !== undefined ? outIdx : valid[0];
+      }
+
+      function rollDice() {
+        if (stopped || phase !== 'ROLL') return;
+        const curP = activePlayers[turnPtr];
+        phase = 'ANIM';
+        diceAnim = 14;
+        playTone(420, 0.06, 'square', 0.08);
+        timers.push(setTimeout(() => {
+          if (stopped) return;
+          diceVal = 1 + Math.floor(Math.random() * 6);
+          diceAnim = 0;
+          const valid = getValidTokens(curP, diceVal);
+          if (valid.length === 0) {
+            statusMsg = `${P_INFO[curP].name} rolled ${diceVal} — No moves!`;
+            timers.push(setTimeout(() => { if (!stopped) nextTurn(); }, 700));
+            return;
+          }
+          if (curP === 0) {
+            phase = 'MOVE';
+            statusMsg = `You rolled ${diceVal}! Click a glowing Blue token.`;
+          } else {
+            statusMsg = `${P_INFO[curP].name} rolled ${diceVal}!`;
+            const pick = pickAIMove(curP, valid);
+            timers.push(setTimeout(() => { if (!stopped) executeMove(curP, pick); }, 450));
+          }
+        }, 320));
+      }
+
+      function onTap(e) {
+        if (stopped) return;
+        const curP = activePlayers[turnPtr];
+        if (curP !== 0) return;
+        const rect = hdCanvas.getBoundingClientRect();
+        const cx = ((e.clientX - rect.left) / rect.width) * W;
+        const cy = ((e.clientY - rect.top) / rect.height) * H;
+
+        if (phase === 'ROLL') {
+          if (cx >= diceBox.x && cx <= diceBox.x + diceBox.w && cy >= diceBox.y && cy <= diceBox.y + diceBox.h) {
+            rollDice();
+          }
+        } else if (phase === 'MOVE') {
+          const valid = getValidTokens(0, diceVal);
+          for (const idx of valid) {
+            const pt = getTokenCoords(0, idx);
+            if (Math.hypot(cx - pt.x, cy - pt.y) <= 44) {
+              executeMove(0, idx);
+              return;
+            }
+          }
+        }
+      }
+
+      function onKey(e) {
+        if (stopped || activePlayers[turnPtr] !== 0) return;
+        if (e.code === 'Space') {
+          if (phase === 'ROLL') rollDice();
+          else if (phase === 'MOVE') {
+            const valid = getValidTokens(0, diceVal);
+            if (valid.length === 1 || valid.every(i => tokens[0][i].pos === -1)) {
+              executeMove(0, valid[0]);
+            }
+          }
+        }
+      }
+
+      hdCanvas.addEventListener('pointerdown', onTap);
+      window.addEventListener('keydown', onKey);
+
+      function drawDiceFace(x, y, size, val) {
+        hdCtx.fillStyle = '#f8fafc';
+        hdCtx.strokeStyle = '#38bdf8';
+        hdCtx.lineWidth = 4;
+        hdCtx.shadowColor = '#38bdf8';
+        hdCtx.shadowBlur = 24;
+        drawRoundedRect(hdCtx, x, y, size, size, 24);
+        hdCtx.fill();
+        hdCtx.stroke();
+        hdCtx.shadowBlur = 0;
+
+        const pips = {
+          1: [[0.5,0.5]],
+          2: [[0.28,0.28],[0.72,0.72]],
+          3: [[0.28,0.28],[0.5,0.5],[0.72,0.72]],
+          4: [[0.28,0.28],[0.72,0.28],[0.28,0.72],[0.72,0.72]],
+          5: [[0.28,0.28],[0.72,0.28],[0.5,0.5],[0.28,0.72],[0.72,0.72]],
+          6: [[0.28,0.25],[0.72,0.25],[0.28,0.5],[0.72,0.5],[0.28,0.75],[0.72,0.75]]
+        }[val];
+        hdCtx.fillStyle = '#041b33';
+        pips.forEach(([px, py]) => {
+          hdCtx.beginPath();
+          hdCtx.arc(x + px * size, y + py * size, 12, 0, Math.PI * 2);
+          hdCtx.fill();
+        });
+      }
+
+      function loop(now) {
+        if (stopped) return;
+        drawSkyStageBG(hdCtx, now * 0.001);
+
+        // Draw Board Shell
+        hdCtx.fillStyle = 'rgba(4, 27, 51, 0.85)';
+        hdCtx.strokeStyle = 'rgba(125, 211, 252, 0.5)';
+        hdCtx.lineWidth = 4;
+        drawRoundedRect(hdCtx, BX - 12, BY - 12, S * 15 + 24, S * 15 + 24, 24);
+        hdCtx.fill();
+        hdCtx.stroke();
+
+        // Draw Track Cells
+        TRACK.forEach(([cx, cy], idx) => {
+          let fill = 'rgba(186, 230, 253, 0.14)';
+          if (idx === 0) fill = P_INFO[0].color;
+          else if (idx === 13) fill = P_INFO[1].color;
+          else if (idx === 26) fill = P_INFO[2].color;
+          else if (idx === 39) fill = P_INFO[3].color;
+          hdCtx.fillStyle = fill;
+          hdCtx.strokeStyle = 'rgba(125, 211, 252, 0.35)';
+          hdCtx.lineWidth = 2;
+          hdCtx.fillRect(BX + cx * S, BY + cy * S, S, S);
+          hdCtx.strokeRect(BX + cx * S, BY + cy * S, S, S);
+          if (SAFE_TRACK.has(idx)) {
+            drawHUDText(hdCtx, '★', BX + cx * S + 16, BY + cy * S + 43, '#ffffff', 32);
+          }
+        });
+
+        // Draw Home Lanes
+        HOME_LANES.forEach((lane, p) => {
+          for (let i = 0; i < 5; i++) {
+            const [cx, cy] = lane[i];
+            hdCtx.fillStyle = P_INFO[p].color;
+            hdCtx.globalAlpha = 0.72;
+            hdCtx.fillRect(BX + cx * S, BY + cy * S, S, S);
+            hdCtx.globalAlpha = 1;
+            hdCtx.strokeStyle = '#ffffff';
+            hdCtx.lineWidth = 1.5;
+            hdCtx.strokeRect(BX + cx * S, BY + cy * S, S, S);
+          }
+        });
+
+        // Draw 4 Home Bases
+        const bases = [
+          { p: 0, x: 0, y: 9 },
+          { p: 1, x: 0, y: 0 },
+          { p: 2, x: 9, y: 0 },
+          { p: 3, x: 9, y: 9 }
+        ];
+        bases.forEach(b => {
+          hdCtx.fillStyle = P_INFO[b.p].dark;
+          hdCtx.strokeStyle = P_INFO[b.p].color;
+          hdCtx.lineWidth = 4;
+          drawRoundedRect(hdCtx, BX + b.x * S + 4, BY + b.y * S + 4, S * 6 - 8, S * 6 - 8, 20);
+          hdCtx.fill();
+          hdCtx.stroke();
+
+          hdCtx.fillStyle = 'rgba(255,255,255,0.12)';
+          drawRoundedRect(hdCtx, BX + (b.x + 1) * S, BY + (b.y + 1) * S, S * 4, S * 4, 16);
+          hdCtx.fill();
+
+          BASE_SLOTS[b.p].forEach(([sx, sy]) => {
+            hdCtx.fillStyle = 'rgba(4,27,51,0.7)';
+            hdCtx.beginPath();
+            hdCtx.arc(BX + (sx + 0.5) * S, BY + (sy + 0.5) * S, 22, 0, Math.PI * 2);
+            hdCtx.fill();
+          });
+        });
+
+        // Center Home Triangles
+        const cX = BX + 7.5 * S, cY = BY + 7.5 * S;
+        const x0 = BX + 6 * S, y0 = BY + 6 * S, x1 = BX + 9 * S, y1 = BY + 9 * S;
+        const tris = [
+          { c: P_INFO[0].color, pts: [[x0,y1],[x1,y1],[cX,cY]] },
+          { c: P_INFO[1].color, pts: [[x0,y0],[x0,y1],[cX,cY]] },
+          { c: P_INFO[2].color, pts: [[x0,y0],[x1,y0],[cX,cY]] },
+          { c: P_INFO[3].color, pts: [[x1,y0],[x1,y1],[cX,cY]] }
+        ];
+        tris.forEach(tr => {
+          hdCtx.fillStyle = tr.c;
+          hdCtx.beginPath();
+          hdCtx.moveTo(tr.pts[0][0], tr.pts[0][1]);
+          hdCtx.lineTo(tr.pts[1][0], tr.pts[1][1]);
+          hdCtx.lineTo(tr.pts[2][0], tr.pts[2][1]);
+          hdCtx.closePath();
+          hdCtx.fill();
+          hdCtx.strokeStyle = '#041b33';
+          hdCtx.lineWidth = 2;
+          hdCtx.stroke();
+        });
+
+        // Draw Tokens
+        const curP = activePlayers[turnPtr];
+        const validSet = (curP === 0 && phase === 'MOVE') ? new Set(getValidTokens(0, diceVal)) : new Set();
+        activePlayers.forEach(p => {
+          tokens[p].forEach((tok, idx) => {
+            const pt = getTokenCoords(p, idx);
+            const isValid = p === 0 && validSet.has(idx);
+            if (isValid) {
+              const pulse = 28 + Math.sin(now * 0.012) * 5;
+              hdCtx.strokeStyle = '#ffffff';
+              hdCtx.lineWidth = 5;
+              hdCtx.beginPath();
+              hdCtx.arc(pt.x, pt.y, pulse, 0, Math.PI * 2);
+              hdCtx.stroke();
+            }
+            hdCtx.fillStyle = P_INFO[p].color;
+            hdCtx.shadowColor = P_INFO[p].color;
+            hdCtx.shadowBlur = isValid ? 26 : 12;
+            hdCtx.beginPath();
+            hdCtx.arc(pt.x, pt.y, 20, 0, Math.PI * 2);
+            hdCtx.fill();
+            hdCtx.shadowBlur = 0;
+            hdCtx.strokeStyle = '#ffffff';
+            hdCtx.lineWidth = 3;
+            hdCtx.stroke();
+            hdCtx.fillStyle = '#041b33';
+            hdCtx.beginPath();
+            hdCtx.arc(pt.x, pt.y, 8, 0, Math.PI * 2);
+            hdCtx.fill();
+          });
+        });
+
+        // Right Side Ludo HUD & Dice Card
+        hdCtx.fillStyle = 'rgba(4, 27, 51, 0.78)';
+        hdCtx.strokeStyle = P_INFO[curP].color;
+        hdCtx.lineWidth = 3;
+        drawRoundedRect(hdCtx, diceBox.x, diceBox.y, diceBox.w, diceBox.h, 24);
+        hdCtx.fill();
+        hdCtx.stroke();
+
+        const shownVal = diceAnim > 0 ? (1 + Math.floor((now / 60) % 6)) : diceVal;
+        drawDiceFace(diceBox.x + 36, diceBox.y + 55, 160, shownVal);
+        drawHUDText(hdCtx, P_INFO[curP].name, diceBox.x + 225, diceBox.y + 110, P_INFO[curP].color, 30);
+        drawHUDText(hdCtx, phase === 'ROLL' && curP === 0 ? 'TAP HERE TO ROLL!' : `Rolled: ${diceVal}`, diceBox.x + 225, diceBox.y + 165, '#ffffff', 28);
+
+        // Status & Scoreboard
+        hdCtx.fillStyle = 'rgba(4, 27, 51, 0.72)';
+        hdCtx.strokeStyle = 'rgba(125, 211, 252, 0.4)';
+        hdCtx.lineWidth = 2;
+        drawRoundedRect(hdCtx, 1210, 420, 560, 570, 24);
+        hdCtx.fill();
+        hdCtx.stroke();
+
+        drawHUDText(hdCtx, '🎲 SKY NEON LUDO', 1245, 480, '#7dd3fc', 34);
+        drawHUDText(hdCtx, statusMsg.slice(0, 40), 1245, 535, '#fbbf24', 24);
+        if (statusMsg.length > 40) drawHUDText(hdCtx, statusMsg.slice(40), 1245, 568, '#fbbf24', 24);
+        drawHUDText(hdCtx, `Goal: First to get ${targetHome} tokens Home wins!`, 1245, 625, '#6ee7b7', 24);
+
+        activePlayers.forEach((p, i) => {
+          const y = 690 + i * 70;
+          hdCtx.fillStyle = 'rgba(255,255,255,0.08)';
+          drawRoundedRect(hdCtx, 1245, y - 34, 490, 54, 14);
+          hdCtx.fill();
+          drawHUDText(hdCtx, `${P_INFO[p].name}`, 1265, y + 2, P_INFO[p].color, 25);
+          drawHUDText(hdCtx, `🏠 ${getHomeCount(p)} / ${targetHome}`, 1605, y + 2, '#ffffff', 26);
+        });
+
+        animId = requestAnimationFrame(loop);
+      }
+      animId = requestAnimationFrame(loop);
+      return () => {
+        stopped = true;
+        cancelAnimationFrame(animId);
+        timers.forEach(clearTimeout);
+        hdCanvas.removeEventListener('pointerdown', onTap);
+        window.removeEventListener('keydown', onKey);
+      };
+    }
+
+    // GAME 11: CYBER AIR HOCKEY
+    function initAirHockey(level, cb) {
+      let animId, stopped = false;
+      const targetGoals = 3 + Math.min(level, 4);
+      let myScore = 0, aiScore = 0;
+      const goalTop = H / 2 - 190, goalBot = H / 2 + 190;
+      const me = { x: 260, y: H / 2, vx: 0, vy: 0, r: 48 };
+      const ai = { x: W - 260, y: H / 2, vx: 0, vy: 0, r: 48 };
+      const puck = { x: W / 2, y: H / 2, vx: -10, vy: 6, r: 30 };
+      cb.obj(`Score: YOU 0 - 0 AI (First to ${targetGoals})`);
+
+      function resetPuck(dir) {
+        puck.x = W / 2; puck.y = H / 2;
+        puck.vx = dir * 10; puck.vy = (Math.random() - 0.5) * 10;
+      }
+
+      function collideMallet(m) {
+        const dx = puck.x - m.x, dy = puck.y - m.y;
+        const dist = Math.hypot(dx, dy);
+        const minD = puck.r + m.r;
+        if (dist < minD && dist > 0.001) {
+          const nx = dx / dist, ny = dy / dist;
+          puck.x = m.x + nx * (minD + 2);
+          puck.y = m.y + ny * (minD + 2);
+          puck.vx = nx * 19 + m.vx * 0.45;
+          puck.vy = ny * 19 + m.vy * 0.45;
+          const spd = Math.hypot(puck.vx, puck.vy);
+          if (spd > 28) { puck.vx = (puck.vx / spd) * 28; puck.vy = (puck.vy / spd) * 28; }
+          playTone(540, 0.05, 'triangle');
+        }
+      }
+
+      function loop(now) {
+        if (stopped) return;
+        const prevX = me.x, prevY = me.y;
+        if (keys['ArrowLeft'] || keys['KeyA']) me.x -= 18;
+        if (keys['ArrowRight'] || keys['KeyD']) me.x += 18;
+        if (keys['ArrowUp'] || keys['KeyW']) me.y -= 18;
+        if (keys['ArrowDown'] || keys['KeyS']) me.y += 18;
+        if (pointer.active) {
+          me.x += (Math.min(W / 2 - me.r - 10, pointer.x) - me.x) * 0.28;
+          me.y += (pointer.y - me.y) * 0.28;
+        }
+        me.x = Math.max(me.r + 20, Math.min(W / 2 - me.r - 10, me.x));
+        me.y = Math.max(me.r + 20, Math.min(H - me.r - 20, me.y));
+        me.vx = me.x - prevX; me.vy = me.y - prevY;
+
+        // AI Movement
+        const aiSpd = 9 + level * 1.4;
+        const targetX = puck.x > W / 2 ? Math.min(W - ai.r - 30, Math.max(W / 2 + ai.r + 20, puck.x + 20)) : W - 240;
+        const targetY = puck.x > W / 2 - 200 ? puck.y : H / 2;
+        const adx = targetX - ai.x, ady = targetY - ai.y;
+        const adist = Math.hypot(adx, ady);
+        if (adist > 1) {
+          ai.vx = (adx / adist) * Math.min(aiSpd, adist);
+          ai.vy = (ady / adist) * Math.min(aiSpd, adist);
+          ai.x += ai.vx; ai.y += ai.vy;
+        }
+        ai.x = Math.max(W / 2 + ai.r + 10, Math.min(W - ai.r - 20, ai.x));
+        ai.y = Math.max(ai.r + 20, Math.min(H - ai.r - 20, ai.y));
+
+        puck.x += puck.vx; puck.y += puck.vy;
+        puck.vx *= 0.996; puck.vy *= 0.996;
+
+        if (puck.y - puck.r < 20) { puck.y = 20 + puck.r; puck.vy *= -1; playTone(320, 0.04); }
+        if (puck.y + puck.r > H - 20) { puck.y = H - 20 - puck.r; puck.vy *= -1; playTone(320, 0.04); }
+
+        // Goals or Side Walls
+        if (puck.x - puck.r < 20) {
+          if (puck.y > goalTop && puck.y < goalBot) {
+            aiScore++;
+            playTone(180, 0.22, 'sawtooth');
+            cb.obj(`Score: YOU ${myScore} - ${aiScore} AI (First to ${targetGoals})`);
+            if (aiScore >= targetGoals) { stopped = true; cb.lose('AI Striker won the hockey match!'); return; }
+            resetPuck(1);
+          } else { puck.x = 20 + puck.r; puck.vx *= -1; playTone(320, 0.04); }
+        }
+        if (puck.x + puck.r > W - 20) {
+          if (puck.y > goalTop && puck.y < goalBot) {
+            myScore++;
+            playTone(760, 0.16, 'triangle');
+            cb.obj(`Score: YOU ${myScore} - ${aiScore} AI (First to ${targetGoals})`);
+            if (myScore >= targetGoals) { stopped = true; cb.win(); return; }
+            resetPuck(-1);
+          } else { puck.x = W - 20 - puck.r; puck.vx *= -1; playTone(320, 0.04); }
+        }
+
+        collideMallet(me);
+        collideMallet(ai);
+
+        drawSkyStageBG(hdCtx, now * 0.001);
+        // Rink Lines
+        hdCtx.strokeStyle = 'rgba(125, 211, 252, 0.55)';
+        hdCtx.lineWidth = 6;
+        drawRoundedRect(hdCtx, 20, 20, W - 40, H - 40, 30);
+        hdCtx.stroke();
+        hdCtx.beginPath(); hdCtx.moveTo(W / 2, 20); hdCtx.lineTo(W / 2, H - 20); hdCtx.stroke();
+        hdCtx.beginPath(); hdCtx.arc(W / 2, H / 2, 140, 0, Math.PI * 2); hdCtx.stroke();
+
+        // Goal Slots
+        hdCtx.fillStyle = '#38bdf8'; hdCtx.fillRect(10, goalTop, 20, goalBot - goalTop);
+        hdCtx.fillStyle = '#fb7185'; hdCtx.fillRect(W - 30, goalTop, 20, goalBot - goalTop);
+
+        // Puck & Mallets
+        hdCtx.shadowBlur = 22;
+        hdCtx.fillStyle = '#fbbf24'; hdCtx.shadowColor = '#fbbf24';
+        hdCtx.beginPath(); hdCtx.arc(puck.x, puck.y, puck.r, 0, Math.PI * 2); hdCtx.fill();
+
+        hdCtx.fillStyle = '#38bdf8'; hdCtx.shadowColor = '#38bdf8';
+        hdCtx.beginPath(); hdCtx.arc(me.x, me.y, me.r, 0, Math.PI * 2); hdCtx.fill();
+        hdCtx.strokeStyle = '#ffffff'; hdCtx.lineWidth = 5; hdCtx.stroke();
+
+        hdCtx.fillStyle = '#fb7185'; hdCtx.shadowColor = '#fb7185';
+        hdCtx.beginPath(); hdCtx.arc(ai.x, ai.y, ai.r, 0, Math.PI * 2); hdCtx.fill();
+        hdCtx.strokeStyle = '#ffffff'; hdCtx.lineWidth = 5; hdCtx.stroke();
+        hdCtx.shadowBlur = 0;
+
+        drawHUDText(hdCtx, `YOU ${myScore}`, W / 2 - 220, 80, '#7dd3fc', 44);
+        drawHUDText(hdCtx, `${aiScore} AI`, W / 2 + 110, 80, '#fb7185', 44);
+        animId = requestAnimationFrame(loop);
+      }
+      animId = requestAnimationFrame(loop);
+      return () => { stopped = true; cancelAnimationFrame(animId); };
+    }
+
+    // GAME 12: TURBO SKY RACER
+    function initTurboRacer(level, cb) {
+      let animId, stopped = false;
+      const lanes = [560, 810, 1060, 1310];
+      let laneIdx = 1, carX = lanes[1], carY = H - 170;
+      let hp = 3, dist = 0, targetDist = 3200 + level * 1100;
+      let frame = 0, roadOffset = 0, leftLatch = false, rightLatch = false;
+      const traffic = [], nitros = [];
+      cb.obj(`Distance: 0 / ${Math.floor(targetDist / 100)}m | HP: 3`);
+
+      function onTap(e) {
+        if (stopped) return;
+        const rect = hdCanvas.getBoundingClientRect();
+        const cx = ((e.clientX - rect.left) / rect.width) * W;
+        if (cx < carX) laneIdx = Math.max(0, laneIdx - 1);
+        else laneIdx = Math.min(3, laneIdx + 1);
+      }
+      hdCanvas.addEventListener('pointerdown', onTap);
+
+      function loop(now) {
+        if (stopped) return;
+        frame++;
+        const speed = 15 + level * 1.4;
+        dist += speed;
+        roadOffset = (roadOffset + speed * 1.6) % 140;
+
+        if ((keys['ArrowLeft'] || keys['KeyA']) && !leftLatch) { laneIdx = Math.max(0, laneIdx - 1); leftLatch = true; }
+        if (!keys['ArrowLeft'] && !keys['KeyA']) leftLatch = false;
+        if ((keys['ArrowRight'] || keys['KeyD']) && !rightLatch) { laneIdx = Math.min(3, laneIdx + 1); rightLatch = true; }
+        if (!keys['ArrowRight'] && !keys['KeyD']) rightLatch = false;
+
+        carX += (lanes[laneIdx] - carX) * 0.24;
+
+        if (frame % Math.max(18, 42 - level * 2) === 0) {
+          const l = Math.floor(Math.random() * 4);
+          traffic.push({ x: lanes[l], y: -140, vy: 8 + level * 0.8 + Math.random() * 4, col: Math.random() > 0.5 ? '#fb7185' : '#a78bfa' });
+        }
+        if (frame % 75 === 0) {
+          nitros.push({ x: lanes[Math.floor(Math.random() * 4)], y: -80, vy: 11 + level * 0.7 });
+        }
+
+        drawSkyStageBG(hdCtx, now * 0.001);
+
+        // 4-Lane Highway
+        hdCtx.fillStyle = 'rgba(2, 16, 36, 0.85)';
+        hdCtx.fillRect(435, 0, 1000, H);
+        hdCtx.strokeStyle = '#38bdf8';
+        hdCtx.lineWidth = 6;
+        hdCtx.beginPath(); hdCtx.moveTo(435, 0); hdCtx.lineTo(435, H); hdCtx.moveTo(1435, 0); hdCtx.lineTo(1435, H); hdCtx.stroke();
+
+        hdCtx.strokeStyle = 'rgba(186, 230, 253, 0.35)';
+        hdCtx.lineWidth = 4;
+        for (let lx of [685, 935, 1185]) {
+          for (let y = roadOffset - 140; y < H; y += 140) {
+            hdCtx.beginPath(); hdCtx.moveTo(lx, y); hdCtx.lineTo(lx, y + 75); hdCtx.stroke();
+          }
+        }
+
+        // Nitros
+        for (let i = nitros.length - 1; i >= 0; i--) {
+          const n = nitros[i];
+          n.y += n.vy;
+          hdCtx.fillStyle = '#fbbf24';
+          hdCtx.shadowColor = '#fbbf24'; hdCtx.shadowBlur = 20;
+          hdCtx.beginPath(); hdCtx.arc(n.x, n.y, 26, 0, Math.PI * 2); hdCtx.fill();
+          hdCtx.shadowBlur = 0;
+          drawHUDText(hdCtx, '⚡', n.x - 16, n.y + 11, '#041b33', 28);
+          if (Math.hypot(n.x - carX, n.y - carY) < 70) {
+            nitros.splice(i, 1);
+            dist += 260;
+            playTone(760, 0.1, 'triangle');
+          } else if (n.y > H + 80) nitros.splice(i, 1);
+        }
+
+        // Traffic Cars
+        for (let i = traffic.length - 1; i >= 0; i--) {
+          const t = traffic[i];
+          t.y += t.vy;
+          hdCtx.fillStyle = t.col;
+          drawRoundedRect(hdCtx, t.x - 45, t.y - 75, 90, 150, 20);
+          hdCtx.fill();
+          hdCtx.fillStyle = '#041b33';
+          drawRoundedRect(hdCtx, t.x - 32, t.y + 10, 64, 34, 8);
+          hdCtx.fill();
+
+          if (Math.abs(t.x - carX) < 76 && Math.abs(t.y - carY) < 130) {
+            traffic.splice(i, 1);
+            hp--;
+            playTone(150, 0.22, 'sawtooth');
+            if (hp <= 0) { stopped = true; cb.lose('Turbo Car wrecked in neon traffic!'); return; }
+          } else if (t.y > H + 120) traffic.splice(i, 1);
+        }
+
+        // Player Car
+        hdCtx.fillStyle = '#38bdf8';
+        hdCtx.shadowColor = '#7dd3fc'; hdCtx.shadowBlur = 24;
+        drawRoundedRect(hdCtx, carX - 46, carY - 78, 92, 156, 22);
+        hdCtx.fill();
+        hdCtx.shadowBlur = 0;
+        hdCtx.fillStyle = '#041b33';
+        drawRoundedRect(hdCtx, carX - 32, carY - 46, 64, 42, 10);
+        hdCtx.fill();
+
+        const curM = Math.min(Math.floor(dist / 100), Math.floor(targetDist / 100));
+        const maxM = Math.floor(targetDist / 100);
+        cb.obj(`Distance: ${curM} / ${maxM}m | HP: ${hp}`);
+        drawHUDText(hdCtx, `❤️ ${hp}   🏎️ ${curM}m / ${maxM}m`);
+
+        if (dist >= targetDist) { stopped = true; cb.win(); return; }
+        animId = requestAnimationFrame(loop);
+      }
+      animId = requestAnimationFrame(loop);
+      return () => {
+        stopped = true;
+        cancelAnimationFrame(animId);
+        hdCanvas.removeEventListener('pointerdown', onTap);
+      };
+    }
+
+    // GAME 13: SKY BLADE SLICER
+    function initSkyBlade(level, cb) {
+      let animId, stopped = false;
+      const target = 12 + level * 4;
+      let sliced = 0, lives = 3, frame = 0;
+      const objs = [], trail = [], sparks = [];
+      cb.obj(`Sliced: 0 / ${target} | Lives: 3`);
+
+      function loop(now) {
+        if (stopped) return;
+        frame++;
+
+        if (pointer.down || pointer.active) {
+          if (pointer.down) {
+            trail.push({ x: pointer.x, y: pointer.y, life: 1 });
+          }
+        }
+
+        if (frame % Math.max(20, 44 - level * 2) === 0) {
+          const isBomb = Math.random() < Math.min(0.18 + level * 0.02, 0.34);
+          const x = 260 + Math.random() * (W - 520);
+          objs.push({
+            x, y: H + 60,
+            vx: (W / 2 - x) * 0.012 + (Math.random() - 0.5) * 6,
+            vy: -(24 + Math.random() * 6),
+            r: 46,
+            bomb: isBomb,
+            gold: !isBomb && Math.random() < 0.22
+          });
+        }
+
+        drawSkyStageBG(hdCtx, now * 0.001);
+
+        for (let i = objs.length - 1; i >= 0; i--) {
+          const o = objs[i];
+          o.x += o.vx; o.y += o.vy; o.vy += 0.48;
+
+          if (pointer.down && Math.hypot(pointer.x - o.x, pointer.y - o.y) <= o.r + 32) {
+            objs.splice(i, 1);
+            if (o.bomb) {
+              lives--;
+              playTone(140, 0.22, 'sawtooth');
+              cb.obj(`Sliced: ${sliced} / ${target} | Lives: ${lives}`);
+              if (lives <= 0) { stopped = true; cb.lose('Sliced too many shock bombs!'); return; }
+            } else {
+              sliced += o.gold ? 2 : 1;
+              playTone(680 + sliced * 14, 0.07, 'triangle');
+              for (let k = 0; k < 10; k++) {
+                sparks.push({ x: o.x, y: o.y, vx: (Math.random() - 0.5) * 16, vy: (Math.random() - 0.5) * 16, life: 1, col: o.gold ? '#fbbf24' : '#7dd3fc' });
+              }
+              cb.obj(`Sliced: ${sliced} / ${target} | Lives: ${lives}`);
+              if (sliced >= target) { stopped = true; cb.win(); return; }
+            }
+            continue;
+          }
+
+          if (o.y > H + 120) { objs.splice(i, 1); continue; }
+
+          hdCtx.shadowBlur = 20;
+          if (o.bomb) {
+            hdCtx.fillStyle = '#fb7185'; hdCtx.shadowColor = '#fb7185';
+            hdCtx.beginPath(); hdCtx.arc(o.x, o.y, o.r, 0, Math.PI * 2); hdCtx.fill();
+            hdCtx.shadowBlur = 0;
+            drawHUDText(hdCtx, '💣', o.x - 24, o.y + 14, '#fff', 40);
+          } else {
+            const col = o.gold ? '#fbbf24' : '#38bdf8';
+            hdCtx.fillStyle = col; hdCtx.shadowColor = col;
+            hdCtx.beginPath();
+            hdCtx.moveTo(o.x, o.y - o.r);
+            hdCtx.lineTo(o.x + o.r * 0.8, o.y);
+            hdCtx.lineTo(o.x, o.y + o.r);
+            hdCtx.lineTo(o.x - o.r * 0.8, o.y);
+            hdCtx.closePath();
+            hdCtx.fill();
+            hdCtx.shadowBlur = 0;
+          }
+        }
+
+        // Blade Trail
+        for (let i = trail.length - 1; i >= 0; i--) {
+          trail[i].life -= 0.08;
+          if (trail[i].life <= 0) trail.splice(i, 1);
+        }
+        if (trail.length > 1) {
+          hdCtx.strokeStyle = '#ffffff';
+          hdCtx.lineWidth = 10;
+          hdCtx.lineCap = 'round';
+          hdCtx.beginPath();
+          hdCtx.moveTo(trail[0].x, trail[0].y);
+          for (let i = 1; i < trail.length; i++) hdCtx.lineTo(trail[i].x, trail[i].y);
+          hdCtx.stroke();
+        }
+
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.x += s.vx; s.y += s.vy; s.life -= 0.05;
+          if (s.life <= 0) { sparks.splice(i, 1); continue; }
+          hdCtx.fillStyle = s.col;
+          hdCtx.globalAlpha = s.life;
+          hdCtx.fillRect(s.x, s.y, 9, 9);
+          hdCtx.globalAlpha = 1;
+        }
+
+        drawHUDText(hdCtx, `❤️ ${lives}   ⚔️ ${sliced}/${target}`);
+        animId = requestAnimationFrame(loop);
+      }
+      animId = requestAnimationFrame(loop);
+      return () => { stopped = true; cancelAnimationFrame(animId); };
+    }
+
     /* ============================================================
        7. INITIALIZE APP
     ============================================================ */
@@ -2352,3 +3345,5 @@
   </script>
 </body>
 </html>
+```
+
