@@ -1,915 +1,323 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="sky">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SkyBlur HD — 14 Multi-Level Neon Games & Ludo Hub</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='50%25' stop-color='%237dd3fc'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23041b33'/%3E%3Cpath d='M32 6L54 17V34C54 46 44 55 32 58C20 55 10 46 10 34V17L32 6Z' fill='%2307325a' stroke='%2338bdf8' stroke-width='2.5'/%3E%3Cpath d='M36 13L18 35H30L26 51L46 28H33L36 13Z' fill='url(%23g)'/%3E%3C/svg%3E" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SkyBlur HD — Full Hub (AdMob Bridge Ready)</title>
   <style>
     :root {
-      --sky-deep: #041b33;
-      --sky-mid: #0a3d6b;
-      --sky-bright: #38bdf8;
-      --sky-cyan: #7dd3fc;
-      --sky-glow: #0ea5e9;
-      --glass-bg: rgba(186, 230, 253, 0.12);
-      --glass-border: rgba(186, 230, 253, 0.35);
-      --text-main: #f0f9ff;
-      --text-muted: #bae6fd;
-      --gold: #fbbf24;
-      --emerald: #34d399;
-      --rose: #fb7185;
-      --bg-grad: linear-gradient(135deg, #031528 0%, #07325a 40%, #0c588d 75%, #0ea5e9 100%);
-      --orb-1: #38bdf8;
-      --orb-2: #0284c7;
-      --orb-3: #7dd3fc;
+      --bg-1: #052647; --bg-2: #094b7e; --bg-3: #0ea5e9;
+      --accent: #38bdf8; --accent-soft: #bae6fd; --gold: #fbbf24; --emerald: #34d399;
+      --glass: rgba(224, 242, 254, 0.14); --glass-border: rgba(186, 230, 253, 0.45);
+      --text: #f8fafc; --muted: #dbeafe; --bloom: 28px;
     }
+    body[data-theme="solar"] { --bg-1: #3b1d06; --bg-2: #7c2d12; --bg-3: #f59e0b; --accent: #fbbf24; --accent-soft: #fef08a; --glass-border: rgba(253,224,71,0.45); }
+    body[data-theme="emerald"] { --bg-1: #042f2e; --bg-2: #065f46; --bg-3: #10b981; --accent: #34d399; --accent-soft: #a7f3d0; --glass-border: rgba(110,231,183,0.45); }
+    body.low-bloom { --bloom: 0px; }
 
-    html[data-theme="midnight"] {
-      --sky-deep: #070916;
-      --sky-mid: #141936;
-      --sky-bright: #818cf8;
-      --sky-cyan: #c4b5fd;
-      --sky-glow: #6366f1;
-      --glass-bg: rgba(129, 140, 248, 0.12);
-      --glass-border: rgba(196, 181, 253, 0.32);
-      --text-main: #f5f3ff;
-      --text-muted: #c7d2fe;
-      --bg-grad: linear-gradient(135deg, #05060e 0%, #0e132b 45%, #1e1b4b 80%, #312e81 100%);
-      --orb-1: #6366f1;
-      --orb-2: #ec4899;
-      --orb-3: #22d3ee;
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { min-height: 100vh; color: var(--text); background: linear-gradient(145deg, var(--bg-1) 0%, var(--bg-2) 50%, var(--bg-3) 100%); background-attachment: fixed; }
+    .glass { background: var(--glass); backdrop-filter: blur(18px); border: 1px solid var(--glass-border); box-shadow: 0 12px 36px rgba(2,16,36,0.35); }
+
+    header { position: sticky; top: 10px; z-index: 60; max-width: 1420px; margin: 10px auto 0; padding: 12px 18px; border-radius: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .pill { padding: 7px 12px; border-radius: 12px; background: rgba(3,21,40,0.65); border: 1px solid var(--glass-border); font-size: 0.85rem; font-weight: 800; }
+    .pill strong { color: #6ee7b7; } .pill .pts { color: var(--gold); }
+
+    button, select, a.btn-link { cursor: pointer; border: none; outline: none; font-weight: 800; text-decoration: none; border-radius: 11px; padding: 10px 14px; font-size: 0.86rem; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-primary { color: #031528; background: linear-gradient(135deg, #ffffff, var(--accent)); }
+    .btn-glass { color: #fff; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.32); }
+    .btn-google { color: #0f172a; background: #ffffff; }
+    .btn-apk { color: #031b12; background: linear-gradient(135deg, #6ee7b7, #22c55e); }
+    select.btn-glass option { background: #041d38; color: #fff; }
+
+    main { max-width: 1420px; margin: 20px auto 110px; padding: 0 18px; }
+    .hero { border-radius: 24px; padding: 24px; margin-bottom: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+    .hero h2 { font-size: clamp(1.4rem, 2.6vw, 2rem); margin-bottom: 6px; }
+    .hero p { color: var(--muted); }
+
+    .games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 18px; }
+    .game-card { border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; }
+    .preview { position: relative; height: 155px; background: radial-gradient(circle at 50% 35%, rgba(255,255,255,0.22), rgba(3,21,40,0.92) 78%); display: flex; align-items: center; justify-content: center; }
+    .logo-box { width: 96px; height: 96px; border-radius: 24px; display: grid; place-items: center; background: rgba(3,21,40,0.75); border: 1.5px solid rgba(255,255,255,0.55); box-shadow: 0 0 var(--bloom) rgba(125,211,252,0.55); }
+    .badge { position: absolute; top: 10px; padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 900; background: rgba(3,21,40,0.85); }
+    .badge-l { left: 10px; color: var(--accent-soft); } .badge-r { right: 10px; color: var(--gold); }
+    .card-body { padding: 16px; display: flex; flex-direction: column; flex: 1; gap: 8px; }
+    .card-body p { font-size: 0.84rem; color: var(--muted); flex: 1; }
+
+    .bottom-action-row {
+      position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 90;
+      width: min(1420px, calc(100% - 24px)); padding: 10px 14px; border-radius: 18px;
+      display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 10px;
+      overflow-x: auto; scrollbar-width: none;
     }
+    .bottom-action-row::-webkit-scrollbar { display: none; }
+    .row-group { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .row-input { width: 105px; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--glass-border); background: rgba(3,21,40,0.82); color: #fff; font-weight: 800; }
 
-    html[data-theme="solar"] {
-      --sky-deep: #1f1206;
-      --sky-mid: #452309;
-      --sky-bright: #fbbf24;
-      --sky-cyan: #fde68a;
-      --sky-glow: #f59e0b;
-      --glass-bg: rgba(254, 243, 199, 0.12);
-      --glass-border: rgba(253, 230, 138, 0.36);
-      --text-main: #fffbeb;
-      --text-muted: #fde68a;
-      --bg-grad: linear-gradient(135deg, #170d04 0%, #3b1c07 42%, #78350f 78%, #b45309 100%);
-      --orb-1: #f59e0b;
-      --orb-2: #ea580c;
-      --orb-3: #fef08a;
-    }
+    #stage-view { display: none; flex-direction: column; gap: 12px; }
+    .topbar { border-radius: 16px; padding: 12px 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center; }
+    .canvas-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; border: 2px solid var(--glass-border); background: #031528; }
+    #game-canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+    .overlay { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(3,21,40,0.75); backdrop-filter: blur(10px); }
+    .overlay.active { display: flex; }
+    .overlay-box { max-width: 440px; width: 100%; padding: 26px; border-radius: 22px; text-align: center; background: rgba(6,32,60,0.95); border: 1px solid var(--glass-border); }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif; }
+    .modal-bg { position: fixed; inset: 0; z-index: 120; display: none; align-items: center; justify-content: center; background: rgba(2,14,28,0.75); backdrop-filter: blur(12px); padding: 16px; }
+    .modal-bg.open { display: flex; }
+    .modal { width: 100%; max-width: 460px; border-radius: 22px; padding: 22px; background: rgba(5,29,56,0.97); border: 1px solid var(--glass-border); }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 5px; }
+    .field input, .field select { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--glass-border); background: rgba(3,21,40,0.8); color: #fff; }
 
-    body {
-      min-height: 100vh;
-      color: var(--text-main);
-      background: var(--bg-grad);
-      background-attachment: fixed;
-      overflow-x: hidden;
-      padding-bottom: 96px;
-    }
-
-    body.auth-locked #app-shell,
-    body.auth-locked .bottom-nav {
-      filter: blur(10px);
-      pointer-events: none;
-      user-select: none;
-    }
-
-    #sky-bg-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -2; pointer-events: none; }
-
-    .sky-blur-orbs { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-    .orb { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.45; animation: floatOrb 18s ease-in-out infinite alternate; }
-    .orb-1 { width: 520px; height: 520px; background: var(--orb-1); top: -120px; left: -100px; }
-    .orb-2 { width: 460px; height: 460px; background: var(--orb-2); bottom: -100px; right: -80px; animation-delay: -5s; }
-    .orb-3 { width: 380px; height: 380px; background: var(--orb-3); top: 40%; left: 55%; opacity: 0.28; animation-delay: -10s; }
-    @keyframes floatOrb { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(60px, -45px) scale(1.15); } }
-
-    .glass {
-      background: var(--glass-bg);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid var(--glass-border);
-      box-shadow: 0 12px 40px rgba(2, 18, 38, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-    }
-
-    header {
-      position: sticky; top: 12px; z-index: 50; max-width: 1400px; margin: 12px auto 0;
-      padding: 12px 22px; border-radius: 20px; display: flex; flex-wrap: wrap;
-      align-items: center; justify-content: space-between; gap: 14px;
-    }
-
-    .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
-    .brand-logo {
-      width: 50px; height: 50px; border-radius: 15px;
-      background: linear-gradient(145deg, var(--sky-glow), var(--sky-mid) 60%, var(--sky-deep));
-      border: 1.5px solid rgba(186, 230, 253, 0.6); display: grid; place-items: center; flex-shrink: 0;
-    }
-    .brand h1 { font-size: 1.35rem; background: linear-gradient(to right, #ffffff, var(--text-muted)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .brand span { display: block; font-size: 0.76rem; color: var(--sky-cyan); letter-spacing: 1px; text-transform: uppercase; }
-
-    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-
-    .wallet-pill {
-      display: flex; align-items: center; gap: 12px; padding: 7px 14px; border-radius: 14px;
-      background: rgba(4, 27, 51, 0.55); border: 1px solid rgba(125, 211, 252, 0.45);
-    }
-    .wallet-amount { font-size: 1.15rem; font-weight: 800; color: var(--emerald); }
-    .wallet-label { font-size: 0.7rem; color: var(--text-muted); display: block; }
-
-    .user-chip {
-      display: inline-flex; align-items: center; gap: 10px; padding: 6px 13px; border-radius: 14px;
-      background: rgba(4, 27, 51, 0.6); border: 1px solid var(--glass-border);
-      font-size: 0.84rem; font-weight: 700; color: var(--text-main); cursor: pointer;
-    }
-    .avatar-img, .avatar-fallback {
-      width: 34px; height: 34px; border-radius: 999px; object-fit: cover;
-      border: 1.5px solid var(--sky-cyan); flex-shrink: 0;
-    }
-    .avatar-fallback {
-      background: linear-gradient(135deg, #4285f4, #34a853); color: #fff;
-      display: grid; place-items: center; font-size: 0.85rem; font-weight: 800;
-    }
-    .chip-meta { display: flex; flex-direction: column; line-height: 1.15; }
-    .chip-acc { font-size: 0.7rem; color: var(--sky-cyan); font-weight: 600; }
-
-    button { cursor: pointer; border: none; outline: none; font-weight: 700; transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease; }
-    button:active { transform: scale(0.96); }
-
-    .btn-primary { padding: 10px 18px; border-radius: 12px; color: #031528; background: linear-gradient(135deg, var(--sky-cyan), var(--sky-bright)); }
-    .btn-glass { padding: 10px 15px; border-radius: 12px; color: var(--text-main); background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(186, 230, 253, 0.35); }
-    .btn-glass:hover { background: rgba(56, 189, 248, 0.28); }
-    .btn-google {
-      width: 100%; padding: 13px 18px; border-radius: 14px; background: #ffffff; color: #0f172a;
-      display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 0.98rem; font-weight: 800;
-    }
-
-    main { max-width: 1400px; margin: 22px auto 40px; padding: 0 18px; }
-
-    .hero { border-radius: 26px; padding: 30px; margin-bottom: 28px; display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: center; }
-    .hero-badge { display: inline-flex; padding: 6px 14px; border-radius: 999px; background: rgba(56, 189, 248, 0.2); border: 1px solid rgba(125, 211, 252, 0.5); font-size: 0.82rem; font-weight: 700; margin-bottom: 12px; }
-    .hero h2 { font-size: clamp(1.65rem, 3vw, 2.45rem); line-height: 1.15; margin-bottom: 10px; }
-    .hero p { color: var(--text-muted); line-height: 1.6; max-width: 650px; }
-
-    .hero-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    .stat-box { padding: 16px; border-radius: 18px; background: rgba(4, 27, 51, 0.45); border: 1px solid rgba(186, 230, 253, 0.25); }
-    .stat-box strong { display: block; font-size: 1.35rem; color: var(--sky-cyan); margin-bottom: 4px; }
-    .stat-box span { font-size: 0.8rem; color: var(--text-muted); }
-
-    .limit-bar-wrap { grid-column: span 2; padding: 14px 16px; border-radius: 18px; background: rgba(4, 27, 51, 0.5); border: 1px solid rgba(125, 211, 252, 0.3); }
-    .limit-bar-top { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 8px; }
-    .progress-track { width: 100%; height: 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
-    .progress-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--sky-bright), var(--emerald)); transition: width 0.4s ease; }
-
-    .section-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; flex-wrap: wrap; gap: 10px; }
-    .games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 20px; }
-    .game-card { border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.25s ease, border-color 0.25s ease; }
-    .game-card:hover { transform: translateY(-6px); border-color: var(--sky-cyan); }
-
-    .card-preview { position: relative; height: 185px; background: radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.48), rgba(2, 16, 36, 0.98) 76%); display: flex; align-items: center; justify-content: center; }
-    .preview-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .pro-game-logo { position: relative; z-index: 2; width: 112px; height: 112px; border-radius: 28px; background: linear-gradient(155deg, rgba(255, 255, 255, 0.22), rgba(3, 21, 40, 0.94) 85%); border: 2px solid rgba(224, 242, 254, 0.65); display: grid; place-items: center; }
-    .card-badge-lvl, .card-badge-earn { position: absolute; top: 12px; z-index: 3; padding: 5px 11px; border-radius: 999px; font-size: 0.75rem; font-weight: 800; }
-    .card-badge-lvl { left: 12px; background: rgba(3, 21, 40, 0.78); color: var(--sky-cyan); border: 1px solid rgba(125, 211, 252, 0.45); }
-    .card-badge-earn { right: 12px; background: rgba(6, 78, 59, 0.82); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.55); }
-    .card-body { padding: 18px; display: flex; flex-direction: column; flex: 1; gap: 10px; }
-    .card-genre { font-size: 0.72rem; color: var(--sky-cyan); text-transform: uppercase; letter-spacing: 0.8px; }
-    .card-desc { font-size: 0.86rem; color: var(--text-muted); line-height: 1.45; flex: 1; }
-    .play-btn { width: 100%; padding: 11px; border-radius: 12px; font-size: 0.95rem; color: #031528; background: linear-gradient(135deg, var(--sky-cyan), var(--sky-bright)); }
-
-    .home-all-games-footer { margin-top: 34px; border-radius: 24px; padding: 22px; }
-    .home-all-games-footer h4 { font-size: 1.1rem; margin-bottom: 14px; color: var(--sky-cyan); }
-    .all-games-chips { display: flex; flex-wrap: wrap; gap: 10px; }
-    .game-chip-btn { padding: 9px 14px; border-radius: 12px; background: rgba(4, 27, 51, 0.65); border: 1px solid var(--glass-border); color: var(--text-main); font-size: 0.85rem; }
-
-    #game-stage-view { display: none; flex-direction: column; gap: 16px; }
-    .stage-topbar { border-radius: 18px; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
-    .stage-info { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-    .stage-pill { padding: 6px 14px; border-radius: 10px; background: rgba(4, 27, 51, 0.55); border: 1px solid rgba(125, 211, 252, 0.35); font-size: 0.88rem; font-weight: 700; }
-    .canvas-shell { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; background: #021122; border: 2px solid rgba(125, 211, 252, 0.45); }
-    #hd-game-canvas { width: 100%; height: 100%; display: block; touch-action: none; }
-    .stage-overlay { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(3, 21, 40, 0.68); backdrop-filter: blur(14px); z-index: 10; padding: 20px; }
-    .stage-overlay.active { display: flex; }
-    .overlay-card { max-width: 460px; width: 100%; padding: 30px; border-radius: 24px; text-align: center; background: rgba(8, 37, 68, 0.92); border: 1px solid rgba(125, 211, 252, 0.5); }
-    .reward-chip { display: inline-block; margin: 12px 0; padding: 8px 18px; border-radius: 999px; background: rgba(16, 185, 129, 0.22); border: 1px solid #34d399; color: #6ee7b7; font-size: 1.15rem; font-weight: 800; }
-    .overlay-actions { display: flex; justify-content: center; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
-
-    .touch-controls { border-radius: 18px; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-    .dpad { display: flex; gap: 8px; align-items: center; }
-    .ctrl-btn { width: 48px; height: 44px; border-radius: 12px; background: rgba(56, 189, 248, 0.2); border: 1px solid rgba(125, 211, 252, 0.45); color: #fff; font-size: 1.1rem; }
-
-    /* Gate / Modals */
-    .modal-backdrop { position: fixed; inset: 0; z-index: 120; display: none; align-items: center; justify-content: center; background: rgba(2, 14, 28, 0.82); backdrop-filter: blur(16px); padding: 18px; }
-    .modal-backdrop.open { display: flex; }
-    #auth-gate-modal { z-index: 250; }
-    .modal-box { width: 100%; max-width: 580px; max-height: 92vh; overflow-y: auto; border-radius: 26px; padding: 28px; background: rgba(7, 36, 66, 0.96); border: 1px solid var(--glass-border); box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7); }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-
-    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
-    .auth-tab { padding: 10px; border-radius: 12px; background: rgba(3, 21, 40, 0.65); color: var(--text-muted); border: 1px solid var(--glass-border); }
-    .auth-tab.active { background: linear-gradient(135deg, var(--sky-cyan), var(--sky-bright)); color: #031528; }
-
-    .profile-photo-row { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; padding: 14px; border-radius: 18px; background: rgba(3, 21, 40, 0.55); border: 1px solid rgba(186, 230, 253, 0.25); }
-    .profile-photo-preview { width: 76px; height: 76px; border-radius: 999px; object-fit: cover; border: 2.5px solid var(--sky-cyan); background: rgba(56, 189, 248, 0.18); display: grid; place-items: center; font-size: 1.6rem; font-weight: 800; overflow: hidden; flex-shrink: 0; }
-    .profile-photo-preview img { width: 100%; height: 100%; object-fit: cover; }
-
-    .form-group { margin-bottom: 13px; }
-    .form-group label { display: block; font-size: 0.84rem; color: var(--text-muted); margin-bottom: 6px; }
-    .form-group input, .form-group select { width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid rgba(125, 211, 252, 0.35); background: rgba(3, 21, 40, 0.72); color: #fff; font-size: 0.95rem; }
-
-    .theme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px; }
-    .theme-option { padding: 12px; border-radius: 14px; background: rgba(3, 21, 40, 0.55); border: 1.5px solid var(--glass-border); color: var(--text-main); font-size: 0.86rem; text-align: center; }
-    .theme-option.active { border-color: var(--emerald); box-shadow: 0 0 18px rgba(52, 211, 153, 0.35); }
-
-    .policy-box { padding: 15px 17px; border-radius: 16px; background: rgba(3, 21, 40, 0.72); border: 1px solid rgba(186, 230, 253, 0.28); font-size: 0.85rem; line-height: 1.65; color: var(--text-muted); margin-top: 10px; }
-    .policy-box h5 { color: var(--sky-cyan); margin: 10px 0 4px; font-size: 0.92rem; }
-    .policy-box h5:first-child { margin-top: 0; }
-
-    .account-footer-policy { margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(186, 230, 253, 0.22); }
-
-    .bottom-nav { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 95; width: min(680px, calc(100% - 24px)); padding: 8px; border-radius: 22px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .nav-btn { padding: 11px 12px; border-radius: 16px; background: transparent; color: var(--text-muted); font-size: 0.9rem; display: flex; align-items: center; justify-content: center; gap: 8px; }
-    .nav-btn.active, .nav-btn:hover { background: rgba(56, 189, 248, 0.24); color: #ffffff; border: 1px solid rgba(186, 230, 253, 0.4); }
-
-    .toast { position: fixed; top: 92px; right: 22px; z-index: 300; padding: 13px 20px; border-radius: 14px; background: rgba(6, 78, 59, 0.95); border: 1px solid #34d399; color: #ecfdf5; font-weight: 700; transform: translateY(-30px); opacity: 0; pointer-events: none; transition: all 0.3s ease; }
+    .toast { position: fixed; top: 80px; right: 18px; z-index: 220; padding: 12px 18px; border-radius: 12px; background: rgba(6,78,59,0.96); border: 1px solid #6ee7b7; color: #ecfdf5; font-weight: 800; transform: translateY(-20px); opacity: 0; pointer-events: none; transition: all 0.25s ease; }
     .toast.show { transform: translateY(0); opacity: 1; }
-
-    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } .theme-grid { grid-template-columns: 1fr; } }
+    code { color: var(--accent-soft); }
   </style>
 </head>
-<body class="auth-locked">
+<body>
+  <header class="glass">
+    <div style="cursor:pointer;" onclick="exitToHub()">
+      <strong>SkyBlur HD</strong>
+      <div id="user-badge" style="font-size:0.75rem;color:var(--accent-soft);">Guest Mode</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <div class="pill">Points: <span class="pts" id="ui-points">0</span></div>
+      <div class="pill">USD: <strong id="ui-usd">$0.00</strong></div>
+      <div class="pill">Rate: <span class="pts">100 pts = $0.05</span></div>
+    </div>
+  </header>
 
-  <canvas id="sky-bg-canvas"></canvas>
-  <div class="sky-blur-orbs">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
+  <main>
+    <section id="hub-view">
+      <div class="hero glass">
+        <div>
+          <h2>14 High-Graphic Games &amp; Ludo Hub</h2>
+          <p>Har level clear par <strong>+100 Points</strong>. AdMob bridge hooks ready hain — apni real Unit IDs <code>ADMOB_UNITS</code> mein daalein.</p>
+        </div>
+        <button class="btn-glass" onclick="triggerRewardedAdForPoints()">🎬 Rewarded Ad (+50 pts Bridge)</button>
+      </div>
+      <div class="games-grid" id="games-grid"></div>
+    </section>
+
+    <section id="stage-view">
+      <div class="topbar glass">
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <button class="btn-glass" onclick="exitToHub()">← Hub</button>
+          <strong id="stage-title">Game</strong>
+          <span class="pill" id="stage-level">Level 1</span>
+          <span class="pill" id="stage-obj">Score: 0</span>
+        </div>
+        <button class="btn-primary" onclick="restartGame()">↻ Restart</button>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="game-canvas" width="1920" height="1080"></canvas>
+        <div class="overlay" id="stage-overlay">
+          <div class="overlay-box">
+            <h3 id="ov-title" style="font-size:1.6rem;">Level Complete!</h3>
+            <p id="ov-desc" style="color:var(--muted);margin:10px 0 16px;"></p>
+            <button class="btn-primary" id="ov-next">Next Level →</button>
+            <button class="btn-glass" onclick="exitToHub()">Hub</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="bottom-action-row glass" aria-label="Quick Actions Row">
+    <div class="row-group">
+      <span class="pill">Pts: <span class="pts" id="row-points">0</span></span>
+      <input class="row-input" type="number" id="convert-pts-input" min="100" step="100" value="100" />
+      <button class="btn-primary" onclick="convertPointsToUsd()">Convert</button>
+      <button class="btn-glass" onclick="openWithdrawModal()">Withdraw</button>
+    </div>
+    <div class="row-group">
+      <button class="btn-google" onclick="openGoogleModal()">G Google Login</button>
+      <select class="btn-glass" id="theme-select" onchange="setTheme(this.value)">
+        <option value="sky">Theme: Sky</option>
+        <option value="solar">Theme: Solar</option>
+        <option value="emerald">Theme: Emerald</option>
+      </select>
+      <button class="btn-glass" onclick="openSettingsModal()">⚙ Settings</button>
+      <a class="btn-link btn-apk" href="./downloads/SkyBlur-HD-Arcade.apk" download="SkyBlur-HD-Arcade.apk" onclick="toastMsg('APK link clicked — upload file to ./downloads/')">APK</a>
+    </div>
   </div>
 
-  <!-- LOGIN-FIRST GATE (Opens before website/games) -->
-  <div class="modal-backdrop open" id="auth-gate-modal" aria-modal="true" role="dialog">
-    <div class="modal-box">
-      <div class="modal-header">
-        <div>
-          <h3 style="font-size: 1.4rem;">🔐 SkyBlur HD Account &amp; Login</h3>
-          <span style="font-size: 0.82rem; color: var(--sky-cyan);">Sign in or create an account to enter games</span>
-        </div>
-      </div>
-
-      <div class="auth-tabs">
-        <button type="button" class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Gmail Login</button>
-        <button type="button" class="auth-tab" id="tab-create" onclick="switchAuthTab('create')">Create Account</button>
-      </div>
-
-      <div class="profile-photo-row">
-        <div class="profile-photo-preview" id="gate-photo-preview">G</div>
-        <div style="flex: 1;">
-          <label for="gate-photo-input" class="btn-glass" style="display: inline-block; cursor: pointer; font-size: 0.84rem;">📷 Upload Account Photo</label>
-          <input type="file" id="gate-photo-input" accept="image/*" style="display: none;" onchange="handlePhotoUpload(event, 'gate')" />
-          <div style="font-size: 0.76rem; color: var(--text-muted); margin-top: 6px;">Optional separate photo for your account</div>
-        </div>
-      </div>
-
-      <form id="auth-gate-form" onsubmit="handleGateSubmit(event)">
-        <div class="form-group">
-          <label>Account Number (Separate ID)</label>
-          <input type="text" id="gate-account-number" placeholder="e.g. SB-104829" required />
-        </div>
-        <div class="form-group" id="gate-name-group" style="display: none;">
-          <label>Full Name</label>
-          <input type="text" id="gate-name" placeholder="Enter your name" />
-        </div>
-        <div class="form-group">
-          <label>Gmail Address</label>
-          <input type="email" id="gate-email" placeholder="yourname@gmail.com" required />
-        </div>
-        <button type="submit" class="btn-google" id="gate-submit-btn">
-          <svg width="20" height="20" viewBox="0 0 48 48">
-            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-            <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
-            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-          </svg>
-          <span id="gate-submit-label">Continue with Google (Gmail)</span>
-        </button>
+  <div class="modal-bg" id="google-modal">
+    <div class="modal">
+      <div class="modal-head"><h3>Custom Google Login (Demo)</h3><button class="btn-glass" onclick="closeModals()">✕</button></div>
+      <form onsubmit="saveGoogleLogin(event)">
+        <div class="field"><label>Name</label><input type="text" id="g-name" required /></div>
+        <div class="field"><label>Email</label><input type="email" id="g-email" required /></div>
+        <button class="btn-google" style="width:100%;justify-content:center;" type="submit">Continue with Google</button>
       </form>
-
-      <div class="account-footer-policy">
-        <button type="button" class="btn-glass" style="width: 100%;" onclick="openPrivacyModal()">📄 Read Privacy Policy</button>
-      </div>
     </div>
   </div>
 
-  <!-- MAIN APP SHELL -->
-  <div id="app-shell">
-    <header class="glass">
-      <div class="brand" onclick="exitToHub()">
-        <div class="brand-logo" aria-label="SkyBlur HD Arcade Logo">
-          <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
-            <path d="M32 4L56 16V34C56 47.5 45.6 56.8 32 60C18.4 56.8 8 47.5 8 34V16L32 4Z" fill="#07325a" stroke="#e0f2fe" stroke-width="2.5"/>
-            <path d="M36 12L18 35H30.5L26.5 52L46 28H33.5L36 12Z" fill="#7dd3fc"/>
-          </svg>
-        </div>
-        <div>
-          <h1>SkyBlur HD Arcade</h1>
-          <span>14 Multi-Level Full HD Games</span>
-        </div>
-      </div>
-
-      <div class="header-actions">
-        <div class="wallet-pill">
-          <div>
-            <span class="wallet-label">EARNED BALANCE ($0.08 / LVL)</span>
-            <span class="wallet-amount" id="ui-balance">$0.00</span>
-          </div>
-          <button class="btn-primary" onclick="openWithdrawModal()">Withdraw</button>
-        </div>
-        <div class="user-chip" id="header-user-chip" onclick="openAccountModal()">
-          <span class="avatar-fallback" id="header-user-avatar">G</span>
-          <div class="chip-meta">
-            <span id="header-user-text">Account</span>
-            <span class="chip-acc" id="header-acc-number">SB-000000</span>
-          </div>
-        </div>
-        <button class="btn-glass" id="sound-toggle-btn" onclick="toggleSound()">🔊 SFX: ON</button>
-      </div>
-    </header>
-
-    <main>
-      <section id="hub-view">
-        <div class="hero glass">
-          <div>
-            <div class="hero-badge">✨ FULL HD 1920×1080 CANVAS • LUDO &amp; ARCADE HUB</div>
-            <h2>Play 14 Dynamic HD Games &amp; Ludo. Earn $0.08 Per Level!</h2>
-            <p>
-              Every game features escalating multi-level gameplay with 60FPS neon graphics and synthesized audio.
-              Clear any level across all 14 games (including Neon Ludo, Air Hockey, Turbo Racer &amp; Blade Slicer) to earn <strong>+$0.08</strong>!
-            </p>
-          </div>
-
-          <div class="hero-stats">
-            <div class="stat-box">
-              <strong id="ui-total-levels">0</strong>
-              <span>Total Levels Cleared</span>
-            </div>
-            <div class="stat-box">
-              <strong>$0.08</strong>
-              <span>Reward Per Level Clear</span>
-            </div>
-            <div class="limit-bar-wrap">
-              <div class="limit-bar-top">
-                <span>Max Withdrawal Limit Cap ($10.00)</span>
-                <span id="ui-limit-text">$0.00 / $10.00</span>
-              </div>
-              <div class="progress-track">
-                <div class="progress-fill" id="ui-limit-bar"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="section-title" id="all-games-section">
-          <h3>🎮 All 14 Full HD Multi-Level Games (With Ludo)</h3>
-          <span style="color: var(--text-muted); font-size: 0.9rem;">Click any game to launch in Full HD 16:9 Stage</span>
-        </div>
-
-        <div class="games-grid" id="games-grid"></div>
-
-        <div class="home-all-games-footer glass">
-          <h4>⚡ Quick Launch — All 14 Games on Home</h4>
-          <div class="all-games-chips" id="home-games-chips"></div>
-        </div>
-      </section>
-
-      <section id="game-stage-view">
-        <div class="stage-topbar glass">
-          <div class="stage-info">
-            <button class="btn-glass" onclick="exitToHub()">← Back to 14 Games</button>
-            <h3 id="stage-game-title" style="font-size: 1.2rem;">Game Title</h3>
-            <span class="stage-pill" id="stage-level-pill">Level 1</span>
-            <span class="stage-pill" id="stage-objective-pill" style="color: #7dd3fc;">Objective: 0 / 10</span>
-          </div>
-          <div class="stage-info">
-            <span class="stage-pill" style="color: #6ee7b7;">Clear = +$0.08</span>
-            <button class="btn-glass" onclick="restartCurrentLevel()">↻ Restart</button>
-            <button class="btn-primary" onclick="toggleFullscreen()">⛶ Full HD</button>
-          </div>
-        </div>
-
-        <div class="canvas-shell" id="canvas-shell">
-          <canvas id="hd-game-canvas" width="1920" height="1080"></canvas>
-          <div class="stage-overlay" id="stage-overlay">
-            <div class="overlay-card">
-              <h3 id="ov-title">Level 1 Complete!</h3>
-              <p id="ov-desc" style="color: var(--text-muted); line-height: 1.5;"></p>
-              <div class="reward-chip" id="ov-reward">+$0.08 Credited!</div>
-              <div class="overlay-actions">
-                <button class="btn-primary" id="ov-primary-btn">Next Level →</button>
-                <button class="btn-glass" onclick="exitToHub()">All Games</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="touch-controls glass">
-          <div class="dpad">
-            <button class="ctrl-btn" onpointerdown="virtualKey('ArrowLeft', true)" onpointerup="virtualKey('ArrowLeft', false)" onpointerleave="virtualKey('ArrowLeft', false)">◀</button>
-            <button class="ctrl-btn" onpointerdown="virtualKey('ArrowUp', true)" onpointerup="virtualKey('ArrowUp', false)" onpointerleave="virtualKey('ArrowUp', false)">▲</button>
-            <button class="ctrl-btn" onpointerdown="virtualKey('ArrowDown', true)" onpointerup="virtualKey('ArrowDown', false)" onpointerleave="virtualKey('ArrowDown', false)">▼</button>
-            <button class="ctrl-btn" onpointerdown="virtualKey('ArrowRight', true)" onpointerup="virtualKey('ArrowRight', false)" onpointerleave="virtualKey('ArrowRight', false)">▶</button>
-            <button class="ctrl-btn" style="width: 90px; font-size: 0.85rem; font-weight: 800;" onpointerdown="virtualKey('Space', true)" onpointerup="virtualKey('Space', false)" onpointerleave="virtualKey('Space', false)">ACTION</button>
-          </div>
-          <div class="controls-hint" id="stage-controls-hint">Use Arrow Keys / WASD / Mouse or Touch controls above.</div>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <!-- Bottom Nav: Games -> Settings -> Account -->
-  <nav class="bottom-nav glass" aria-label="Primary Bottom Navigation">
-    <button class="nav-btn active" id="nav-games" onclick="navToGames()">🎮 Games</button>
-    <button class="nav-btn" id="nav-settings" onclick="openSettingsModal()">⚙️ Settings</button>
-    <button class="nav-btn" id="nav-login" onclick="openAccountModal()">👤 Account</button>
-  </nav>
-
-  <!-- Settings Modal (Theme + Privacy Policy) -->
-  <div class="modal-backdrop" id="settings-modal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <div>
-          <h3 style="font-size: 1.35rem;">⚙️ Settings</h3>
-          <span style="font-size: 0.8rem; color: var(--sky-cyan);">Theme &amp; Privacy Policy</span>
-        </div>
-        <button class="btn-glass" onclick="closeSettingsModal()">✕</button>
-      </div>
-
-      <div class="form-group">
-        <label>App Theme</label>
-        <div class="theme-grid">
-          <button type="button" class="theme-option" data-theme-choice="sky" onclick="setTheme('sky')">🌊 Sky Blur</button>
-          <button type="button" class="theme-option" data-theme-choice="midnight" onclick="setTheme('midnight')">🌌 Midnight Neon</button>
-          <button type="button" class="theme-option" data-theme-choice="solar" onclick="setTheme('solar')">☀️ Solar Gold</button>
-        </div>
-      </div>
-
-      <div class="account-footer-policy">
-        <button type="button" class="btn-glass" style="width: 100%;" onclick="openPrivacyModal()">📄 Privacy Policy</button>
-      </div>
+  <div class="modal-bg" id="settings-modal">
+    <div class="modal">
+      <div class="modal-head"><h3>⚙ Settings</h3><button class="btn-glass" onclick="closeModals()">✕</button></div>
+      <div class="field"><label><input type="checkbox" id="set-bloom" checked onchange="document.body.classList.toggle('low-bloom',!this.checked);state.bloom=this.checked;saveState();" /> High Brightness / Bloom</label></div>
+      <button class="btn-glass" style="width:100%;" onclick="resetProgress()">Reset Points &amp; USD</button>
     </div>
   </div>
 
-  <!-- Account Modal (Separate Photo + Account Number + Gmail + Privacy Policy underneath) -->
-  <div class="modal-backdrop" id="account-modal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <div>
-          <h3 style="font-size: 1.35rem;">👤 Account Profile</h3>
-          <span style="font-size: 0.8rem; color: var(--sky-cyan);">Photo, Account Number &amp; Gmail</span>
-        </div>
-        <button class="btn-glass" onclick="closeAccountModal()">✕</button>
-      </div>
-
-      <div class="profile-photo-row">
-        <div class="profile-photo-preview" id="acc-photo-preview">G</div>
-        <div style="flex: 1;">
-          <label for="acc-photo-input" class="btn-glass" style="display: inline-block; cursor: pointer; font-size: 0.84rem;">📷 Change Account Photo</label>
-          <input type="file" id="acc-photo-input" accept="image/*" style="display: none;" onchange="handlePhotoUpload(event, 'account')" />
-          <div style="font-size: 0.76rem; color: var(--text-muted); margin-top: 6px;">Separate account photo saved locally</div>
-        </div>
-      </div>
-
-      <form onsubmit="saveAccountProfile(event)">
-        <div class="form-group">
-          <label>Account Number (Separate)</label>
-          <input type="text" id="acc-number-input" required />
-        </div>
-        <div class="form-group">
-          <label>Display Name</label>
-          <input type="text" id="acc-name-input" required />
-        </div>
-        <div class="form-group">
-          <label>Gmail Address</label>
-          <input type="email" id="acc-email-input" required />
-        </div>
-        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-          <button type="submit" class="btn-primary" style="flex: 1;">Save Account</button>
-          <button type="button" class="btn-glass" onclick="logoutToGate()">Sign Out</button>
-        </div>
+  <div class="modal-bg" id="withdraw-modal">
+    <div class="modal">
+      <div class="modal-head"><h3>💳 Withdraw USD (Max $10.00)</h3><button class="btn-glass" onclick="closeModals()">✕</button></div>
+      <form onsubmit="submitWithdraw(event)">
+        <div class="field"><label>Amount (USD)</label><input type="number" id="wd-amt" step="0.05" min="0.05" max="10" required /></div>
+        <div class="field"><label>Method</label><select><option>JazzCash</option><option>EasyPaisa</option><option>PayPal</option><option>USDT (TRC20)</option></select></div>
+        <div class="field"><label>Account</label><input type="text" required /></div>
+        <button class="btn-primary" style="width:100%;" type="submit">Request Withdrawal</button>
       </form>
-
-      <!-- Privacy Policy option directly underneath Account -->
-      <div class="account-footer-policy">
-        <button type="button" class="btn-glass" style="width: 100%;" onclick="openPrivacyModal()">📄 Privacy Policy</button>
-      </div>
     </div>
   </div>
 
-  <!-- Written Privacy Policy Modal -->
-  <div class="modal-backdrop" id="privacy-modal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <div>
-          <h3 style="font-size: 1.35rem;">📄 Privacy Policy</h3>
-          <span style="font-size: 0.8rem; color: var(--sky-cyan);">SkyBlur HD Arcade Data &amp; Account Notice</span>
-        </div>
-        <button class="btn-glass" onclick="closePrivacyModal()">✕</button>
-      </div>
-      <div class="policy-box">
-        <h5>1. Information You Provide</h5>
-        <p>When you sign in or create an account, you may enter your Gmail address, display name, a separate Account Number, and an optional Account Photo.</p>
-        <h5>2. Local Storage Only</h5>
-        <p>Your account profile, uploaded photo (encoded locally), theme selection, game level progress, withdrawal history, and demo wallet balance are stored in your browser's <code>localStorage</code>.</p>
-        <h5>3. Google / Gmail Authentication</h5>
-        <p>This frontend build provides a local Gmail login/account-creation gate. Connecting production Google OAuth requires a backend server or verified Google Identity Services client ID.</p>
-        <h5>4. Audio &amp; Demo Wallet</h5>
-        <p>Sound effects are synthesized locally via Web Audio API. Wallet balances and withdrawal requests are simulated for gameplay and require a verified payout gateway for real transactions.</p>
-        <h5>5. Your Controls</h5>
-        <p>You can update your photo, account number, or email anytime in Account Profile, or sign out to lock the app and clear your active session.</p>
-      </div>
-      <button type="button" class="btn-primary" style="width: 100%; margin-top: 16px;" onclick="closePrivacyModal()">Close Privacy Policy</button>
-    </div>
-  </div>
-
-  <!-- Withdraw Modal -->
-  <div class="modal-backdrop" id="withdraw-modal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <div>
-          <h3 style="font-size: 1.35rem;">💳 Wallet &amp; Withdrawal</h3>
-          <span style="font-size: 0.8rem; color: var(--sky-cyan);">Max Withdrawal Limit: $10.00 per request</span>
-        </div>
-        <button class="btn-glass" onclick="closeWithdrawModal()">✕</button>
-      </div>
-      <div class="stat-box" style="margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center;">
-        <div><span>Available Balance</span><strong id="modal-balance" style="color: var(--emerald); font-size: 1.6rem;">$0.00</strong></div>
-        <div style="text-align: right;"><span>Max Limit</span><strong style="color: var(--sky-cyan);">$10.00</strong></div>
-      </div>
-      <form onsubmit="handleWithdraw(event)">
-        <div class="form-group">
-          <label>Withdrawal Amount (Min $0.08 — Max $10.00)</label>
-          <input type="number" id="wd-amount" step="0.01" min="0.08" max="10.00" required />
-        </div>
-        <div class="form-group">
-          <label>Payout Method</label>
-          <select id="wd-method">
-            <option value="JazzCash">JazzCash Mobile Wallet</option>
-            <option value="EasyPaisa">EasyPaisa Wallet</option>
-            <option value="PayPal">PayPal</option>
-            <option value="USDT (TRC20)">Crypto (USDT TRC20)</option>
-            <option value="Bank Transfer">Bank Account Transfer</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Account Number / Email / Wallet Address</label>
-          <input type="text" id="wd-account" required />
-        </div>
-        <button type="submit" class="btn-primary" style="width: 100%; padding: 13px;">Confirm Withdrawal Request</button>
-      </form>
-      <div class="history-list" id="wd-history" style="margin-top: 16px;"></div>
-    </div>
-  </div>
-
-  <div class="toast" id="toast">Updated!</div>
+  <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = 'skyblur_hd_arcade_v2';
-    const REWARD_PER_LEVEL = 0.08;
-    const MAX_WITHDRAW_LIMIT = 10.00;
-    const TOTAL_GAMES = 14;
+    // Replace these placeholders with your real AdMob Unit IDs inside your Android APK wrapper
+    const ADMOB_UNITS = {
+      appId: 'ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY',
+      banner: 'ca-app-pub-XXXXXXXXXXXXXXXX/1111111111',
+      interstitial: 'ca-app-pub-XXXXXXXXXXXXXXXX/2222222222',
+      rewarded: 'ca-app-pub-XXXXXXXXXXXXXXXX/3333333333'
+    };
 
-    let appState = loadState();
-    let draftPhoto = appState.user?.photo || '';
-    let authTab = 'login';
-    let soundEnabled = true;
-    let audioCtx = null;
-
-    function generateAccountNumber() {
-      return 'SB-' + Math.floor(100000 + Math.random() * 900000);
-    }
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const p = JSON.parse(raw);
-          if (p && Array.isArray(p.levels)) {
-            while (p.levels.length < TOTAL_GAMES) p.levels.push(1);
-            return {
-              balance: p.balance || 0,
-              totalCleared: p.totalCleared || 0,
-              levels: p.levels,
-              withdrawals: p.withdrawals || [],
-              theme: p.theme || 'sky',
-              user: p.user || null
-            };
-          }
-        }
-      } catch (e) {}
-      return { balance: 0, totalCleared: 0, levels: Array(TOTAL_GAMES).fill(1), withdrawals: [], theme: 'sky', user: null };
-    }
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      updateWalletUI();
-      updateUserUI();
-    }
-
-    function roundMoney(n) { return Math.round(n * 100) / 100; }
-
-    function setTheme(theme) {
-      appState.theme = ['sky', 'midnight', 'solar'].includes(theme) ? theme : 'sky';
-      document.documentElement.setAttribute('data-theme', appState.theme);
-      document.querySelectorAll('.theme-option').forEach(btn => btn.classList.toggle('active', btn.dataset.themeChoice === appState.theme));
-      saveState();
-      showToast(`Theme: ${appState.theme.toUpperCase()}`);
-    }
-
-    function renderAvatar(el, user, fallbackText = 'G') {
-      if (user && user.photo) {
-        el.innerHTML = `<img src="${user.photo}" alt="Account photo" style="width:100%;height:100%;object-fit:cover;border-radius:999px;" />`;
-      } else {
-        const letter = ((user && (user.name || user.email)) || fallbackText).charAt(0).toUpperCase();
-        el.textContent = letter;
-      }
-    }
-
-    function updateUserUI() {
-      const hasUser = !!(appState.user && appState.user.email);
-      document.body.classList.toggle('auth-locked', !hasUser);
-      document.getElementById('auth-gate-modal').classList.toggle('open', !hasUser);
-
-      const chipAvatar = document.getElementById('header-user-avatar');
-      const chipText = document.getElementById('header-user-text');
-      const chipAcc = document.getElementById('header-acc-number');
-
-      if (hasUser) {
-        renderAvatar(chipAvatar, appState.user);
-        chipText.textContent = appState.user.name || appState.user.email.split('@')[0];
-        chipAcc.textContent = appState.user.accountNumber || 'SB-000000';
-      } else {
-        chipAvatar.textContent = 'G';
-        chipText.textContent = 'Account';
-        chipAcc.textContent = 'Locked';
-      }
-    }
-
-    function switchAuthTab(tab) {
-      authTab = tab;
-      document.getElementById('tab-login').classList.toggle('active', tab === 'login');
-      document.getElementById('tab-create').classList.toggle('active', tab === 'create');
-      document.getElementById('gate-name-group').style.display = tab === 'create' ? 'block' : 'none';
-      document.getElementById('gate-submit-label').textContent = tab === 'create' ? 'Create Account & Play' : 'Continue with Google (Gmail)';
-    }
-
-    function handlePhotoUpload(e, target) {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        draftPhoto = reader.result;
-        const previewId = target === 'gate' ? 'gate-photo-preview' : 'acc-photo-preview';
-        document.getElementById(previewId).innerHTML = `<img src="${draftPhoto}" alt="Preview" />`;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function handleGateSubmit(e) {
-      e.preventDefault();
-      const email = document.getElementById('gate-email').value.trim().toLowerCase();
-      const accNo = document.getElementById('gate-account-number').value.trim() || generateAccountNumber();
-      const name = document.getElementById('gate-name').value.trim() || email.split('@')[0];
-      if (!email.includes('@')) { alert('Enter a valid Gmail address.'); return; }
-
-      appState.user = {
-        email,
-        name,
-        accountNumber: accNo,
-        photo: draftPhoto || appState.user?.photo || ''
-      };
-      saveState();
-      playWinFanfare();
-      showToast(`Welcome ${name} (${accNo})`);
-    }
-
-    function openAccountModal() {
-      if (!appState.user) return;
-      draftPhoto = appState.user.photo || '';
-      renderAvatar(document.getElementById('acc-photo-preview'), appState.user);
-      document.getElementById('acc-number-input').value = appState.user.accountNumber || generateAccountNumber();
-      document.getElementById('acc-name-input').value = appState.user.name || '';
-      document.getElementById('acc-email-input').value = appState.user.email || '';
-      setActiveNav('nav-login');
-      document.getElementById('account-modal').classList.add('open');
-    }
-
-    function closeAccountModal() {
-      document.getElementById('account-modal').classList.remove('open');
-      setActiveNav('nav-games');
-    }
-
-    function saveAccountProfile(e) {
-      e.preventDefault();
-      appState.user = {
-        accountNumber: document.getElementById('acc-number-input').value.trim() || generateAccountNumber(),
-        name: document.getElementById('acc-name-input').value.trim() || 'Player',
-        email: document.getElementById('acc-email-input').value.trim().toLowerCase(),
-        photo: draftPhoto
-      };
-      saveState();
-      showToast('Account profile updated!');
-      closeAccountModal();
-    }
-
-    function logoutToGate() {
-      appState.user = null;
-      draftPhoto = '';
-      document.getElementById('gate-photo-preview').textContent = 'G';
-      document.getElementById('gate-account-number').value = generateAccountNumber();
-      closeAccountModal();
-      closeSettingsModal();
-      saveState();
-      showToast('Signed out. Please log in to continue.');
-    }
-
-    function openSettingsModal() {
-      setActiveNav('nav-settings');
-      setTheme(appState.theme || 'sky');
-      document.getElementById('settings-modal').classList.add('open');
-    }
-    function closeSettingsModal() {
-      document.getElementById('settings-modal').classList.remove('open');
-      setActiveNav('nav-games');
-    }
-
-    function openPrivacyModal() { document.getElementById('privacy-modal').classList.add('open'); }
-    function closePrivacyModal() { document.getElementById('privacy-modal').classList.remove('open'); }
-
-    function setActiveNav(id) {
-      ['nav-games', 'nav-settings', 'nav-login'].forEach(btnId => document.getElementById(btnId)?.classList.toggle('active', btnId === id));
-    }
-    function navToGames() {
-      setActiveNav('nav-games');
-      if (activeGameIdx !== null) exitToHub();
-      document.getElementById('all-games-section')?.scrollIntoView({ behavior: 'smooth' });
-    }
-
-    function playTone(freq = 520, duration = 0.09, type = 'sine', vol = 0.12) {
-      if (!soundEnabled) return;
-      try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-        osc.type = type; osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-        osc.connect(gain); gain.connect(audioCtx.destination);
-        osc.start(); osc.stop(audioCtx.currentTime + duration);
-      } catch (e) {}
-    }
-    function playWinFanfare() { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => setTimeout(() => playTone(f, 0.18, 'triangle', 0.16), i * 90)); }
-    function toggleSound() { soundEnabled = !soundEnabled; document.getElementById('sound-toggle-btn').textContent = soundEnabled ? '🔊 SFX: ON' : '🔇 SFX: OFF'; }
-    function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3000); }
-
-    (function initSkyBackground() {
-      const c = document.getElementById('sky-bg-canvas'), ctx = c.getContext('2d');
-      let w, h;
-      const pts = Array.from({ length: 65 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 2.5 + 0.8, vy: -Math.random() * 0.0004 - 0.0001, alpha: Math.random() * 0.6 + 0.2 }));
-      const resize = () => { w = c.width = window.innerWidth; h = c.height = window.innerHeight; };
-      window.addEventListener('resize', resize); resize();
-      (function tick() {
-        ctx.clearRect(0, 0, w, h);
-        for (const p of pts) { p.y += p.vy; if (p.y < 0) p.y = 1; ctx.beginPath(); ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2); ctx.fillStyle = `rgba(186,230,253,${p.alpha})`; ctx.fill(); }
-        requestAnimationFrame(tick);
-      })();
-    })();
-
+    const KEY = 'skyblur_full_script_v1';
     const GAMES = [
-      { id: 0, title: 'Sky Neon Breaker', genre: 'Arcade Brick', icon: '🧱', desc: 'Smash glowing crystal walls across multi-pattern levels.', hint: 'Mouse or Left/Right keys.' },
-      { id: 1, title: 'Aero Strike X', genre: 'Sky Shooter', icon: '✈️', desc: 'Blast escalating drone waves out of the stratosphere.', hint: 'Mouse or Arrow/WASD keys.' },
-      { id: 2, title: 'Cyber Snake HD', genre: 'Neon Reflex', icon: '🐍', desc: 'Guide a glowing cyber serpent through energy cores.', hint: 'Arrow Keys / WASD.' },
-      { id: 3, title: 'Sky Flappy Jet', genre: 'Flight Action', icon: '🚀', desc: 'Thread your jet through narrow sky-tower gates.', hint: 'Click, Tap, or Space.' },
-      { id: 4, title: 'Orbit Dodge', genre: 'Arena Survival', icon: '🌀', desc: 'Collect golden stars while dodging laser orbs.', hint: 'Mouse or Arrow/WASD keys.' },
-      { id: 5, title: 'Crystal Catcher', genre: 'Sky Reflex', icon: '💎', desc: 'Catch falling diamonds and dodge shock mines.', hint: 'Mouse or Left/Right keys.' },
-      { id: 6, title: 'Pulse Memory Matrix', genre: 'Brain Synth', icon: '🟦', desc: 'Repeat holographic light sequences with synth tones.', hint: 'Tap glowing pads in order.' },
-      { id: 7, title: 'Sky Runner Dash', genre: 'Cyber Runner', icon: '⚡', desc: 'Sprint & double-jump across skyline obstacles.', hint: 'Space / Tap to double jump.' },
-      { id: 8, title: 'Astro Asteroid Blast', genre: 'Space Turret', icon: '☄️', desc: 'Aim 360° plasma cannons and shatter meteors.', hint: 'Aim with Mouse, hold to fire.' },
-      { id: 9, title: 'Bubble Sky Pop', genre: 'Precision Pop', icon: '🫧', desc: 'Pop kinetic sky bubbles before time runs out.', hint: 'Tap bubbles; avoid red mines.' },
-      { id: 10, title: 'Sky Neon Ludo', genre: 'Board Classic', icon: '🎲', desc: 'Roll neon dice and race tokens to Home.', hint: 'Tap the dice to roll.' },
-      { id: 11, title: 'Cyber Air Hockey', genre: 'Arcade Sports', icon: '🏒', desc: 'Smash supersonic pucks past smart AI strikers.', hint: 'Move striker with Mouse/Touch.' },
-      { id: 12, title: 'Turbo Sky Racer', genre: 'Highway Drift', icon: '🏎️', desc: 'Weave through 4-lane cyber traffic at high speed.', hint: 'Tap left/right of your car.' },
-      { id: 13, title: 'Sky Blade Slicer', genre: 'Action Swipe', icon: '⚔️', desc: 'Slice airborne crystals and dodge explosive mines.', hint: 'Hold & drag across crystals.' }
+      { id: 0, title: 'Cyber Snake HD', tag: 'Snake Logo', desc: 'Glowing snake se cores collect karein.' },
+      { id: 1, title: 'Aero Arrow Strike', tag: 'Arrow Logo', desc: 'Arrow fighter se targets hit karein.' },
+      { id: 2, title: 'Sky Neon Breaker', tag: 'Arcade Brick', desc: 'Bricks tor kar +100 pts earn karein.' },
+      { id: 3, title: 'Sky Neon Ludo', tag: 'Board Classic', desc: 'Dice roll & race tokens.' }
     ];
 
-    function renderGamesGrid() {
-      const grid = document.getElementById('games-grid'), chips = document.getElementById('home-games-chips');
-      grid.innerHTML = ''; chips.innerHTML = '';
+    let state = loadState(), activeIdx = null, cleanupFn = null;
+    function loadState() { try { const r = localStorage.getItem(KEY); if (r) return JSON.parse(r); } catch (e) {} return { points: 0, usd: 0, levels: Array(GAMES.length).fill(1), theme: 'sky', bloom: true, user: null }; }
+    function saveState() { localStorage.setItem(KEY, JSON.stringify(state)); renderUI(); }
+    function round2(n) { return Math.round(n * 100) / 100; }
+    function toastMsg(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2600); }
+    function setTheme(v) { state.theme = v; saveState(); }
+
+    function notifyAdMobBanner() {
+      if (window.AndroidAdMob?.showBanner) window.AndroidAdMob.showBanner(ADMOB_UNITS.banner);
+    }
+    function notifyAdMobInterstitial() {
+      if (window.AndroidAdMob?.showInterstitial) window.AndroidAdMob.showInterstitial(ADMOB_UNITS.interstitial);
+    }
+    function triggerRewardedAdForPoints() {
+      if (window.AndroidAdMob?.showRewarded) {
+        window.onAdMobRewardEarned = () => { state.points += 50; saveState(); toastMsg('+50 Points from AdMob Rewarded Ad!'); };
+        window.AndroidAdMob.showRewarded(ADMOB_UNITS.rewarded);
+      } else {
+        toastMsg('AdMob bridge sirf Android APK WebView mein active hota hai.');
+      }
+    }
+
+    function getLogoSVG(id) {
+      if (id === 0) return `<svg width="72" height="72" viewBox="0 0 84 84" fill="none"><path d="M18 62H50C60 62 66 56 66 47C66 38 58 35 46 35H34C24 35 19 30 19 23C19 16 26 13 38 13H56" stroke="#34d399" stroke-width="11" stroke-linecap="round"/><circle cx="60" cy="15" r="9" fill="#6ee7b7" stroke="#fff" stroke-width="2"/></svg>`;
+      if (id === 1) return `<svg width="72" height="72" viewBox="0 0 84 84" fill="none"><path d="M16 68L64 20" stroke="#7dd3fc" stroke-width="8" stroke-linecap="round"/><path d="M36 16H68V48" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+      return `<svg width="70" height="70" viewBox="0 0 80 80" fill="none"><polygon points="40,10 68,40 40,70 12,40" fill="rgba(56,189,248,0.28)" stroke="#fff" stroke-width="3"/></svg>`;
+    }
+
+    function renderUI() {
+      document.getElementById('ui-points').textContent = state.points;
+      document.getElementById('row-points').textContent = state.points;
+      document.getElementById('ui-usd').textContent = `$${round2(state.usd).toFixed(2)}`;
+      document.getElementById('user-badge').textContent = state.user ? `${state.user.name} (${state.user.email})` : 'Guest Mode';
+      document.getElementById('theme-select').value = state.theme || 'sky';
+      document.getElementById('set-bloom').checked = state.bloom !== false;
+      document.body.classList.toggle('low-bloom', state.bloom === false);
+      if (state.theme && state.theme !== 'sky') document.body.setAttribute('data-theme', state.theme);
+      else document.body.removeAttribute('data-theme');
+
+      const grid = document.getElementById('games-grid');
+      grid.innerHTML = '';
       GAMES.forEach((g, idx) => {
-        const lvl = appState.levels[idx] || 1;
-        const card = document.createElement('div');
-        card.className = 'game-card glass';
-        card.innerHTML = `<div class="card-preview"><canvas class="preview-canvas" width="320" height="185"></canvas><div class="pro-game-logo" style="font-size:3.2rem;">${g.icon}</div><span class="card-badge-lvl">LVL ${lvl}</span><span class="card-badge-earn">+$0.08 / Lvl</span></div><div class="card-body"><h4>${g.title}</h4><span class="card-genre">${g.genre} • Multi-Level</span><p class="card-desc">${g.desc}</p><button class="play-btn" onclick="launchGame(${idx})">▶ Play Level ${lvl}</button></div>`;
-        grid.appendChild(card);
-        const chip = document.createElement('button');
-        chip.className = 'game-chip-btn'; chip.textContent = `${g.icon} ${g.title}`; chip.onclick = () => launchGame(idx);
-        chips.appendChild(chip);
+        const lvl = state.levels[idx] || 1;
+        const c = document.createElement('div');
+        c.className = 'game-card glass';
+        c.innerHTML = `<div class="preview"><div class="logo-box">${getLogoSVG(g.id)}</div><span class="badge badge-l">LVL ${lvl}</span><span class="badge badge-r">+100 PTS</span></div>
+          <div class="card-body"><h4>${g.title}</h4><span style="font-size:0.75rem;color:var(--accent-soft);font-weight:800;">${g.tag}</span><p>${g.desc}</p><button class="btn-primary" onclick="launchGame(${idx})">▶ Play Level ${lvl}</button></div>`;
+        grid.appendChild(c);
       });
     }
 
-    function updateWalletUI() {
-      const bal = roundMoney(appState.balance);
-      document.getElementById('ui-balance').textContent = `$${bal.toFixed(2)}`;
-      document.getElementById('modal-balance').textContent = `$${bal.toFixed(2)}`;
-      document.getElementById('ui-total-levels').textContent = appState.totalCleared;
-      const capped = Math.min(bal, MAX_WITHDRAW_LIMIT);
-      document.getElementById('ui-limit-text').textContent = `$${capped.toFixed(2)} / $10.00`;
-      document.getElementById('ui-limit-bar').style.width = `${(capped / MAX_WITHDRAW_LIMIT) * 100}%`;
+    function convertPointsToUsd() {
+      const pts = parseInt(document.getElementById('convert-pts-input').value, 10);
+      if (!pts || pts < 100 || pts % 100 !== 0) return toastMsg('100 ke multiple mein points likhein.');
+      if (pts > state.points) return toastMsg('Points kam hain.');
+      const gain = round2((pts / 100) * 0.05);
+      state.points -= pts; state.usd = round2(state.usd + gain); saveState();
+      toastMsg(`Converted ${pts} pts → +$${gain.toFixed(2)} USD`);
     }
 
-    function openWithdrawModal() { updateWalletUI(); renderWithdrawalHistory(); document.getElementById('withdraw-modal').classList.add('open'); }
-    function closeWithdrawModal() { document.getElementById('withdraw-modal').classList.remove('open'); }
-    function handleWithdraw(e) {
-      e.preventDefault();
-      const amount = roundMoney(parseFloat(document.getElementById('wd-amount').value));
-      const method = document.getElementById('wd-method').value;
-      const account = document.getElementById('wd-account').value.trim();
-      if (isNaN(amount) || amount < 0.08 || amount > MAX_WITHDRAW_LIMIT || amount > appState.balance) { alert('Check amount ($0.08–$10.00 and within balance).'); return; }
-      appState.balance = roundMoney(appState.balance - amount);
-      appState.withdrawals.unshift({ amount, method, account, date: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
-      saveState(); renderWithdrawalHistory(); showToast(`Withdrawal $${amount.toFixed(2)} requested!`);
-    }
-    function renderWithdrawalHistory() {
-      const list = document.getElementById('wd-history');
-      list.innerHTML = appState.withdrawals.length ? appState.withdrawals.map(w => `<div class="history-item"><div><strong>$${w.amount.toFixed(2)}</strong> • ${w.method} (${w.account})</div><span style="color:var(--emerald);">✓ Requested</span></div>`).join('') : '<span style="color:var(--text-muted);font-size:0.82rem;">No withdrawals yet.</span>';
-    }
+    function openGoogleModal() { closeModals(); document.getElementById('google-modal').classList.add('open'); }
+    function openSettingsModal() { closeModals(); document.getElementById('settings-modal').classList.add('open'); }
+    function openWithdrawModal() { closeModals(); document.getElementById('withdraw-modal').classList.add('open'); }
+    function closeModals() { document.querySelectorAll('.modal-bg').forEach(m => m.classList.remove('open')); }
 
-    const hdCanvas = document.getElementById('hd-game-canvas'), hdCtx = hdCanvas.getContext('2d'), W = 1920, H = 1080;
-    let activeGameIdx = null, activeCleanup = null;
-    const keys = {}, pointer = { x: W / 2, y: H / 2, down: false, active: false };
-    window.addEventListener('keydown', e => { keys[e.code] = true; keys[e.key] = true; });
-    window.addEventListener('keyup', e => { keys[e.code] = false; keys[e.key] = false; });
-    function virtualKey(code, pressed) { keys[code] = pressed; }
-    function updatePointerPos(cx, cy) { const r = hdCanvas.getBoundingClientRect(); if (!r.width) return; pointer.x = ((cx - r.left) / r.width) * W; pointer.y = ((cy - r.top) / r.height) * H; pointer.active = true; }
-    hdCanvas.addEventListener('pointermove', e => updatePointerPos(e.clientX, e.clientY));
-    hdCanvas.addEventListener('pointerdown', e => { updatePointerPos(e.clientX, e.clientY); pointer.down = true; });
-    window.addEventListener('pointerup', () => { pointer.down = false; });
+    function saveGoogleLogin(e) { e.preventDefault(); state.user = { name: document.getElementById('g-name').value.trim(), email: document.getElementById('g-email').value.trim() }; saveState(); closeModals(); toastMsg(`Logged in as ${state.user.name}`); }
+    function submitWithdraw(e) { e.preventDefault(); const amt = round2(parseFloat(document.getElementById('wd-amt').value)); if (amt > 10 || amt > state.usd) return alert('Invalid amount.'); state.usd = round2(state.usd - amt); saveState(); closeModals(); toastMsg(`Withdraw $${amt.toFixed(2)} saved.`); }
+    function resetProgress() { state.points = 0; state.usd = 0; state.levels = Array(GAMES.length).fill(1); saveState(); closeModals(); toastMsg('Reset done.'); }
 
     function launchGame(idx) {
-      if (!appState.user) { updateUserUI(); return; }
-      activeGameIdx = idx;
+      if (cleanupFn) cleanupFn();
+      activeIdx = idx;
+      notifyAdMobBanner();
       document.getElementById('hub-view').style.display = 'none';
-      document.getElementById('game-stage-view').style.display = 'flex';
-      document.getElementById('stage-game-title').textContent = `${GAMES[idx].icon} ${GAMES[idx].title}`;
-      document.getElementById('stage-controls-hint').textContent = GAMES[idx].hint;
-      startLevel(idx, appState.levels[idx] || 1);
+      document.getElementById('stage-view').style.display = 'flex';
+      document.getElementById('stage-title').textContent = GAMES[idx].title;
+      startLevel(idx, state.levels[idx] || 1);
     }
-    function exitToHub() { if (activeCleanup) { activeCleanup(); activeCleanup = null; } activeGameIdx = null; document.getElementById('stage-overlay').classList.remove('active'); document.getElementById('game-stage-view').style.display = 'none'; document.getElementById('hub-view').style.display = 'block'; renderGamesGrid(); }
-    function restartCurrentLevel() { if (activeGameIdx !== null) startLevel(activeGameIdx, appState.levels[activeGameIdx] || 1); }
-    function toggleFullscreen() { const el = document.getElementById('canvas-shell'); if (!document.fullscreenElement) el.requestFullscreen?.(); else document.exitFullscreen?.(); }
-    function handleLevelCleared(idx, level) {
-      if (activeCleanup) { activeCleanup(); activeCleanup = null; }
-      appState.balance = roundMoney(appState.balance + REWARD_PER_LEVEL);
-      appState.totalCleared += 1; appState.levels[idx] = level + 1; saveState(); playWinFanfare();
-      document.getElementById('ov-title').textContent = `🎉 Level ${level} Cleared!`;
-      document.getElementById('ov-desc').textContent = `Balance: $${appState.balance.toFixed(2)}`;
-      document.getElementById('ov-reward').textContent = '+$0.08 Earned!'; document.getElementById('ov-reward').style.display = 'inline-block';
-      const btn = document.getElementById('ov-primary-btn'); btn.textContent = `Play Level ${level + 1} →`; btn.onclick = () => startLevel(idx, level + 1);
-      document.getElementById('stage-overlay').classList.add('active');
-    }
-    function handleGameOver(idx, level, msg) {
-      if (activeCleanup) { activeCleanup(); activeCleanup = null; }
-      document.getElementById('ov-title').textContent = `💥 Level ${level} Failed`;
-      document.getElementById('ov-desc').textContent = msg; document.getElementById('ov-reward').style.display = 'none';
-      const btn = document.getElementById('ov-primary-btn'); btn.textContent = `↻ Retry Level ${level}`; btn.onclick = () => startLevel(idx, level);
-      document.getElementById('stage-overlay').classList.add('active');
-    }
-    function startLevel(idx, level) {
-      if (activeCleanup) { activeCleanup(); activeCleanup = null; }
+    function exitToHub() { if (cleanupFn) cleanupFn(); activeIdx = null; document.getElementById('stage-overlay').classList.remove('active'); document.getElementById('stage-view').style.display = 'none'; document.getElementById('hub-view').style.display = 'block'; renderUI(); }
+    function restartGame() { if (activeIdx !== null) startLevel(activeIdx, state.levels[activeIdx] || 1); }
+
+    function startLevel(idx, lvl) {
       document.getElementById('stage-overlay').classList.remove('active');
-      document.getElementById('stage-level-pill').textContent = `Level ${level}`;
-      const cb = { win: () => handleLevelCleared(idx, level), lose: m => handleGameOver(idx, level, m), obj: t => (document.getElementById('stage-objective-pill').textContent = t) };
-      let animId, stopped = false, score = 0;
-      const target = 5 + level * 2;
-      cb.obj(`Target: 0 / ${target}`);
-      const onTap = e => {
-        if (stopped) return;
-        const r = hdCanvas.getBoundingClientRect(), cx = ((e.clientX - r.left) / r.width) * W, cy = ((e.clientY - r.top) / r.height) * H;
-        if (Math.hypot(cx - W / 2, cy - H / 2) < 180) { score++; playTone(520 + score * 30, 0.08); cb.obj(`Target: ${score} / ${target}`); if (score >= target) { stopped = true; cb.win(); } }
+      document.getElementById('stage-level').textContent = `Level ${lvl}`;
+      const canvas = document.getElementById('game-canvas'), ctx = canvas.getContext('2d');
+      const W = 1920, H = 1080, cell = 60;
+      let snake = [{ x: 12, y: 9 }, { x: 11, y: 9 }, { x: 10, y: 9 }], dir = { x: 1, y: 0 }, food = { x: 20, y: 9 };
+      let score = 0, target = 4 + lvl, tick = 0, stopped = false, raf = 0;
+      const onKey = (e) => {
+        if (e.key === 'ArrowUp' && dir.y !== 1) dir = { x: 0, y: -1 };
+        if (e.key === 'ArrowDown' && dir.y !== -1) dir = { x: 0, y: 1 };
+        if (e.key === 'ArrowLeft' && dir.x !== 1) dir = { x: -1, y: 0 };
+        if (e.key === 'ArrowRight' && dir.x !== -1) dir = { x: 1, y: 0 };
       };
-      hdCanvas.addEventListener('pointerdown', onTap);
-      (function loop(now) {
-        if (stopped) return;
-        hdCtx.fillStyle = '#041b33'; hdCtx.fillRect(0, 0, W, H);
-        hdCtx.fillStyle = '#38bdf8'; hdCtx.beginPath(); hdCtx.arc(W / 2, H / 2, 130 + Math.sin(now * 0.006) * 18, 0, Math.PI * 2); hdCtx.fill();
-        hdCtx.fillStyle = '#fff'; hdCtx.font = '800 54px Segoe UI'; hdCtx.fillText(`TAP CORE (${score}/${target})`, W / 2 - 240, H / 2 + 20);
-        animId = requestAnimationFrame(loop);
-      })(0);
-      activeCleanup = () => { stopped = true; cancelAnimationFrame(animId); hdCanvas.removeEventListener('pointerdown', onTap); };
+      addEventListener('keydown', onKey);
+      function loop() {
+        if (stopped) return; tick++;
+        ctx.fillStyle = '#041d38'; ctx.fillRect(0, 0, W, H);
+        if (tick % Math.max(4, 10 - lvl) === 0) {
+          const head = { x: (snake[0].x + dir.x + W/cell) % (W/cell), y: (snake[0].y + dir.y + H/cell) % (H/cell) };
+          snake.unshift(head);
+          if (head.x === food.x && head.y === food.y) {
+            score++; food = { x: Math.floor(Math.random() * (W/cell)), y: Math.floor(Math.random() * (H/cell)) };
+            if (score >= target) {
+              stopped = true; removeEventListener('keydown', onKey);
+              state.points += 100; state.levels[idx] = lvl + 1; saveState();
+              notifyAdMobInterstitial();
+              document.getElementById('ov-title').textContent = `🎉 Level ${lvl} Cleared! +100 Points`;
+              document.getElementById('ov-desc').textContent = `Points: ${state.points} (100 pts = $0.05 USD)`;
+              document.getElementById('ov-next').onclick = () => startLevel(idx, lvl + 1);
+              document.getElementById('stage-overlay').classList.add('active'); return;
+            }
+          } else snake.pop();
+        }
+        document.getElementById('stage-obj').textContent = `Objective: ${score} / ${target}`;
+        ctx.shadowBlur = state.bloom ? 26 : 0; ctx.shadowColor = '#fbbf24'; ctx.fillStyle = '#fef08a';
+        ctx.beginPath(); ctx.arc(food.x*cell+cell/2, food.y*cell+cell/2, 24, 0, Math.PI*2); ctx.fill();
+        snake.forEach((s, i) => { ctx.shadowColor = '#34d399'; ctx.fillStyle = i === 0 ? '#fff' : '#34d399'; ctx.fillRect(s.x*cell+6, s.y*cell+6, cell-12, cell-12); });
+        ctx.shadowBlur = 0; raf = requestAnimationFrame(loop);
+      }
+      raf = requestAnimationFrame(loop);
+      cleanupFn = () => { stopped = true; cancelAnimationFrame(raf); removeEventListener('keydown', onKey); };
     }
 
-    document.getElementById('gate-account-number').value = appState.user?.accountNumber || generateAccountNumber();
-    document.documentElement.setAttribute('data-theme', appState.theme || 'sky');
-    updateWalletUI();
-    updateUserUI();
-    renderGamesGrid();
+    renderUI();
   </script>
 </body>
 </html>
