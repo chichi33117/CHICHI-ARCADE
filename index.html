@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="sky">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SkyBlur HD — 14 Multi-Level Neon Games & Ludo Hub</title>
-  <!-- HD Inline SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='50%25' stop-color='%237dd3fc'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23041b33'/%3E%3Cpath d='M32 6L54 17V34C54 46 44 55 32 58C20 55 10 46 10 34V17L32 6Z' fill='%2307325a' stroke='%2338bdf8' stroke-width='2.5'/%3E%3Cpath d='M36 13L18 35H30L26 51L46 28H33L36 13Z' fill='url(%23g)'/%3E%3C/svg%3E" />
   <style>
     :root {
@@ -20,55 +19,70 @@
       --gold: #fbbf24;
       --emerald: #34d399;
       --rose: #fb7185;
+      --bg-grad: linear-gradient(135deg, #031528 0%, #07325a 40%, #0c588d 75%, #0ea5e9 100%);
+      --orb-1: #38bdf8;
+      --orb-2: #0284c7;
+      --orb-3: #7dd3fc;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    html[data-theme="midnight"] {
+      --sky-deep: #070916;
+      --sky-mid: #141936;
+      --sky-bright: #818cf8;
+      --sky-cyan: #c4b5fd;
+      --sky-glow: #6366f1;
+      --glass-bg: rgba(129, 140, 248, 0.12);
+      --glass-border: rgba(196, 181, 253, 0.32);
+      --text-main: #f5f3ff;
+      --text-muted: #c7d2fe;
+      --bg-grad: linear-gradient(135deg, #05060e 0%, #0e132b 45%, #1e1b4b 80%, #312e81 100%);
+      --orb-1: #6366f1;
+      --orb-2: #ec4899;
+      --orb-3: #22d3ee;
     }
+
+    html[data-theme="solar"] {
+      --sky-deep: #1f1206;
+      --sky-mid: #452309;
+      --sky-bright: #fbbf24;
+      --sky-cyan: #fde68a;
+      --sky-glow: #f59e0b;
+      --glass-bg: rgba(254, 243, 199, 0.12);
+      --glass-border: rgba(253, 230, 138, 0.36);
+      --text-main: #fffbeb;
+      --text-muted: #fde68a;
+      --bg-grad: linear-gradient(135deg, #170d04 0%, #3b1c07 42%, #78350f 78%, #b45309 100%);
+      --orb-1: #f59e0b;
+      --orb-2: #ea580c;
+      --orb-3: #fef08a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif; }
 
     body {
       min-height: 100vh;
       color: var(--text-main);
-      background: linear-gradient(135deg, #031528 0%, #07325a 40%, #0c588d 75%, #0ea5e9 100%);
+      background: var(--bg-grad);
       background-attachment: fixed;
       overflow-x: hidden;
+      padding-bottom: 96px;
     }
 
-    #sky-bg-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -2;
+    body.auth-locked #app-shell,
+    body.auth-locked .bottom-nav {
+      filter: blur(10px);
       pointer-events: none;
+      user-select: none;
     }
 
-    .sky-blur-orbs {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      overflow: hidden;
-      pointer-events: none;
-    }
+    #sky-bg-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -2; pointer-events: none; }
 
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(90px);
-      opacity: 0.45;
-      animation: floatOrb 18s ease-in-out infinite alternate;
-    }
-    .orb-1 { width: 520px; height: 520px; background: #38bdf8; top: -120px; left: -100px; }
-    .orb-2 { width: 460px; height: 460px; background: #0284c7; bottom: -100px; right: -80px; animation-delay: -5s; }
-    .orb-3 { width: 380px; height: 380px; background: #7dd3fc; top: 40%; left: 55%; opacity: 0.28; animation-delay: -10s; }
-
-    @keyframes floatOrb {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(60px, -45px) scale(1.15); }
-    }
+    .sky-blur-orbs { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+    .orb { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.45; animation: floatOrb 18s ease-in-out infinite alternate; }
+    .orb-1 { width: 520px; height: 520px; background: var(--orb-1); top: -120px; left: -100px; }
+    .orb-2 { width: 460px; height: 460px; background: var(--orb-2); bottom: -100px; right: -80px; animation-delay: -5s; }
+    .orb-3 { width: 380px; height: 380px; background: var(--orb-3); top: 40%; left: 55%; opacity: 0.28; animation-delay: -10s; }
+    @keyframes floatOrb { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(60px, -45px) scale(1.15); } }
 
     .glass {
       background: var(--glass-bg);
@@ -79,561 +93,150 @@
     }
 
     header {
-      position: sticky;
-      top: 12px;
-      z-index: 50;
-      max-width: 1400px;
-      margin: 12px auto 0;
-      padding: 12px 22px;
-      border-radius: 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
+      position: sticky; top: 12px; z-index: 50; max-width: 1400px; margin: 12px auto 0;
+      padding: 12px 22px; border-radius: 20px; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 14px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
-    }
-
+    .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
     .brand-logo {
-      width: 50px;
-      height: 50px;
-      border-radius: 15px;
-      background: linear-gradient(145deg, #0ea5e9, #0369a1 60%, #041b33);
-      border: 1.5px solid rgba(186, 230, 253, 0.6);
-      display: grid;
-      place-items: center;
-      box-shadow: 0 0 24px rgba(56, 189, 248, 0.7), inset 0 2px 4px rgba(255, 255, 255, 0.35);
-      flex-shrink: 0;
+      width: 50px; height: 50px; border-radius: 15px;
+      background: linear-gradient(145deg, var(--sky-glow), var(--sky-mid) 60%, var(--sky-deep));
+      border: 1.5px solid rgba(186, 230, 253, 0.6); display: grid; place-items: center; flex-shrink: 0;
     }
+    .brand h1 { font-size: 1.35rem; background: linear-gradient(to right, #ffffff, var(--text-muted)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .brand span { display: block; font-size: 0.76rem; color: var(--sky-cyan); letter-spacing: 1px; text-transform: uppercase; }
 
-    .brand h1 {
-      font-size: 1.35rem;
-      letter-spacing: 0.5px;
-      background: linear-gradient(to right, #ffffff, #bae6fd);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .brand span {
-      display: block;
-      font-size: 0.76rem;
-      color: var(--sky-cyan);
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    .header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 
     .wallet-pill {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 7px 14px;
-      border-radius: 14px;
-      background: rgba(4, 27, 51, 0.55);
-      border: 1px solid rgba(125, 211, 252, 0.45);
+      display: flex; align-items: center; gap: 12px; padding: 7px 14px; border-radius: 14px;
+      background: rgba(4, 27, 51, 0.55); border: 1px solid rgba(125, 211, 252, 0.45);
     }
+    .wallet-amount { font-size: 1.15rem; font-weight: 800; color: var(--emerald); }
+    .wallet-label { font-size: 0.7rem; color: var(--text-muted); display: block; }
 
-    .wallet-amount {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--emerald);
-      text-shadow: 0 0 12px rgba(52, 211, 153, 0.45);
+    .user-chip {
+      display: inline-flex; align-items: center; gap: 10px; padding: 6px 13px; border-radius: 14px;
+      background: rgba(4, 27, 51, 0.6); border: 1px solid var(--glass-border);
+      font-size: 0.84rem; font-weight: 700; color: var(--text-main); cursor: pointer;
     }
+    .avatar-img, .avatar-fallback {
+      width: 34px; height: 34px; border-radius: 999px; object-fit: cover;
+      border: 1.5px solid var(--sky-cyan); flex-shrink: 0;
+    }
+    .avatar-fallback {
+      background: linear-gradient(135deg, #4285f4, #34a853); color: #fff;
+      display: grid; place-items: center; font-size: 0.85rem; font-weight: 800;
+    }
+    .chip-meta { display: flex; flex-direction: column; line-height: 1.15; }
+    .chip-acc { font-size: 0.7rem; color: var(--sky-cyan); font-weight: 600; }
 
-    .wallet-label {
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      display: block;
-    }
-
-    button {
-      cursor: pointer;
-      border: none;
-      outline: none;
-      font-weight: 700;
-      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
-    }
+    button { cursor: pointer; border: none; outline: none; font-weight: 700; transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease; }
     button:active { transform: scale(0.96); }
 
-    .btn-primary {
-      padding: 10px 18px;
-      border-radius: 12px;
-      color: #031528;
-      background: linear-gradient(135deg, #7dd3fc, #38bdf8);
-      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.45);
-    }
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.65);
-    }
-
-    .btn-glass {
-      padding: 10px 15px;
-      border-radius: 12px;
-      color: var(--text-main);
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(186, 230, 253, 0.35);
-      backdrop-filter: blur(10px);
-    }
+    .btn-primary { padding: 10px 18px; border-radius: 12px; color: #031528; background: linear-gradient(135deg, var(--sky-cyan), var(--sky-bright)); }
+    .btn-glass { padding: 10px 15px; border-radius: 12px; color: var(--text-main); background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(186, 230, 253, 0.35); }
     .btn-glass:hover { background: rgba(56, 189, 248, 0.28); }
-
-    main {
-      max-width: 1400px;
-      margin: 22px auto 80px;
-      padding: 0 18px;
+    .btn-google {
+      width: 100%; padding: 13px 18px; border-radius: 14px; background: #ffffff; color: #0f172a;
+      display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 0.98rem; font-weight: 800;
     }
 
-    .hero {
-      border-radius: 26px;
-      padding: 30px;
-      margin-bottom: 28px;
-      display: grid;
-      grid-template-columns: 1.5fr 1fr;
-      gap: 24px;
-      align-items: center;
-    }
+    main { max-width: 1400px; margin: 22px auto 40px; padding: 0 18px; }
 
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.2);
-      border: 1px solid rgba(125, 211, 252, 0.5);
-      color: #e0f2fe;
-      font-size: 0.82rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
+    .hero { border-radius: 26px; padding: 30px; margin-bottom: 28px; display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: center; }
+    .hero-badge { display: inline-flex; padding: 6px 14px; border-radius: 999px; background: rgba(56, 189, 248, 0.2); border: 1px solid rgba(125, 211, 252, 0.5); font-size: 0.82rem; font-weight: 700; margin-bottom: 12px; }
+    .hero h2 { font-size: clamp(1.65rem, 3vw, 2.45rem); line-height: 1.15; margin-bottom: 10px; }
+    .hero p { color: var(--text-muted); line-height: 1.6; max-width: 650px; }
 
-    .hero h2 {
-      font-size: clamp(1.65rem, 3vw, 2.45rem);
-      line-height: 1.15;
-      margin-bottom: 10px;
-    }
+    .hero-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .stat-box { padding: 16px; border-radius: 18px; background: rgba(4, 27, 51, 0.45); border: 1px solid rgba(186, 230, 253, 0.25); }
+    .stat-box strong { display: block; font-size: 1.35rem; color: var(--sky-cyan); margin-bottom: 4px; }
+    .stat-box span { font-size: 0.8rem; color: var(--text-muted); }
 
-    .hero p {
-      color: var(--text-muted);
-      line-height: 1.6;
-      max-width: 650px;
-    }
+    .limit-bar-wrap { grid-column: span 2; padding: 14px 16px; border-radius: 18px; background: rgba(4, 27, 51, 0.5); border: 1px solid rgba(125, 211, 252, 0.3); }
+    .limit-bar-top { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 8px; }
+    .progress-track { width: 100%; height: 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--sky-bright), var(--emerald)); transition: width 0.4s ease; }
 
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
+    .section-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; flex-wrap: wrap; gap: 10px; }
+    .games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 20px; }
+    .game-card { border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.25s ease, border-color 0.25s ease; }
+    .game-card:hover { transform: translateY(-6px); border-color: var(--sky-cyan); }
 
-    .stat-box {
-      padding: 16px;
-      border-radius: 18px;
-      background: rgba(4, 27, 51, 0.45);
-      border: 1px solid rgba(186, 230, 253, 0.25);
-    }
-    .stat-box strong {
-      display: block;
-      font-size: 1.35rem;
-      color: var(--sky-cyan);
-      margin-bottom: 4px;
-    }
-    .stat-box span {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .limit-bar-wrap {
-      grid-column: span 2;
-      padding: 14px 16px;
-      border-radius: 18px;
-      background: rgba(4, 27, 51, 0.5);
-      border: 1px solid rgba(125, 211, 252, 0.3);
-    }
-
-    .limit-bar-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.82rem;
-      margin-bottom: 8px;
-      color: #e0f2fe;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #38bdf8, #34d399);
-      transition: width 0.4s ease;
-    }
-
-    .section-title {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .section-title h3 { font-size: 1.4rem; display: flex; align-items: center; gap: 10px; }
-
-    .games-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-      gap: 20px;
-    }
-
-    .game-card {
-      border-radius: 22px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-    }
-    .game-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(125, 211, 252, 0.8);
-      box-shadow: 0 20px 45px rgba(14, 165, 233, 0.35);
-    }
-
-    .card-preview {
-      position: relative;
-      height: 185px;
-      background: radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.48), rgba(2, 16, 36, 0.98) 76%);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
+    .card-preview { position: relative; height: 185px; background: radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.48), rgba(2, 16, 36, 0.98) 76%); display: flex; align-items: center; justify-content: center; }
     .preview-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-
-    /* Ultra Realistic 3D Glossy Icon Badge */
-    .pro-game-logo {
-      position: relative;
-      z-index: 2;
-      width: 118px;
-      height: 118px;
-      border-radius: 30px;
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.22) 0%, rgba(14, 165, 233, 0.32) 32%, rgba(3, 21, 40, 0.94) 85%);
-      border: 2px solid rgba(224, 242, 254, 0.65);
-      backdrop-filter: blur(16px);
-      display: grid;
-      place-items: center;
-      box-shadow:
-        0 18px 38px rgba(0, 10, 24, 0.88),
-        0 0 34px rgba(56, 189, 248, 0.5),
-        inset 0 3px 8px rgba(255, 255, 255, 0.45),
-        inset 0 -6px 14px rgba(2, 14, 30, 0.8);
-      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
-      overflow: hidden;
-    }
-    .pro-game-logo::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: 28px;
-      background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.28), transparent 55%);
-      pointer-events: none;
-    }
-    .pro-game-logo::after {
-      content: '';
-      position: absolute;
-      top: -50%;
-      left: -35%;
-      width: 170%;
-      height: 85%;
-      background: linear-gradient(180deg, rgba(255,255,255,0.28), rgba(255,255,255,0));
-      transform: rotate(-18deg);
-      pointer-events: none;
-    }
-    .pro-game-logo svg {
-      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
-      z-index: 2;
-    }
-    .game-card:hover .pro-game-logo {
-      transform: scale(1.1) translateY(-4px);
-      box-shadow:
-        0 24px 48px rgba(0, 10, 24, 0.92),
-        0 0 46px rgba(125, 211, 252, 0.78),
-        inset 0 3px 10px rgba(255, 255, 255, 0.6);
-    }
-
-    .card-badge-lvl {
-      position: absolute;
-      top: 12px; left: 12px;
-      z-index: 3;
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 800;
-      background: rgba(3, 21, 40, 0.78);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(125, 211, 252, 0.45);
-      color: #7dd3fc;
-    }
-
-    .card-badge-earn {
-      position: absolute;
-      top: 12px; right: 12px;
-      z-index: 3;
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 800;
-      background: rgba(6, 78, 59, 0.82);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(52, 211, 153, 0.55);
-      color: #6ee7b7;
-    }
-
-    .card-body {
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      gap: 10px;
-    }
-    .card-title-row h4 { font-size: 1.12rem; }
+    .pro-game-logo { position: relative; z-index: 2; width: 112px; height: 112px; border-radius: 28px; background: linear-gradient(155deg, rgba(255, 255, 255, 0.22), rgba(3, 21, 40, 0.94) 85%); border: 2px solid rgba(224, 242, 254, 0.65); display: grid; place-items: center; }
+    .card-badge-lvl, .card-badge-earn { position: absolute; top: 12px; z-index: 3; padding: 5px 11px; border-radius: 999px; font-size: 0.75rem; font-weight: 800; }
+    .card-badge-lvl { left: 12px; background: rgba(3, 21, 40, 0.78); color: var(--sky-cyan); border: 1px solid rgba(125, 211, 252, 0.45); }
+    .card-badge-earn { right: 12px; background: rgba(6, 78, 59, 0.82); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.55); }
+    .card-body { padding: 18px; display: flex; flex-direction: column; flex: 1; gap: 10px; }
     .card-genre { font-size: 0.72rem; color: var(--sky-cyan); text-transform: uppercase; letter-spacing: 0.8px; }
     .card-desc { font-size: 0.86rem; color: var(--text-muted); line-height: 1.45; flex: 1; }
+    .play-btn { width: 100%; padding: 11px; border-radius: 12px; font-size: 0.95rem; color: #031528; background: linear-gradient(135deg, var(--sky-cyan), var(--sky-bright)); }
 
-    .play-btn {
-      width: 100%;
-      padding: 11px;
-      border-radius: 12px;
-      font-size: 0.95rem;
-      color: #031528;
-      background: linear-gradient(135deg, #bae6fd, #38bdf8);
-      box-shadow: 0 4px 15px rgba(56, 189, 248, 0.35);
-    }
-    .play-btn:hover { background: linear-gradient(135deg, #e0f2fe, #7dd3fc); }
+    .home-all-games-footer { margin-top: 34px; border-radius: 24px; padding: 22px; }
+    .home-all-games-footer h4 { font-size: 1.1rem; margin-bottom: 14px; color: var(--sky-cyan); }
+    .all-games-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .game-chip-btn { padding: 9px 14px; border-radius: 12px; background: rgba(4, 27, 51, 0.65); border: 1px solid var(--glass-border); color: var(--text-main); font-size: 0.85rem; }
 
     #game-stage-view { display: none; flex-direction: column; gap: 16px; }
-
-    .stage-topbar {
-      border-radius: 18px;
-      padding: 14px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
+    .stage-topbar { border-radius: 18px; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
     .stage-info { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-
-    .stage-pill {
-      padding: 6px 14px;
-      border-radius: 10px;
-      background: rgba(4, 27, 51, 0.55);
-      border: 1px solid rgba(125, 211, 252, 0.35);
-      font-size: 0.88rem;
-      font-weight: 700;
-    }
-
-    .canvas-shell {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 22px;
-      overflow: hidden;
-      background: #021122;
-      border: 2px solid rgba(125, 211, 252, 0.45);
-      box-shadow: 0 24px 60px rgba(2, 14, 30, 0.75), 0 0 40px rgba(56, 189, 248, 0.2);
-    }
-
+    .stage-pill { padding: 6px 14px; border-radius: 10px; background: rgba(4, 27, 51, 0.55); border: 1px solid rgba(125, 211, 252, 0.35); font-size: 0.88rem; font-weight: 700; }
+    .canvas-shell { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; background: #021122; border: 2px solid rgba(125, 211, 252, 0.45); }
     #hd-game-canvas { width: 100%; height: 100%; display: block; touch-action: none; }
-
-    .stage-overlay {
-      position: absolute;
-      inset: 0;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      background: rgba(3, 21, 40, 0.68);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      z-index: 10;
-      padding: 20px;
-    }
+    .stage-overlay { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(3, 21, 40, 0.68); backdrop-filter: blur(14px); z-index: 10; padding: 20px; }
     .stage-overlay.active { display: flex; }
+    .overlay-card { max-width: 460px; width: 100%; padding: 30px; border-radius: 24px; text-align: center; background: rgba(8, 37, 68, 0.92); border: 1px solid rgba(125, 211, 252, 0.5); }
+    .reward-chip { display: inline-block; margin: 12px 0; padding: 8px 18px; border-radius: 999px; background: rgba(16, 185, 129, 0.22); border: 1px solid #34d399; color: #6ee7b7; font-size: 1.15rem; font-weight: 800; }
+    .overlay-actions { display: flex; justify-content: center; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
 
-    .overlay-card {
-      max-width: 460px;
-      width: 100%;
-      padding: 30px;
-      border-radius: 24px;
-      text-align: center;
-      background: rgba(8, 37, 68, 0.82);
-      border: 1px solid rgba(125, 211, 252, 0.5);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-      animation: popIn 0.28s ease;
-    }
-    @keyframes popIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
-
-    .overlay-card h3 { font-size: 1.7rem; margin-bottom: 8px; }
-    .reward-chip {
-      display: inline-block;
-      margin: 10px 0 14px;
-      padding: 8px 18px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.22);
-      border: 1px solid #34d399;
-      color: #6ee7b7;
-      font-size: 1.15rem;
-      font-weight: 800;
-    }
-
-    .overlay-actions { display: flex; justify-content: center; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
-
-    .touch-controls {
-      border-radius: 18px;
-      padding: 12px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
+    .touch-controls { border-radius: 18px; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
     .dpad { display: flex; gap: 8px; align-items: center; }
+    .ctrl-btn { width: 48px; height: 44px; border-radius: 12px; background: rgba(56, 189, 248, 0.2); border: 1px solid rgba(125, 211, 252, 0.45); color: #fff; font-size: 1.1rem; }
 
-    .ctrl-btn {
-      width: 48px;
-      height: 44px;
-      border-radius: 12px;
-      background: rgba(56, 189, 248, 0.2);
-      border: 1px solid rgba(125, 211, 252, 0.45);
-      color: #fff;
-      font-size: 1.1rem;
-      user-select: none;
-    }
-    .ctrl-btn:active { background: rgba(56, 189, 248, 0.55); }
-    .controls-hint { font-size: 0.85rem; color: var(--text-muted); }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      background: rgba(2, 14, 28, 0.72);
-      backdrop-filter: blur(14px);
-      padding: 18px;
-    }
+    /* Gate / Modals */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 120; display: none; align-items: center; justify-content: center; background: rgba(2, 14, 28, 0.82); backdrop-filter: blur(16px); padding: 18px; }
     .modal-backdrop.open { display: flex; }
-
-    .modal-box {
-      width: 100%;
-      max-width: 540px;
-      max-height: 90vh;
-      overflow-y: auto;
-      border-radius: 26px;
-      padding: 28px;
-      background: rgba(7, 36, 66, 0.88);
-      border: 1px solid rgba(125, 211, 252, 0.45);
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
-    }
-
+    #auth-gate-modal { z-index: 250; }
+    .modal-box { width: 100%; max-width: 580px; max-height: 92vh; overflow-y: auto; border-radius: 26px; padding: 28px; background: rgba(7, 36, 66, 0.96); border: 1px solid var(--glass-border); box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7); }
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-    .form-group { margin-bottom: 14px; }
+
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+    .auth-tab { padding: 10px; border-radius: 12px; background: rgba(3, 21, 40, 0.65); color: var(--text-muted); border: 1px solid var(--glass-border); }
+    .auth-tab.active { background: linear-gradient(135deg, var(--sky-cyan), var(--sky-bright)); color: #031528; }
+
+    .profile-photo-row { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; padding: 14px; border-radius: 18px; background: rgba(3, 21, 40, 0.55); border: 1px solid rgba(186, 230, 253, 0.25); }
+    .profile-photo-preview { width: 76px; height: 76px; border-radius: 999px; object-fit: cover; border: 2.5px solid var(--sky-cyan); background: rgba(56, 189, 248, 0.18); display: grid; place-items: center; font-size: 1.6rem; font-weight: 800; overflow: hidden; flex-shrink: 0; }
+    .profile-photo-preview img { width: 100%; height: 100%; object-fit: cover; }
+
+    .form-group { margin-bottom: 13px; }
     .form-group label { display: block; font-size: 0.84rem; color: var(--text-muted); margin-bottom: 6px; }
-    .form-group input, .form-group select {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(125, 211, 252, 0.35);
-      background: rgba(3, 21, 40, 0.65);
-      color: #fff;
-      font-size: 0.95rem;
-      outline: none;
-    }
+    .form-group input, .form-group select { width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid rgba(125, 211, 252, 0.35); background: rgba(3, 21, 40, 0.72); color: #fff; font-size: 0.95rem; }
 
-    .quick-amounts { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
-    .quick-btn {
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      background: rgba(56, 189, 248, 0.18);
-      color: #bae6fd;
-      border: 1px solid rgba(125, 211, 252, 0.35);
-    }
+    .theme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px; }
+    .theme-option { padding: 12px; border-radius: 14px; background: rgba(3, 21, 40, 0.55); border: 1.5px solid var(--glass-border); color: var(--text-main); font-size: 0.86rem; text-align: center; }
+    .theme-option.active { border-color: var(--emerald); box-shadow: 0 0 18px rgba(52, 211, 153, 0.35); }
 
-    .history-list {
-      margin-top: 18px;
-      border-top: 1px solid rgba(186, 230, 253, 0.2);
-      padding-top: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .policy-box { padding: 15px 17px; border-radius: 16px; background: rgba(3, 21, 40, 0.72); border: 1px solid rgba(186, 230, 253, 0.28); font-size: 0.85rem; line-height: 1.65; color: var(--text-muted); margin-top: 10px; }
+    .policy-box h5 { color: var(--sky-cyan); margin: 10px 0 4px; font-size: 0.92rem; }
+    .policy-box h5:first-child { margin-top: 0; }
 
-    .history-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: rgba(3, 21, 40, 0.5);
-      font-size: 0.83rem;
-    }
+    .account-footer-policy { margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(186, 230, 253, 0.22); }
 
-    .toast {
-      position: fixed;
-      top: 92px;
-      right: 22px;
-      z-index: 200;
-      padding: 13px 20px;
-      border-radius: 14px;
-      background: rgba(6, 78, 59, 0.95);
-      border: 1px solid #34d399;
-      color: #ecfdf5;
-      font-weight: 700;
-      backdrop-filter: blur(12px);
-      transform: translateY(-30px);
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.3s ease;
-    }
+    .bottom-nav { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 95; width: min(680px, calc(100% - 24px)); padding: 8px; border-radius: 22px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .nav-btn { padding: 11px 12px; border-radius: 16px; background: transparent; color: var(--text-muted); font-size: 0.9rem; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .nav-btn.active, .nav-btn:hover { background: rgba(56, 189, 248, 0.24); color: #ffffff; border: 1px solid rgba(186, 230, 253, 0.4); }
+
+    .toast { position: fixed; top: 92px; right: 22px; z-index: 300; padding: 13px 20px; border-radius: 14px; background: rgba(6, 78, 59, 0.95); border: 1px solid #34d399; color: #ecfdf5; font-weight: 700; transform: translateY(-30px); opacity: 0; pointer-events: none; transition: all 0.3s ease; }
     .toast.show { transform: translateY(0); opacity: 1; }
 
-    @media (max-width: 860px) {
-      .hero { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 600px) {
-      .toast {
-        top: 84px;
-        right: 14px;
-        left: 14px;
-        font-size: 13px;
-        text-align: center;
-      }
-    }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } .theme-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
-<body>
+<body class="auth-locked">
 
   <canvas id="sky-bg-canvas"></canvas>
   <div class="sky-blur-orbs">
@@ -642,130 +245,291 @@
     <div class="orb orb-3"></div>
   </div>
 
-  <header class="glass">
-    <div class="brand" onclick="exitToHub()">
-      <div class="brand-logo" aria-label="SkyBlur HD Arcade Logo">
-        <svg width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="hdShield" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.55"/>
-              <stop offset="100%" stop-color="#031528" stop-opacity="0.95"/>
-            </linearGradient>
-            <linearGradient id="hdBolt" x1="16" y1="10" x2="48" y2="54" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#ffffff"/>
-              <stop offset="45%" stop-color="#bae6fd"/>
-              <stop offset="100%" stop-color="#0284c7"/>
-            </linearGradient>
-          </defs>
-          <path d="M32 4L56 16V34C56 47.5 45.6 56.8 32 60C18.4 56.8 8 47.5 8 34V16L32 4Z" fill="url(#hdShield)" stroke="#e0f2fe" stroke-width="2.5"/>
-          <path d="M36 12L18 35H30.5L26.5 52L46 28H33.5L36 12Z" fill="url(#hdBolt)"/>
-        </svg>
+  <!-- LOGIN-FIRST GATE (Opens before website/games) -->
+  <div class="modal-backdrop open" id="auth-gate-modal" aria-modal="true" role="dialog">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 style="font-size: 1.4rem;">🔐 SkyBlur HD Account &amp; Login</h3>
+          <span style="font-size: 0.82rem; color: var(--sky-cyan);">Sign in or create an account to enter games</span>
+        </div>
       </div>
-      <div>
-        <h1>SkyBlur HD Arcade</h1>
-        <span>14 Multi-Level Full HD Games</span>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Gmail Login</button>
+        <button type="button" class="auth-tab" id="tab-create" onclick="switchAuthTab('create')">Create Account</button>
+      </div>
+
+      <div class="profile-photo-row">
+        <div class="profile-photo-preview" id="gate-photo-preview">G</div>
+        <div style="flex: 1;">
+          <label for="gate-photo-input" class="btn-glass" style="display: inline-block; cursor: pointer; font-size: 0.84rem;">📷 Upload Account Photo</label>
+          <input type="file" id="gate-photo-input" accept="image/*" style="display: none;" onchange="handlePhotoUpload(event, 'gate')" />
+          <div style="font-size: 0.76rem; color: var(--text-muted); margin-top: 6px;">Optional separate photo for your account</div>
+        </div>
+      </div>
+
+      <form id="auth-gate-form" onsubmit="handleGateSubmit(event)">
+        <div class="form-group">
+          <label>Account Number (Separate ID)</label>
+          <input type="text" id="gate-account-number" placeholder="e.g. SB-104829" required />
+        </div>
+        <div class="form-group" id="gate-name-group" style="display: none;">
+          <label>Full Name</label>
+          <input type="text" id="gate-name" placeholder="Enter your name" />
+        </div>
+        <div class="form-group">
+          <label>Gmail Address</label>
+          <input type="email" id="gate-email" placeholder="yourname@gmail.com" required />
+        </div>
+        <button type="submit" class="btn-google" id="gate-submit-btn">
+          <svg width="20" height="20" viewBox="0 0 48 48">
+            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+            <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+          </svg>
+          <span id="gate-submit-label">Continue with Google (Gmail)</span>
+        </button>
+      </form>
+
+      <div class="account-footer-policy">
+        <button type="button" class="btn-glass" style="width: 100%;" onclick="openPrivacyModal()">📄 Read Privacy Policy</button>
       </div>
     </div>
+  </div>
 
-    <div class="header-actions">
-      <div class="wallet-pill">
-        <div>
-          <span class="wallet-label">EARNED BALANCE ($0.08 / LVL)</span>
-          <span class="wallet-amount" id="ui-balance">$0.00</span>
+  <!-- MAIN APP SHELL -->
+  <div id="app-shell">
+    <header class="glass">
+      <div class="brand" onclick="exitToHub()">
+        <div class="brand-logo" aria-label="SkyBlur HD Arcade Logo">
+          <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
+            <path d="M32 4L56 16V34C56 47.5 45.6 56.8 32 60C18.4 56.8 8 47.5 8 34V16L32 4Z" fill="#07325a" stroke="#e0f2fe" stroke-width="2.5"/>
+            <path d="M36 12L18 35H30.5L26.5 52L46 28H33.5L36 12Z" fill="#7dd3fc"/>
+          </svg>
         </div>
-        <button class="btn-primary" onclick="openWithdrawModal()">Withdraw</button>
+        <div>
+          <h1>SkyBlur HD Arcade</h1>
+          <span>14 Multi-Level Full HD Games</span>
+        </div>
       </div>
-      <button class="btn-glass" id="sound-toggle-btn" onclick="toggleSound()">🔊 SFX: ON</button>
+
+      <div class="header-actions">
+        <div class="wallet-pill">
+          <div>
+            <span class="wallet-label">EARNED BALANCE ($0.08 / LVL)</span>
+            <span class="wallet-amount" id="ui-balance">$0.00</span>
+          </div>
+          <button class="btn-primary" onclick="openWithdrawModal()">Withdraw</button>
+        </div>
+        <div class="user-chip" id="header-user-chip" onclick="openAccountModal()">
+          <span class="avatar-fallback" id="header-user-avatar">G</span>
+          <div class="chip-meta">
+            <span id="header-user-text">Account</span>
+            <span class="chip-acc" id="header-acc-number">SB-000000</span>
+          </div>
+        </div>
+        <button class="btn-glass" id="sound-toggle-btn" onclick="toggleSound()">🔊 SFX: ON</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="hub-view">
+        <div class="hero glass">
+          <div>
+            <div class="hero-badge">✨ FULL HD 1920×1080 CANVAS • LUDO &amp; ARCADE HUB</div>
+            <h2>Play 14 Dynamic HD Games &amp; Ludo. Earn $0.08 Per Level!</h2>
+            <p>
+              Every game features escalating multi-level gameplay with 60FPS neon graphics and synthesized audio.
+              Clear any level across all 14 games (including Neon Ludo, Air Hockey, Turbo Racer &amp; Blade Slicer) to earn <strong>+$0.08</strong>!
+            </p>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-box">
+              <strong id="ui-total-levels">0</strong>
+              <span>Total Levels Cleared</span>
+            </div>
+            <div class="stat-box">
+              <strong>$0.08</strong>
+              <span>Reward Per Level Clear</span>
+            </div>
+            <div class="limit-bar-wrap">
+              <div class="limit-bar-top">
+                <span>Max Withdrawal Limit Cap ($10.00)</span>
+                <span id="ui-limit-text">$0.00 / $10.00</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="ui-limit-bar"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-title" id="all-games-section">
+          <h3>🎮 All 14 Full HD Multi-Level Games (With Ludo)</h3>
+          <span style="color: var(--text-muted); font-size: 0.9rem;">Click any game to launch in Full HD 16:9 Stage</span>
+        </div>
+
+        <div class="games-grid" id="games-grid"></div>
+
+        <div class="home-all-games-footer glass">
+          <h4>⚡ Quick Launch — All 14 Games on Home</h4>
+          <div class="all-games-chips" id="home-games-chips"></div>
+        </div>
+      </section>
+
+      <section id="game-stage-view">
+        <div class="stage-topbar glass">
+          <div class="stage-info">
+            <button class="btn-glass" onclick="exitToHub()">← Back to 14 Games</button>
+            <h3 id="stage-game-title" style="font-size: 1.2rem;">Game Title</h3>
+            <span class="stage-pill" id="stage-level-pill">Level 1</span>
+            <span class="stage-pill" id="stage-objective-pill" style="color: #7dd3fc;">Objective: 0 / 10</span>
+          </div>
+          <div class="stage-info">
+            <span class="stage-pill" style="color: #6ee7b7;">Clear = +$0.08</span>
+            <button class="btn-glass" onclick="restartCurrentLevel()">↻ Restart</button>
+            <button class="btn-primary" onclick="toggleFullscreen()">⛶ Full HD</button>
+          </div>
+        </div>
+
+        <div class="canvas-shell" id="canvas-shell">
+          <canvas id="hd-game-canvas" width="1920" height="1080"></canvas>
+          <div class="stage-overlay" id="stage-overlay">
+            <div class="overlay-card">
+              <h3 id="ov-title">Level 1 Complete!</h3>
+              <p id="ov-desc" style="color: var(--text-muted); line-height: 1.5;"></p>
+              <div class="reward-chip" id="ov-reward">+$0.08 Credited!</div>
+              <div class="overlay-actions">
+                <button class="btn-primary" id="ov-primary-btn">Next Level →</button>
+                <button class="btn-glass" onclick="exitToHub()">All Games</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="touch-controls glass">
+          <div class="dpad">
+            <button class="ctrl-btn" onpointerdown="virtualKey('ArrowLeft', true)" onpointerup="virtualKey('ArrowLeft', false)" onpointerleave="virtualKey('ArrowLeft', false)">◀</button>
+            <button class="ctrl-btn" onpointerdown="virtualKey('ArrowUp', true)" onpointerup="virtualKey('ArrowUp', false)" onpointerleave="virtualKey('ArrowUp', false)">▲</button>
+            <button class="ctrl-btn" onpointerdown="virtualKey('ArrowDown', true)" onpointerup="virtualKey('ArrowDown', false)" onpointerleave="virtualKey('ArrowDown', false)">▼</button>
+            <button class="ctrl-btn" onpointerdown="virtualKey('ArrowRight', true)" onpointerup="virtualKey('ArrowRight', false)" onpointerleave="virtualKey('ArrowRight', false)">▶</button>
+            <button class="ctrl-btn" style="width: 90px; font-size: 0.85rem; font-weight: 800;" onpointerdown="virtualKey('Space', true)" onpointerup="virtualKey('Space', false)" onpointerleave="virtualKey('Space', false)">ACTION</button>
+          </div>
+          <div class="controls-hint" id="stage-controls-hint">Use Arrow Keys / WASD / Mouse or Touch controls above.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Bottom Nav: Games -> Settings -> Account -->
+  <nav class="bottom-nav glass" aria-label="Primary Bottom Navigation">
+    <button class="nav-btn active" id="nav-games" onclick="navToGames()">🎮 Games</button>
+    <button class="nav-btn" id="nav-settings" onclick="openSettingsModal()">⚙️ Settings</button>
+    <button class="nav-btn" id="nav-login" onclick="openAccountModal()">👤 Account</button>
+  </nav>
+
+  <!-- Settings Modal (Theme + Privacy Policy) -->
+  <div class="modal-backdrop" id="settings-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 style="font-size: 1.35rem;">⚙️ Settings</h3>
+          <span style="font-size: 0.8rem; color: var(--sky-cyan);">Theme &amp; Privacy Policy</span>
+        </div>
+        <button class="btn-glass" onclick="closeSettingsModal()">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label>App Theme</label>
+        <div class="theme-grid">
+          <button type="button" class="theme-option" data-theme-choice="sky" onclick="setTheme('sky')">🌊 Sky Blur</button>
+          <button type="button" class="theme-option" data-theme-choice="midnight" onclick="setTheme('midnight')">🌌 Midnight Neon</button>
+          <button type="button" class="theme-option" data-theme-choice="solar" onclick="setTheme('solar')">☀️ Solar Gold</button>
+        </div>
+      </div>
+
+      <div class="account-footer-policy">
+        <button type="button" class="btn-glass" style="width: 100%;" onclick="openPrivacyModal()">📄 Privacy Policy</button>
+      </div>
     </div>
-  </header>
+  </div>
 
-  <main>
-    <section id="hub-view">
-      <div class="hero glass">
+  <!-- Account Modal (Separate Photo + Account Number + Gmail + Privacy Policy underneath) -->
+  <div class="modal-backdrop" id="account-modal">
+    <div class="modal-box">
+      <div class="modal-header">
         <div>
-          <div class="hero-badge">✨ FULL HD 1920×1080 CANVAS • LUDO &amp; ARCADE HUB</div>
-          <h2>Play 14 Dynamic HD Games &amp; Ludo. Earn $0.08 Per Level!</h2>
-          <p>
-            Every game features escalating multi-level gameplay with 60FPS neon sky-blue graphics and synthesized audio.
-            Clear any level across all 14 games (including Neon Ludo, Air Hockey, Turbo Racer &amp; Blade Slicer) to earn <strong>+$0.08</strong>!
-          </p>
+          <h3 style="font-size: 1.35rem;">👤 Account Profile</h3>
+          <span style="font-size: 0.8rem; color: var(--sky-cyan);">Photo, Account Number &amp; Gmail</span>
         </div>
+        <button class="btn-glass" onclick="closeAccountModal()">✕</button>
+      </div>
 
-        <div class="hero-stats">
-          <div class="stat-box">
-            <strong id="ui-total-levels">0</strong>
-            <span>Total Levels Cleared</span>
-          </div>
-          <div class="stat-box">
-            <strong>$0.08</strong>
-            <span>Reward Per Level Clear</span>
-          </div>
-          <div class="limit-bar-wrap">
-            <div class="limit-bar-top">
-              <span>Max Withdrawal Limit Cap ($10.00)</span>
-              <span id="ui-limit-text">$0.00 / $10.00</span>
-            </div>
-            <div class="progress-track">
-              <div class="progress-fill" id="ui-limit-bar"></div>
-            </div>
-          </div>
+      <div class="profile-photo-row">
+        <div class="profile-photo-preview" id="acc-photo-preview">G</div>
+        <div style="flex: 1;">
+          <label for="acc-photo-input" class="btn-glass" style="display: inline-block; cursor: pointer; font-size: 0.84rem;">📷 Change Account Photo</label>
+          <input type="file" id="acc-photo-input" accept="image/*" style="display: none;" onchange="handlePhotoUpload(event, 'account')" />
+          <div style="font-size: 0.76rem; color: var(--text-muted); margin-top: 6px;">Separate account photo saved locally</div>
         </div>
       </div>
 
-      <div class="section-title">
-        <h3>🎮 All 14 Full HD Multi-Level Games (With Ludo)</h3>
-        <span style="color: var(--text-muted); font-size: 0.9rem;">Click any game to launch in Full HD 16:9 Stage</span>
+      <form onsubmit="saveAccountProfile(event)">
+        <div class="form-group">
+          <label>Account Number (Separate)</label>
+          <input type="text" id="acc-number-input" required />
+        </div>
+        <div class="form-group">
+          <label>Display Name</label>
+          <input type="text" id="acc-name-input" required />
+        </div>
+        <div class="form-group">
+          <label>Gmail Address</label>
+          <input type="email" id="acc-email-input" required />
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="submit" class="btn-primary" style="flex: 1;">Save Account</button>
+          <button type="button" class="btn-glass" onclick="logoutToGate()">Sign Out</button>
+        </div>
+      </form>
+
+      <!-- Privacy Policy option directly underneath Account -->
+      <div class="account-footer-policy">
+        <button type="button" class="btn-glass" style="width: 100%;" onclick="openPrivacyModal()">📄 Privacy Policy</button>
       </div>
+    </div>
+  </div>
 
-      <div class="games-grid" id="games-grid"></div>
-    </section>
-
-    <section id="game-stage-view">
-      <div class="stage-topbar glass">
-        <div class="stage-info">
-          <button class="btn-glass" onclick="exitToHub()">← Back to 14 Games</button>
-          <h3 id="stage-game-title" style="font-size: 1.2rem;">Game Title</h3>
-          <span class="stage-pill" id="stage-level-pill">Level 1</span>
-          <span class="stage-pill" id="stage-objective-pill" style="color: #7dd3fc;">Objective: 0 / 10</span>
+  <!-- Written Privacy Policy Modal -->
+  <div class="modal-backdrop" id="privacy-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 style="font-size: 1.35rem;">📄 Privacy Policy</h3>
+          <span style="font-size: 0.8rem; color: var(--sky-cyan);">SkyBlur HD Arcade Data &amp; Account Notice</span>
         </div>
-        <div class="stage-info">
-          <span class="stage-pill" style="color: #6ee7b7;">Clear = +$0.08</span>
-          <button class="btn-glass" onclick="restartCurrentLevel()">↻ Restart</button>
-          <button class="btn-primary" onclick="toggleFullscreen()">⛶ Full HD</button>
-        </div>
+        <button class="btn-glass" onclick="closePrivacyModal()">✕</button>
       </div>
-
-      <div class="canvas-shell" id="canvas-shell">
-        <canvas id="hd-game-canvas" width="1920" height="1080"></canvas>
-
-        <div class="stage-overlay" id="stage-overlay">
-          <div class="overlay-card">
-            <h3 id="ov-title">Level 1 Complete!</h3>
-            <p id="ov-desc" style="color: var(--text-muted); line-height: 1.5;"></p>
-            <div class="reward-chip" id="ov-reward">+$0.08 Credited!</div>
-            <div class="overlay-actions">
-              <button class="btn-primary" id="ov-primary-btn">Next Level →</button>
-              <button class="btn-glass" onclick="exitToHub()">All Games</button>
-            </div>
-          </div>
-        </div>
+      <div class="policy-box">
+        <h5>1. Information You Provide</h5>
+        <p>When you sign in or create an account, you may enter your Gmail address, display name, a separate Account Number, and an optional Account Photo.</p>
+        <h5>2. Local Storage Only</h5>
+        <p>Your account profile, uploaded photo (encoded locally), theme selection, game level progress, withdrawal history, and demo wallet balance are stored in your browser's <code>localStorage</code>.</p>
+        <h5>3. Google / Gmail Authentication</h5>
+        <p>This frontend build provides a local Gmail login/account-creation gate. Connecting production Google OAuth requires a backend server or verified Google Identity Services client ID.</p>
+        <h5>4. Audio &amp; Demo Wallet</h5>
+        <p>Sound effects are synthesized locally via Web Audio API. Wallet balances and withdrawal requests are simulated for gameplay and require a verified payout gateway for real transactions.</p>
+        <h5>5. Your Controls</h5>
+        <p>You can update your photo, account number, or email anytime in Account Profile, or sign out to lock the app and clear your active session.</p>
       </div>
+      <button type="button" class="btn-primary" style="width: 100%; margin-top: 16px;" onclick="closePrivacyModal()">Close Privacy Policy</button>
+    </div>
+  </div>
 
-      <div class="touch-controls glass">
-        <div class="dpad">
-          <button class="ctrl-btn" onpointerdown="virtualKey('ArrowLeft', true)" onpointerup="virtualKey('ArrowLeft', false)" onpointerleave="virtualKey('ArrowLeft', false)">◀</button>
-          <button class="ctrl-btn" onpointerdown="virtualKey('ArrowUp', true)" onpointerup="virtualKey('ArrowUp', false)" onpointerleave="virtualKey('ArrowUp', false)">▲</button>
-          <button class="ctrl-btn" onpointerdown="virtualKey('ArrowDown', true)" onpointerup="virtualKey('ArrowDown', false)" onpointerleave="virtualKey('ArrowDown', false)">▼</button>
-          <button class="ctrl-btn" onpointerdown="virtualKey('ArrowRight', true)" onpointerup="virtualKey('ArrowRight', false)" onpointerleave="virtualKey('ArrowRight', false)">▶</button>
-          <button class="ctrl-btn" style="width: 90px; font-size: 0.85rem; font-weight: 800;" onpointerdown="virtualKey('Space', true)" onpointerup="virtualKey('Space', false)" onpointerleave="virtualKey('Space', false)">ACTION</button>
-        </div>
-        <div class="controls-hint" id="stage-controls-hint">
-          Use Arrow Keys / WASD / Mouse or Touch controls above.
-        </div>
-      </div>
-    </section>
-  </main>
-
+  <!-- Withdraw Modal -->
   <div class="modal-backdrop" id="withdraw-modal">
     <div class="modal-box">
       <div class="modal-header">
@@ -775,31 +539,15 @@
         </div>
         <button class="btn-glass" onclick="closeWithdrawModal()">✕</button>
       </div>
-
       <div class="stat-box" style="margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center;">
-        <div>
-          <span>Available Balance</span>
-          <strong id="modal-balance" style="color: var(--emerald); font-size: 1.6rem;">$0.00</strong>
-        </div>
-        <div style="text-align: right;">
-          <span>Max Limit</span>
-          <strong style="color: var(--sky-cyan);">$10.00</strong>
-        </div>
+        <div><span>Available Balance</span><strong id="modal-balance" style="color: var(--emerald); font-size: 1.6rem;">$0.00</strong></div>
+        <div style="text-align: right;"><span>Max Limit</span><strong style="color: var(--sky-cyan);">$10.00</strong></div>
       </div>
-
       <form onsubmit="handleWithdraw(event)">
         <div class="form-group">
           <label>Withdrawal Amount (Min $0.08 — Max $10.00)</label>
-          <input type="number" id="wd-amount" step="0.01" min="0.08" max="10.00" placeholder="0.08" required />
-          <div class="quick-amounts">
-            <button type="button" class="quick-btn" onclick="setWdAmount(0.08)">$0.08</button>
-            <button type="button" class="quick-btn" onclick="setWdAmount(0.50)">$0.50</button>
-            <button type="button" class="quick-btn" onclick="setWdAmount(1.00)">$1.00</button>
-            <button type="button" class="quick-btn" onclick="setWdAmount(5.00)">$5.00</button>
-            <button type="button" class="quick-btn" onclick="setWdAmount('MAX')">Max (Up to $10)</button>
-          </div>
+          <input type="number" id="wd-amount" step="0.01" min="0.08" max="10.00" required />
         </div>
-
         <div class="form-group">
           <label>Payout Method</label>
           <select id="wd-method">
@@ -810,66 +558,198 @@
             <option value="Bank Transfer">Bank Account Transfer</option>
           </select>
         </div>
-
         <div class="form-group">
           <label>Account Number / Email / Wallet Address</label>
-          <input type="text" id="wd-account" placeholder="e.g. 0300-1234567 or email@domain.com" required />
+          <input type="text" id="wd-account" required />
         </div>
-
-        <button type="submit" class="btn-primary" style="width: 100%; padding: 13px; font-size: 1rem;">
-          Confirm Withdrawal Request
-        </button>
+        <button type="submit" class="btn-primary" style="width: 100%; padding: 13px;">Confirm Withdrawal Request</button>
       </form>
-
-      <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 10px; opacity: 0.8;">
-        * Demo Wallet Notice: Balances and transactions are stored locally in your browser. Real money payout requires server-side payment gateway integration.
-      </p>
-
-      <div class="history-list" id="wd-history"></div>
+      <div class="history-list" id="wd-history" style="margin-top: 16px;"></div>
     </div>
   </div>
 
-  <div class="toast" id="toast">+$0.08 Added to Wallet!</div>
+  <div class="toast" id="toast">Updated!</div>
 
   <script>
-    /* ============================================================
-       1. STATE, STORAGE & AUDIO ENGINE
-    ============================================================ */
-    const STORAGE_KEY = 'skyblur_hd_arcade_v1';
+    const STORAGE_KEY = 'skyblur_hd_arcade_v2';
     const REWARD_PER_LEVEL = 0.08;
     const MAX_WITHDRAW_LIMIT = 10.00;
     const TOTAL_GAMES = 14;
 
     let appState = loadState();
+    let draftPhoto = appState.user?.photo || '';
+    let authTab = 'login';
     let soundEnabled = true;
     let audioCtx = null;
+
+    function generateAccountNumber() {
+      return 'SB-' + Math.floor(100000 + Math.random() * 900000);
+    }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.levels)) {
-            while (parsed.levels.length < TOTAL_GAMES) parsed.levels.push(1);
-            return parsed;
+          const p = JSON.parse(raw);
+          if (p && Array.isArray(p.levels)) {
+            while (p.levels.length < TOTAL_GAMES) p.levels.push(1);
+            return {
+              balance: p.balance || 0,
+              totalCleared: p.totalCleared || 0,
+              levels: p.levels,
+              withdrawals: p.withdrawals || [],
+              theme: p.theme || 'sky',
+              user: p.user || null
+            };
           }
         }
       } catch (e) {}
-      return {
-        balance: 0,
-        totalCleared: 0,
-        levels: Array(TOTAL_GAMES).fill(1),
-        withdrawals: []
-      };
+      return { balance: 0, totalCleared: 0, levels: Array(TOTAL_GAMES).fill(1), withdrawals: [], theme: 'sky', user: null };
     }
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       updateWalletUI();
+      updateUserUI();
     }
 
-    function roundMoney(num) {
-      return Math.round(num * 100) / 100;
+    function roundMoney(n) { return Math.round(n * 100) / 100; }
+
+    function setTheme(theme) {
+      appState.theme = ['sky', 'midnight', 'solar'].includes(theme) ? theme : 'sky';
+      document.documentElement.setAttribute('data-theme', appState.theme);
+      document.querySelectorAll('.theme-option').forEach(btn => btn.classList.toggle('active', btn.dataset.themeChoice === appState.theme));
+      saveState();
+      showToast(`Theme: ${appState.theme.toUpperCase()}`);
+    }
+
+    function renderAvatar(el, user, fallbackText = 'G') {
+      if (user && user.photo) {
+        el.innerHTML = `<img src="${user.photo}" alt="Account photo" style="width:100%;height:100%;object-fit:cover;border-radius:999px;" />`;
+      } else {
+        const letter = ((user && (user.name || user.email)) || fallbackText).charAt(0).toUpperCase();
+        el.textContent = letter;
+      }
+    }
+
+    function updateUserUI() {
+      const hasUser = !!(appState.user && appState.user.email);
+      document.body.classList.toggle('auth-locked', !hasUser);
+      document.getElementById('auth-gate-modal').classList.toggle('open', !hasUser);
+
+      const chipAvatar = document.getElementById('header-user-avatar');
+      const chipText = document.getElementById('header-user-text');
+      const chipAcc = document.getElementById('header-acc-number');
+
+      if (hasUser) {
+        renderAvatar(chipAvatar, appState.user);
+        chipText.textContent = appState.user.name || appState.user.email.split('@')[0];
+        chipAcc.textContent = appState.user.accountNumber || 'SB-000000';
+      } else {
+        chipAvatar.textContent = 'G';
+        chipText.textContent = 'Account';
+        chipAcc.textContent = 'Locked';
+      }
+    }
+
+    function switchAuthTab(tab) {
+      authTab = tab;
+      document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+      document.getElementById('tab-create').classList.toggle('active', tab === 'create');
+      document.getElementById('gate-name-group').style.display = tab === 'create' ? 'block' : 'none';
+      document.getElementById('gate-submit-label').textContent = tab === 'create' ? 'Create Account & Play' : 'Continue with Google (Gmail)';
+    }
+
+    function handlePhotoUpload(e, target) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        draftPhoto = reader.result;
+        const previewId = target === 'gate' ? 'gate-photo-preview' : 'acc-photo-preview';
+        document.getElementById(previewId).innerHTML = `<img src="${draftPhoto}" alt="Preview" />`;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleGateSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('gate-email').value.trim().toLowerCase();
+      const accNo = document.getElementById('gate-account-number').value.trim() || generateAccountNumber();
+      const name = document.getElementById('gate-name').value.trim() || email.split('@')[0];
+      if (!email.includes('@')) { alert('Enter a valid Gmail address.'); return; }
+
+      appState.user = {
+        email,
+        name,
+        accountNumber: accNo,
+        photo: draftPhoto || appState.user?.photo || ''
+      };
+      saveState();
+      playWinFanfare();
+      showToast(`Welcome ${name} (${accNo})`);
+    }
+
+    function openAccountModal() {
+      if (!appState.user) return;
+      draftPhoto = appState.user.photo || '';
+      renderAvatar(document.getElementById('acc-photo-preview'), appState.user);
+      document.getElementById('acc-number-input').value = appState.user.accountNumber || generateAccountNumber();
+      document.getElementById('acc-name-input').value = appState.user.name || '';
+      document.getElementById('acc-email-input').value = appState.user.email || '';
+      setActiveNav('nav-login');
+      document.getElementById('account-modal').classList.add('open');
+    }
+
+    function closeAccountModal() {
+      document.getElementById('account-modal').classList.remove('open');
+      setActiveNav('nav-games');
+    }
+
+    function saveAccountProfile(e) {
+      e.preventDefault();
+      appState.user = {
+        accountNumber: document.getElementById('acc-number-input').value.trim() || generateAccountNumber(),
+        name: document.getElementById('acc-name-input').value.trim() || 'Player',
+        email: document.getElementById('acc-email-input').value.trim().toLowerCase(),
+        photo: draftPhoto
+      };
+      saveState();
+      showToast('Account profile updated!');
+      closeAccountModal();
+    }
+
+    function logoutToGate() {
+      appState.user = null;
+      draftPhoto = '';
+      document.getElementById('gate-photo-preview').textContent = 'G';
+      document.getElementById('gate-account-number').value = generateAccountNumber();
+      closeAccountModal();
+      closeSettingsModal();
+      saveState();
+      showToast('Signed out. Please log in to continue.');
+    }
+
+    function openSettingsModal() {
+      setActiveNav('nav-settings');
+      setTheme(appState.theme || 'sky');
+      document.getElementById('settings-modal').classList.add('open');
+    }
+    function closeSettingsModal() {
+      document.getElementById('settings-modal').classList.remove('open');
+      setActiveNav('nav-games');
+    }
+
+    function openPrivacyModal() { document.getElementById('privacy-modal').classList.add('open'); }
+    function closePrivacyModal() { document.getElementById('privacy-modal').classList.remove('open'); }
+
+    function setActiveNav(id) {
+      ['nav-games', 'nav-settings', 'nav-login'].forEach(btnId => document.getElementById(btnId)?.classList.toggle('active', btnId === id));
+    }
+    function navToGames() {
+      setActiveNav('nav-games');
+      if (activeGameIdx !== null) exitToHub();
+      document.getElementById('all-games-section')?.scrollIntoView({ behavior: 'smooth' });
     }
 
     function playTone(freq = 520, duration = 0.09, type = 'sine', vol = 0.12) {
@@ -877,372 +757,61 @@
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         if (audioCtx.state === 'suspended') audioCtx.resume();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.type = type; osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
         gain.gain.setValueAtTime(vol, audioCtx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + duration);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + duration);
       } catch (e) {}
     }
+    function playWinFanfare() { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => setTimeout(() => playTone(f, 0.18, 'triangle', 0.16), i * 90)); }
+    function toggleSound() { soundEnabled = !soundEnabled; document.getElementById('sound-toggle-btn').textContent = soundEnabled ? '🔊 SFX: ON' : '🔇 SFX: OFF'; }
+    function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3000); }
 
-    function playWinFanfare() {
-      [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
-        setTimeout(() => playTone(f, 0.18, 'triangle', 0.16), idx * 90);
-      });
-    }
-
-    function toggleSound() {
-      soundEnabled = !soundEnabled;
-      document.getElementById('sound-toggle-btn').textContent = soundEnabled ? '🔊 SFX: ON' : '🔇 SFX: OFF';
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 3200);
-    }
-
-    /* ============================================================
-       2. DYNAMIC SKY BLUR BACKGROUND PARTICLES
-    ============================================================ */
     (function initSkyBackground() {
-      const canvas = document.getElementById('sky-bg-canvas');
-      const ctx = canvas.getContext('2d');
+      const c = document.getElementById('sky-bg-canvas'), ctx = c.getContext('2d');
       let w, h;
-      const particles = Array.from({ length: 65 }, () => ({
-        x: Math.random(),
-        y: Math.random(),
-        r: Math.random() * 2.5 + 0.8,
-        vx: (Math.random() - 0.5) * 0.00025,
-        vy: -Math.random() * 0.0004 - 0.0001,
-        alpha: Math.random() * 0.6 + 0.2
-      }));
-
-      function resize() {
-        w = canvas.width = window.innerWidth;
-        h = canvas.height = window.innerHeight;
-      }
-      window.addEventListener('resize', resize);
-      resize();
-
-      function tick() {
+      const pts = Array.from({ length: 65 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 2.5 + 0.8, vy: -Math.random() * 0.0004 - 0.0001, alpha: Math.random() * 0.6 + 0.2 }));
+      const resize = () => { w = c.width = window.innerWidth; h = c.height = window.innerHeight; };
+      window.addEventListener('resize', resize); resize();
+      (function tick() {
         ctx.clearRect(0, 0, w, h);
-        for (const p of particles) {
-          p.x += p.vx;
-          p.y += p.vy;
-          if (p.y < 0) p.y = 1;
-          if (p.x < 0) p.x = 1;
-          if (p.x > 1) p.x = 0;
-          ctx.beginPath();
-          ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(186, 230, 253, ${p.alpha})`;
-          ctx.fill();
-        }
+        for (const p of pts) { p.y += p.vy; if (p.y < 0) p.y = 1; ctx.beginPath(); ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2); ctx.fillStyle = `rgba(186,230,253,${p.alpha})`; ctx.fill(); }
         requestAnimationFrame(tick);
-      }
-      tick();
+      })();
     })();
 
-    /* ============================================================
-       3. 14 GAMES METADATA & REALISTIC 3D HIGH-GRAPHIC SVG LOGOS
-    ============================================================ */
     const GAMES = [
-      { id: 0, title: 'Sky Neon Breaker', genre: 'Arcade Brick', icon: '🧱', desc: 'Smash glowing sky-blue crystal walls with plasma energy balls across multi-pattern levels.', hint: 'Move Mouse or Left/Right Arrow keys to bounce the plasma ball.' },
-      { id: 1, title: 'Aero Strike X', genre: 'Sky Shooter', icon: '✈️', desc: 'Pilot a supersonic sky fighter jet and blast escalating drone waves out of the stratosphere.', hint: 'Move with Mouse / Arrow Keys / WASD. Auto-fire engaged (Space for rapid boost).' },
-      { id: 2, title: 'Cyber Snake HD', genre: 'Neon Reflex', icon: '🐍', desc: 'Guide a glowing cyber serpent through energy cores while avoiding walls & level hazards.', hint: 'Arrow Keys / WASD or D-Pad to steer the glowing snake.' },
-      { id: 3, title: 'Sky Flappy Jet', genre: 'Flight Action', icon: '🚀', desc: 'Thread your thruster jet through narrow sky-tower gates. Beat the gate target every level.', hint: 'Click, Tap, or press Space / Up Arrow to thrust upward.' },
-      { id: 4, title: 'Orbit Dodge', genre: 'Arena Survival', icon: '🌀', desc: 'Collect golden star shards inside a high-speed neon arena while dodging laser orbs.', hint: 'Move with Mouse Cursor or Arrow Keys / WASD.' },
-      { id: 5, title: 'Crystal Catcher', genre: 'Sky Reflex', icon: '💎', desc: 'Catch falling sky diamonds and golden stars while dodging red shock mines.', hint: 'Move Mouse or Left/Right Arrow keys to steer the collector.' },
-      { id: 6, title: 'Pulse Memory Matrix', genre: 'Brain Synth', icon: '🟦', desc: 'Watch and repeat holographic sky-blue light sequences with musical synth tones.', hint: 'Click or tap the glowing holographic pads in exact sequence.' },
-      { id: 7, title: 'Sky Runner Dash', genre: 'Cyber Runner', icon: '⚡', desc: 'Sprint & double-jump across illuminated skyline obstacles to reach each level portal.', hint: 'Space, Up Arrow, Click, or Tap to Jump & Double-Jump.' },
-      { id: 8, title: 'Astro Asteroid Blast', genre: 'Space Turret', icon: '☄️', desc: 'Aim 360° plasma cannons and shatter incoming sky-meteors before shields deplete.', hint: 'Aim with Mouse & Click/Hold (or Space) to shoot. WASD/Arrows move turret.' },
-      { id: 9, title: 'Bubble Sky Pop', genre: 'Precision Pop', icon: '🫧', desc: 'Pop kinetic neon sky bubbles for target points before time hits zero. Avoid red mines!', hint: 'Click or Tap floating blue/gold bubbles quickly!' },
-      { id: 10, title: 'Sky Neon Ludo', genre: 'Board Classic', icon: '🎲', desc: 'Roll the 3D neon dice, capture rival tokens, use safe stars & race your tokens to Home!', hint: 'Click the Dice (or press Space) to roll, then click a glowing Blue token to move!' },
-      { id: 11, title: 'Cyber Air Hockey', genre: 'Arcade Sports', icon: '🏒', desc: 'Defend your neon goal and smash supersonic pucks past smart AI strikers in 60FPS!', hint: 'Move your Blue Striker with Mouse / Touch or Arrow Keys / WASD.' },
-      { id: 12, title: 'Turbo Sky Racer', genre: 'Highway Drift', icon: '🏎️', desc: 'Weave through 4-lane cyber traffic at high speed, grab nitro boosts & reach the finish!', hint: 'Left/Right Arrow keys, A/D, or tap/drag lanes to steer your Turbo Car.' },
-      { id: 13, title: 'Sky Blade Slicer', genre: 'Action Swipe', icon: '⚔️', desc: 'Slice airborne neon crystals and golden stars in mid-air while dodging explosive mines!', hint: 'Hold Click & Drag (or Swipe on phone) across crystals to slice them!' }
+      { id: 0, title: 'Sky Neon Breaker', genre: 'Arcade Brick', icon: '🧱', desc: 'Smash glowing crystal walls across multi-pattern levels.', hint: 'Mouse or Left/Right keys.' },
+      { id: 1, title: 'Aero Strike X', genre: 'Sky Shooter', icon: '✈️', desc: 'Blast escalating drone waves out of the stratosphere.', hint: 'Mouse or Arrow/WASD keys.' },
+      { id: 2, title: 'Cyber Snake HD', genre: 'Neon Reflex', icon: '🐍', desc: 'Guide a glowing cyber serpent through energy cores.', hint: 'Arrow Keys / WASD.' },
+      { id: 3, title: 'Sky Flappy Jet', genre: 'Flight Action', icon: '🚀', desc: 'Thread your jet through narrow sky-tower gates.', hint: 'Click, Tap, or Space.' },
+      { id: 4, title: 'Orbit Dodge', genre: 'Arena Survival', icon: '🌀', desc: 'Collect golden stars while dodging laser orbs.', hint: 'Mouse or Arrow/WASD keys.' },
+      { id: 5, title: 'Crystal Catcher', genre: 'Sky Reflex', icon: '💎', desc: 'Catch falling diamonds and dodge shock mines.', hint: 'Mouse or Left/Right keys.' },
+      { id: 6, title: 'Pulse Memory Matrix', genre: 'Brain Synth', icon: '🟦', desc: 'Repeat holographic light sequences with synth tones.', hint: 'Tap glowing pads in order.' },
+      { id: 7, title: 'Sky Runner Dash', genre: 'Cyber Runner', icon: '⚡', desc: 'Sprint & double-jump across skyline obstacles.', hint: 'Space / Tap to double jump.' },
+      { id: 8, title: 'Astro Asteroid Blast', genre: 'Space Turret', icon: '☄️', desc: 'Aim 360° plasma cannons and shatter meteors.', hint: 'Aim with Mouse, hold to fire.' },
+      { id: 9, title: 'Bubble Sky Pop', genre: 'Precision Pop', icon: '🫧', desc: 'Pop kinetic sky bubbles before time runs out.', hint: 'Tap bubbles; avoid red mines.' },
+      { id: 10, title: 'Sky Neon Ludo', genre: 'Board Classic', icon: '🎲', desc: 'Roll neon dice and race tokens to Home.', hint: 'Tap the dice to roll.' },
+      { id: 11, title: 'Cyber Air Hockey', genre: 'Arcade Sports', icon: '🏒', desc: 'Smash supersonic pucks past smart AI strikers.', hint: 'Move striker with Mouse/Touch.' },
+      { id: 12, title: 'Turbo Sky Racer', genre: 'Highway Drift', icon: '🏎️', desc: 'Weave through 4-lane cyber traffic at high speed.', hint: 'Tap left/right of your car.' },
+      { id: 13, title: 'Sky Blade Slicer', genre: 'Action Swipe', icon: '⚔️', desc: 'Slice airborne crystals and dodge explosive mines.', hint: 'Hold & drag across crystals.' }
     ];
 
-    function getGameLogoSVG(id) {
-      switch (id) {
-        case 0: // Sky Neon Breaker — 3D Glass Bricks & Plasma Fireball
-          return `<svg width="86" height="86" viewBox="0 0 80 80" fill="none">
-            <defs>
-              <linearGradient id="b0a" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e0f2fe"/><stop offset="45%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0369a1"/></linearGradient>
-              <linearGradient id="b0b" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></linearGradient>
-              <radialGradient id="b0ball" cx="32%" cy="30%" r="68%"><stop offset="0%" stop-color="#ffffff"/><stop offset="35%" stop-color="#fde047"/><stop offset="75%" stop-color="#f97316"/><stop offset="100%" stop-color="#7c2d12"/></radialGradient>
-              <linearGradient id="b0pad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0284c7"/><stop offset="50%" stop-color="#e0f2fe"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
-            </defs>
-            <rect x="8" y="10" width="29" height="12" rx="4" fill="url(#b0a)" stroke="#ffffff" stroke-width="1"/>
-            <rect x="10" y="11.5" width="25" height="3.5" rx="2" fill="#ffffff" opacity="0.5"/>
-            <rect x="42" y="10" width="30" height="12" rx="4" fill="url(#b0b)" stroke="#fef9c3" stroke-width="1"/>
-            <rect x="44" y="11.5" width="26" height="3.5" rx="2" fill="#ffffff" opacity="0.5"/>
-            <rect x="8" y="26" width="19" height="12" rx="4" fill="url(#b0b)" stroke="#fef9c3" stroke-width="1"/>
-            <rect x="32" y="26" width="40" height="12" rx="4" fill="url(#b0a)" stroke="#ffffff" stroke-width="1"/>
-            <rect x="34" y="27.5" width="36" height="3.5" rx="2" fill="#ffffff" opacity="0.45"/>
-            <path d="M18 40L37 49" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
-            <circle cx="40" cy="49" r="9.5" fill="url(#b0ball)"/>
-            <ellipse cx="36.5" cy="45.5" rx="3" ry="2" fill="#ffffff" opacity="0.85" transform="rotate(-25 36.5 45.5)"/>
-            <rect x="14" y="62" width="52" height="10" rx="5" fill="url(#b0pad)" stroke="#ffffff" stroke-width="1.2"/>
-            <rect x="18" y="63.5" width="44" height="3" rx="1.5" fill="#ffffff" opacity="0.65"/>
-          </svg>`;
-
-        case 1: // Aero Strike X — 3D Metallic Fighter Jet & Afterburners
-          return `<svg width="86" height="86" viewBox="0 0 80 80" fill="none">
-            <defs>
-              <linearGradient id="j1body" x1="15" y1="6" x2="65" y2="68" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff"/><stop offset="40%" stop-color="#94a3b8"/><stop offset="75%" stop-color="#0284c7"/><stop offset="100%" stop-color="#082f49"/></linearGradient>
-              <linearGradient id="j1glass" x1="40" y1="18" x2="40" y2="39" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#e0f2fe"/><stop offset="50%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#020617"/></linearGradient>
-              <linearGradient id="j1flame" x1="40" y1="60" x2="40" y2="78" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff"/><stop offset="30%" stop-color="#fde047"/><stop offset="100%" stop-color="#ea580c"/></linearGradient>
-            </defs>
-            <path d="M35 61L40 77L45 61H35Z" fill="url(#j1flame)"/>
-            <path d="M40 6L47 26L72 47V54L47 46L45 60L57 67V72L40 66L23 72V67L35 60L33 46L8 54V47L33 26L40 6Z" fill="url(#j1body)" stroke="#f8fafc" stroke-width="1.3" stroke-linejoin="round"/>
-            <path d="M40 6L40 66" stroke="#ffffff" stroke-width="1.2" opacity="0.5"/>
-            <path d="M16 48L32 39M64 48L48 39" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
-            <ellipse cx="40" cy="28" rx="4.5" ry="10.5" fill="url(#j1glass)" stroke="#e0f2fe" stroke-width="1.2"/>
-            <circle cx="15" cy="49" r="2.2" fill="#fb7185"/>
-            <circle cx="65" cy="49" r="2.2" fill="#fb7185"/>
-            <rect x="25" y="16" width="2.8" height="10" rx="1.4" fill="#fde047"/>
-            <rect x="52.2" y="16" width="2.8" height="10" rx="1.4" fill="#fde047"/>
-          </svg>`;
-
-        case 2: // Cyber Snake HD — 3D Armored Neon Serpent & Energy Core
-          return `<svg width="86" height="86" viewBox="0 0 80 80" fill="none">
-            <defs>
-              <linearGradient id="s2skin" x1="12" y1="12" x2="68" y2="68" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#a7f3d0"/><stop offset="45%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0369a1"/></linearGradient>
-              <radialGradient id="s2core" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#ffffff"/><stop offset="40%" stop-color="#fde047"/><stop offset="100%" stop-color="#d97706"/></radialGradient>
-            </defs>
-            <path d="M16 58H46C57 58 62 52 62 44C62 36 56 32 45 32H29C20 32 16 27 16 20C16 13 23 11 34 11H52" stroke="#082f49" stroke-width="14" stroke-linecap="round"/>
-            <path d="M16 58H46C57 58 62 52 62 44C62 36 56 32 45 32H29C20 32 16 27 16 20C16 13 23 11 34 11H52" stroke="url(#s2skin)" stroke-width="10" stroke-linecap="round"/>
-            <path d="M22 55H46M30 29H44M28 9H48" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
-            <circle cx="56" cy="13" r="9.5" fill="url(#s2skin)" stroke="#ffffff" stroke-width="1.5"/>
-            <circle cx="60" cy="11" r="2.6" fill="#020617"/>
-            <circle cx="60.8" cy="10.2" r="1" fill="#38bdf8"/>
-            <path d="M65 13L73 9M65 13L73 17" stroke="#fb7185" stroke-width="2.2" stroke-linecap="round"/>
-            <circle cx="21" cy="58" r="8" fill="url(#s2core)" stroke="#fef08a" stroke-width="1"/>
-          </svg>`;
-
-        case 3: // Sky Flappy Jet — Metallic Thruster Pod & Glass Towers
-          return `<svg width="86" height="86" viewBox="0 0 80 80" fill="none">
-            <defs>
-              <linearGradient id="f3pipe" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0369a1"/><stop offset="40%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#082f49"/></linearGradient>
-              <linearGradient id="f3pod" x1="16" y1="24" x2="48" y2="54" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fef08a"/><stop offset="55%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></linearGradient>
-              <linearGradient id="f3flame" x1="6" y1="40" x2="20" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ef4444"/><stop offset="100%" stop-color="#fef08a"/></linearGradient>
-            </defs>
-            <rect x="55" y="4" width="15" height="25" rx="3" fill="url(#f3pipe)" stroke="#e0f2fe" stroke-width="1.2"/>
-            <rect x="53" y="24" width="19" height="6" rx="2" fill="#38bdf8" stroke="#ffffff" stroke-width="1"/>
-            <rect x="55" y="51" width="15" height="25" rx="3" fill="url(#f3pipe)" stroke="#e0f2fe" stroke-width="1.2"/>
-            <rect x="53" y="50" width="19" height="6" rx="2" fill="#38bdf8" stroke="#ffffff" stroke-width="1"/>
-            <path d="M4 40L19 32V48L4 40Z" fill="url(#f3flame)"/>
-            <path d="M16 40C16 26 27 23 39 25L52 40L39 55C27 57 16 54 16 40Z" fill="url(#f3pod)" stroke="#ffffff" stroke-width="1.6"/>
-            <ellipse cx="36" cy="36" rx="6" ry="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>
-            <circle cx="38" cy="36" r="2.2" fill="#020617"/>
-          </svg>`;
-
-        case 4: // Orbit Dodge — 3D Gyroscope Rings & Solar Core
-          return `<svg width="86" height="86" viewBox="0 0 80 80" fill="none">
-            <defs>
-              <radialGradient id="o4star" cx="40%" cy="35%" r="65%"><stop offset="0%" stop-color="#ffffff"/><stop offset="45%" stop-color="#fde047"/><stop offset="100%" stop-color="#c2410c"/></radialGradient>
-              <radialGradient id="o4orb" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#fecdd3"/><stop offset="50%" stop-color="#f43f5e"/><stop offset="100%" stop-color="#881337"/></radialGradient>
-            </defs>
-            <ellipse cx="40" cy="40" rx="33" ry="13.5" transform="rotate(-33 40 40)" stroke="#e0f2fe" stroke-width="3"/>
-            <ellipse cx="40" cy="40" rx="33" ry="13.5" transform="rotate(33 40 40)" stroke="#38bdf8" stroke-width="3"/>
-            <path d="M40 19L45.5 34.5L61 40L45.5 45.5L40 61L34.5 45.5L19 40L34.5 34.5L40 19Z" fill="url(#o4star)" stroke="#ffffff" stroke-width="1.4"/>
-            <circle cx="65" cy="24" r="6.5" fill="url(#o4orb)" stroke="#ffffff" stroke-width="1.2"/>
-            <circle cx="15" cy="56" r="6.5" fill="url(#o4orb)" stroke="#ffffff" stroke-width="1.2"/>
-          </svg>`;
-
-        case 5: // Crystal Catcher — Realistic Faceted Sapphire Diamond
-          return `<svg width="86" height="86" viewBox="0 0 80 80" fill="none">
-            <defs>
-              <linearGradient id="c5top" x1="20" y1="8" x2="60" y2="30" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#7dd3fc"/></linearGradient>
-              <linearGradient id="c5mid" x1="18" y1="28" x2="62" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0369a1"/></linearGradient>
-              <linearGradient id="c5tray" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#059669"/><stop offset="50%" stop-color="#6ee7b7"/><stop offset="100%" stop-color="#059669"/></linearGradient>
-            </defs>
-            <polygon points="40,7 63,28 40,59 17,28" fill="url(#c5mid)" stroke="#ffffff" stroke-width="1.6"/>
-            <polygon points="40,7 51,28 29,28" fill="url(#c5top)"/>
-            <polygon points="29,28 51,28 40,59" fill="#e0f2fe" opacity="0.45"/>
-            <polygon points="17,28 29,28 40,59" fill="#0284c7" opacity="0.65"/>
-            <line x1="17" y1="28" x2="63" y2="28" stroke="#ffffff" stroke-width="1.8"/>
-            <rect x="14" y="65" width="52" height="8" rx="4" fill="url(#c5tray)" stroke="#ffffff" stroke-width="1.2"/>
-          </svg>`;
-
-        case 6: // Pulse Memory Matrix — 3D Glossy Synth Pads
-          return `<svg width="86" height="86" viewBox="0 0 80 80" fill="none">
-            <defs>
-              <linearGradient id="m6a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e0f2fe"/><stop offset="50%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0369a1"/></linearGradient>
-              <linearGradient id="m6b" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#d1fae5"/><stop offset="50%" stop-color="#34d399"/><stop offset="100%" stop-color="#047857"/></linearGradient>
-              <linearGradient id="m6c" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef9c3"/><stop offset="50%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#b45309"/></linearGradient>
-              <linearGradient id="m6d" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ede9fe"/><stop offset="50%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#5b21b6"/></linearGradient>
-            </defs>
-            <rect x="10" y="10" width="27" height="27" rx="7" fill="url(#m6a)" stroke="#ffffff" stroke-width="1.5"/>
-            <rect x="43" y="10" width="27" height="27" rx="7" fill="url(#m6b)" stroke="#ffffff" stroke-width="1.5"/>
-            <rect x="10" y="43" width="27" height="27" rx="7" fill="url(#m6c)" stroke="#ffffff" stroke-width="1.5"/>
-            <rect x="43" y="43" width="27" height="27" rx="7" fill="url(#m6d)" stroke="#ffffff" stroke-width="1.5"/>
-            <circle cx="23.5" cy="23.5" r="4.5" fill="#ffffff"/>
-            <circle cx="56.5" cy="56.5" r="4.5" fill="#ffffff"/>
-          </svg>`;
-
-        case 7: // Sky Runner Dash — Chrome Lightning Bolt & Neon Track
-          return `<svg width="86" height="86" viewBox="0 0 80 80" fill="none">
-            <defs>
-              <linearGradient id="r7bolt" x1="20" y1="6" x2="58" y2="68" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff"/><stop offset="45%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#0369a1"/></linearGradient>
-            </defs>
-            <path d="M12 24H28M8 35H22M14 46H26" stroke="#bae6fd" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
-            <path d="M47 6L20 42H37L30 68L61 31H43L47 6Z" fill="url(#r7bolt)" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
-            <rect x="10" y="68" width="60" height="5" rx="2.5" fill="#34d399"/>
-          </svg>`;
-
-        case 8: // Astro Asteroid Blast — 3D Cratered Meteor & Plasma Crosshair
-          return `<svg width="86" height="86" viewBox="0 0 80 80" fill="none">
-            <defs>
-              <radialGradient id="a8rock" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#cbd5e1"/><stop offset="55%" stop-color="#64748b"/><stop offset="100%" stop-color="#1e293b"/></radialGradient>
-            </defs>
-            <circle cx="40" cy="40" r="27" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="8 5"/>
-            <path d="M40 6V18M40 62V74M6 40H18M62 40H74" stroke="#e0f2fe" stroke-width="3.2" stroke-linecap="round"/>
-            <polygon points="40,18 57,29 52,52 29,55 21,34" fill="url(#a8rock)" stroke="#f8fafc" stroke-width="1.6"/>
-            <ellipse cx="34" cy="34" rx="4.5" ry="3.5" fill="#334155"/>
-            <ellipse cx="46" cy="44" rx="5.5" ry="4" fill="#334155"/>
-            <circle cx="40" cy="40" r="4" fill="#fb7185" stroke="#ffffff" stroke-width="1.2"/>
-          </svg>`;
-
-        case 9: // Bubble Sky Pop — Iridescent 3D Glass Spheres
-          return `<svg width="86" height="86" viewBox="0 0 80 80" fill="none">
-            <defs>
-              <radialGradient id="b9blue" cx="32%" cy="28%" r="68%"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/><stop offset="40%" stop-color="#7dd3fc" stop-opacity="0.65"/><stop offset="85%" stop-color="#0284c7" stop-opacity="0.9"/><stop offset="100%" stop-color="#082f49"/></radialGradient>
-              <radialGradient id="b9gold" cx="32%" cy="28%" r="68%"><stop offset="0%" stop-color="#ffffff"/><stop offset="45%" stop-color="#fde047"/><stop offset="100%" stop-color="#b45309"/></radialGradient>
-              <radialGradient id="b9green" cx="32%" cy="28%" r="68%"><stop offset="0%" stop-color="#ffffff"/><stop offset="45%" stop-color="#6ee7b7"/><stop offset="100%" stop-color="#047857"/></radialGradient>
-            </defs>
-            <circle cx="32" cy="44" r="22" fill="url(#b9blue)" stroke="#e0f2fe" stroke-width="1.8"/>
-            <path d="M20 35C22 29 26 26 32 26" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
-            <circle cx="57" cy="24" r="13" fill="url(#b9gold)" stroke="#fef9c3" stroke-width="1.5"/>
-            <circle cx="58" cy="58" r="10" fill="url(#b9green)" stroke="#d1fae5" stroke-width="1.4"/>
-          </svg>`;
-
-        case 10: // Sky Neon Ludo — Glossy 3D Board & Ivory Die
-          return `<svg width="86" height="86" viewBox="0 0 80 80" fill="none">
-            <defs>
-              <linearGradient id="l10die" x1="25" y1="25" x2="55" y2="55" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#cbd5e1"/></linearGradient>
-            </defs>
-            <rect x="8" y="8" width="29" height="29" rx="7" fill="#e11d48" stroke="#fecdd3" stroke-width="1.5"/>
-            <rect x="43" y="8" width="29" height="29" rx="7" fill="#d97706" stroke="#fef08a" stroke-width="1.5"/>
-            <rect x="8" y="43" width="29" height="29" rx="7" fill="#0284c7" stroke="#bae6fd" stroke-width="1.5"/>
-            <rect x="43" y="43" width="29" height="29" rx="7" fill="#059669" stroke="#a7f3d0" stroke-width="1.5"/>
-            <rect x="25" y="25" width="30" height="30" rx="7" fill="url(#l10die)" stroke="#0f172a" stroke-width="2.2"/>
-            <circle cx="33" cy="33" r="3" fill="#0f172a"/>
-            <circle cx="47" cy="33" r="3" fill="#0f172a"/>
-            <circle cx="40" cy="40" r="3" fill="#0ea5e9"/>
-            <circle cx="33" cy="47" r="3" fill="#0f172a"/>
-            <circle cx="47" cy="47" r="3" fill="#0f172a"/>
-          </svg>`;
-
-        case 11: // Cyber Air Hockey — 3D Glossy Arena, Strikers & Puck
-          return `<svg width="86" height="86" viewBox="0 0 80 80" fill="none">
-            <defs>
-              <radialGradient id="h11blue" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#e0f2fe"/><stop offset="50%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#082f49"/></radialGradient>
-              <radialGradient id="h11red" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#ffe4e6"/><stop offset="50%" stop-color="#f43f5e"/><stop offset="100%" stop-color="#4c0519"/></radialGradient>
-            </defs>
-            <rect x="6" y="16" width="68" height="48" rx="12" fill="#041b33" stroke="#7dd3fc" stroke-width="2.6"/>
-            <line x1="40" y1="16" x2="40" y2="64" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3"/>
-            <circle cx="40" cy="40" r="10" stroke="#38bdf8" stroke-width="2"/>
-            <circle cx="21" cy="40" r="8.5" fill="url(#h11blue)" stroke="#ffffff" stroke-width="1.6"/>
-            <circle cx="59" cy="40" r="8.5" fill="url(#h11red)" stroke="#ffffff" stroke-width="1.6"/>
-            <circle cx="40" cy="40" r="5" fill="#fbbf24" stroke="#fef9c3" stroke-width="1"/>
-          </svg>`;
-
-        case 12: // Turbo Sky Racer — Top-Down Metallic Supercar
-          return `<svg width="86" height="86" viewBox="0 0 80 80" fill="none">
-            <defs>
-              <linearGradient id="t12car" x1="22" y1="10" x2="58" y2="70" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#e0f2fe"/><stop offset="40%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#082f49"/></linearGradient>
-            </defs>
-            <rect x="17" y="19" width="6" height="14" rx="2.5" fill="#0f172a" stroke="#64748b" stroke-width="0.8"/>
-            <rect x="57" y="19" width="6" height="14" rx="2.5" fill="#0f172a" stroke="#64748b" stroke-width="0.8"/>
-            <rect x="17" y="47" width="6" height="14" rx="2.5" fill="#0f172a" stroke="#64748b" stroke-width="0.8"/>
-            <rect x="57" y="47" width="6" height="14" rx="2.5" fill="#0f172a" stroke="#64748b" stroke-width="0.8"/>
-            <rect x="23" y="10" width="34" height="58" rx="11" fill="url(#t12car)" stroke="#ffffff" stroke-width="1.8"/>
-            <rect x="38" y="11" width="4" height="56" fill="#ffffff" opacity="0.45"/>
-            <rect x="28" y="21" width="24" height="15" rx="4.5" fill="#020617" stroke="#7dd3fc" stroke-width="1.2"/>
-            <rect x="28" y="45" width="24" height="10" rx="3.5" fill="#020617" stroke="#38bdf8" stroke-width="1"/>
-            <path d="M33 68L40 77L47 68Z" fill="#fbbf24"/>
-          </svg>`;
-
-        case 13: // Sky Blade Slicer — Chrome Katana Slash & Faceted Gems
-        default:
-          return `<svg width="86" height="86" viewBox="0 0 80 80" fill="none">
-            <defs>
-              <linearGradient id="k13slash" x1="12" y1="68" x2="68" y2="12" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#38bdf8"/><stop offset="50%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e0f2fe"/></linearGradient>
-              <linearGradient id="k13gem" x1="30" y1="20" x2="60" y2="55" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#d97706"/></linearGradient>
-            </defs>
-            <path d="M12 66L66 12" stroke="#38bdf8" stroke-width="10" stroke-linecap="round" opacity="0.45"/>
-            <path d="M12 66L66 12" stroke="url(#k13slash)" stroke-width="4.5" stroke-linecap="round"/>
-            <polygon points="33,18 47,28 31,44 21,31" fill="#7dd3fc" stroke="#ffffff" stroke-width="1.6"/>
-            <polygon points="50,36 62,50 48,62 36,48" fill="url(#k13gem)" stroke="#ffffff" stroke-width="1.6"/>
-          </svg>`;
-      }
-    }
-
     function renderGamesGrid() {
-      const grid = document.getElementById('games-grid');
-      grid.innerHTML = '';
+      const grid = document.getElementById('games-grid'), chips = document.getElementById('home-games-chips');
+      grid.innerHTML = ''; chips.innerHTML = '';
       GAMES.forEach((g, idx) => {
         const lvl = appState.levels[idx] || 1;
         const card = document.createElement('div');
         card.className = 'game-card glass';
-        card.innerHTML = `
-          <div class="card-preview">
-            <canvas class="preview-canvas" data-preview="${idx}" width="320" height="185"></canvas>
-            <div class="pro-game-logo">${getGameLogoSVG(g.id)}</div>
-            <span class="card-badge-lvl">LVL ${lvl}</span>
-            <span class="card-badge-earn">+$0.08 / Lvl</span>
-          </div>
-          <div class="card-body">
-            <div class="card-title-row">
-              <h4>${g.title}</h4>
-            </div>
-            <span class="card-genre">${g.genre} • Multi-Level</span>
-            <p class="card-desc">${g.desc}</p>
-            <button class="play-btn" onclick="launchGame(${idx})">▶ Play Level ${lvl}</button>
-          </div>
-        `;
+        card.innerHTML = `<div class="card-preview"><canvas class="preview-canvas" width="320" height="185"></canvas><div class="pro-game-logo" style="font-size:3.2rem;">${g.icon}</div><span class="card-badge-lvl">LVL ${lvl}</span><span class="card-badge-earn">+$0.08 / Lvl</span></div><div class="card-body"><h4>${g.title}</h4><span class="card-genre">${g.genre} • Multi-Level</span><p class="card-desc">${g.desc}</p><button class="play-btn" onclick="launchGame(${idx})">▶ Play Level ${lvl}</button></div>`;
         grid.appendChild(card);
+        const chip = document.createElement('button');
+        chip.className = 'game-chip-btn'; chip.textContent = `${g.icon} ${g.title}`; chip.onclick = () => launchGame(idx);
+        chips.appendChild(chip);
       });
-      animateCardPreviews();
-    }
-
-    let previewAnimId = null;
-    function animateCardPreviews() {
-      if (previewAnimId) cancelAnimationFrame(previewAnimId);
-      const canvases = document.querySelectorAll('.preview-canvas');
-      let t = 0;
-      function loop() {
-        t += 0.03;
-        canvases.forEach((c, idx) => {
-          const ctx = c.getContext('2d');
-          const w = c.width, h = c.height;
-          ctx.clearRect(0, 0, w, h);
-          ctx.strokeStyle = 'rgba(125, 211, 252, 0.22)';
-          ctx.lineWidth = 1.5;
-          for (let i = 0; i < 4; i++) {
-            const x = ((t * 25 + i * 85 + idx * 30) % (w + 60)) - 30;
-            const y = h / 2 + Math.sin(t + i + idx) * 35;
-            ctx.beginPath();
-            ctx.arc(x, y, 14 + (i % 2) * 8, 0, Math.PI * 2);
-            ctx.stroke();
-          }
-          ctx.beginPath();
-          ctx.moveTo(0, h * 0.78);
-          ctx.lineTo(w, h * 0.78);
-          ctx.strokeStyle = 'rgba(56, 189, 248, 0.3)';
-          ctx.stroke();
-        });
-        previewAnimId = requestAnimationFrame(loop);
-      }
-      loop();
     }
 
     function updateWalletUI() {
@@ -1255,2012 +824,91 @@
       document.getElementById('ui-limit-bar').style.width = `${(capped / MAX_WITHDRAW_LIMIT) * 100}%`;
     }
 
-    /* ============================================================
-       4. WITHDRAWAL MODAL LOGIC ($10 MAX LIMIT)
-    ============================================================ */
-    function openWithdrawModal() {
-      updateWalletUI();
-      renderWithdrawalHistory();
-      document.getElementById('withdraw-modal').classList.add('open');
-    }
-
-    function closeWithdrawModal() {
-      document.getElementById('withdraw-modal').classList.remove('open');
-    }
-
-    function setWdAmount(val) {
-      const input = document.getElementById('wd-amount');
-      if (val === 'MAX') {
-        const maxAllowed = Math.min(appState.balance, MAX_WITHDRAW_LIMIT);
-        input.value = roundMoney(maxAllowed).toFixed(2);
-      } else {
-        input.value = Number(val).toFixed(2);
-      }
-    }
-
+    function openWithdrawModal() { updateWalletUI(); renderWithdrawalHistory(); document.getElementById('withdraw-modal').classList.add('open'); }
+    function closeWithdrawModal() { document.getElementById('withdraw-modal').classList.remove('open'); }
     function handleWithdraw(e) {
       e.preventDefault();
       const amount = roundMoney(parseFloat(document.getElementById('wd-amount').value));
       const method = document.getElementById('wd-method').value;
       const account = document.getElementById('wd-account').value.trim();
-
-      if (isNaN(amount) || amount < 0.08) {
-        alert('Minimum withdrawal is $0.08 (1 cleared level).');
-        return;
-      }
-      if (amount > MAX_WITHDRAW_LIMIT) {
-        alert(`Maximum withdrawal limit is $${MAX_WITHDRAW_LIMIT.toFixed(2)} per transaction.`);
-        return;
-      }
-      if (amount > appState.balance) {
-        alert(`Insufficient balance! Your current balance is $${appState.balance.toFixed(2)}. Clear more levels to earn +$0.08 each!`);
-        return;
-      }
-
+      if (isNaN(amount) || amount < 0.08 || amount > MAX_WITHDRAW_LIMIT || amount > appState.balance) { alert('Check amount ($0.08–$10.00 and within balance).'); return; }
       appState.balance = roundMoney(appState.balance - amount);
-      appState.withdrawals.unshift({
-        id: 'WD-' + Math.floor(100000 + Math.random() * 900000),
-        amount,
-        method,
-        account,
-        date: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-      });
-      if (appState.withdrawals.length > 8) appState.withdrawals.pop();
-
-      saveState();
-      renderWithdrawalHistory();
-      playWinFanfare();
-      showToast(`Withdrawal of $${amount.toFixed(2)} via ${method} submitted!`);
-      document.getElementById('wd-amount').value = '';
+      appState.withdrawals.unshift({ amount, method, account, date: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
+      saveState(); renderWithdrawalHistory(); showToast(`Withdrawal $${amount.toFixed(2)} requested!`);
     }
-
     function renderWithdrawalHistory() {
       const list = document.getElementById('wd-history');
-      if (!appState.withdrawals.length) {
-        list.innerHTML = `<span style="color: var(--text-muted); font-size: 0.82rem;">No withdrawals yet. Clear any game level to earn $0.08!</span>`;
-        return;
-      }
-      list.innerHTML = `<strong style="font-size: 0.88rem; color: var(--sky-cyan);">Recent Withdrawals</strong>` +
-        appState.withdrawals.map(w => `
-          <div class="history-item">
-            <div>
-              <strong>$${w.amount.toFixed(2)}</strong> • ${w.method}
-              <div style="color: var(--text-muted); font-size: 0.74rem;">${w.account} (${w.date})</div>
-            </div>
-            <span style="color: var(--emerald); font-weight: 700;">✓ Requested</span>
-          </div>
-        `).join('');
+      list.innerHTML = appState.withdrawals.length ? appState.withdrawals.map(w => `<div class="history-item"><div><strong>$${w.amount.toFixed(2)}</strong> • ${w.method} (${w.account})</div><span style="color:var(--emerald);">✓ Requested</span></div>`).join('') : '<span style="color:var(--text-muted);font-size:0.82rem;">No withdrawals yet.</span>';
     }
 
-    /* ============================================================
-       5. FULL HD 1920x1080 GAME STAGE CONTROLLER
-    ============================================================ */
-    const hdCanvas = document.getElementById('hd-game-canvas');
-    const hdCtx = hdCanvas.getContext('2d');
-    const W = 1920, H = 1080;
-
-    let activeGameIdx = null;
-    let activeCleanup = null;
-    const keys = {};
-    const pointer = { x: W / 2, y: H / 2, down: false, active: false };
-
-    window.addEventListener('keydown', e => {
-      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', ' '].includes(e.key) || e.code === 'Space') {
-        if (activeGameIdx !== null) e.preventDefault();
-      }
-      keys[e.code] = true;
-      keys[e.key] = true;
-      if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'KeyA', 'KeyD', 'KeyW', 'KeyS'].includes(e.code)) {
-        pointer.active = false;
-      }
-    });
-
-    window.addEventListener('keyup', e => {
-      keys[e.code] = false;
-      keys[e.key] = false;
-    });
-
-    function virtualKey(code, pressed) {
-      keys[code] = pressed;
-      if (pressed) pointer.active = false;
-    }
-
-    function updatePointerPos(clientX, clientY) {
-      const rect = hdCanvas.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      pointer.x = ((clientX - rect.left) / rect.width) * W;
-      pointer.y = ((clientY - rect.top) / rect.height) * H;
-      pointer.active = true;
-    }
-
+    const hdCanvas = document.getElementById('hd-game-canvas'), hdCtx = hdCanvas.getContext('2d'), W = 1920, H = 1080;
+    let activeGameIdx = null, activeCleanup = null;
+    const keys = {}, pointer = { x: W / 2, y: H / 2, down: false, active: false };
+    window.addEventListener('keydown', e => { keys[e.code] = true; keys[e.key] = true; });
+    window.addEventListener('keyup', e => { keys[e.code] = false; keys[e.key] = false; });
+    function virtualKey(code, pressed) { keys[code] = pressed; }
+    function updatePointerPos(cx, cy) { const r = hdCanvas.getBoundingClientRect(); if (!r.width) return; pointer.x = ((cx - r.left) / r.width) * W; pointer.y = ((cy - r.top) / r.height) * H; pointer.active = true; }
     hdCanvas.addEventListener('pointermove', e => updatePointerPos(e.clientX, e.clientY));
-    hdCanvas.addEventListener('pointerdown', e => {
-      updatePointerPos(e.clientX, e.clientY);
-      pointer.down = true;
-    });
+    hdCanvas.addEventListener('pointerdown', e => { updatePointerPos(e.clientX, e.clientY); pointer.down = true; });
     window.addEventListener('pointerup', () => { pointer.down = false; });
 
     function launchGame(idx) {
-      if (activeCleanup) { activeCleanup(); activeCleanup = null; }
+      if (!appState.user) { updateUserUI(); return; }
       activeGameIdx = idx;
-      if (previewAnimId) { cancelAnimationFrame(previewAnimId); previewAnimId = null; }
       document.getElementById('hub-view').style.display = 'none';
       document.getElementById('game-stage-view').style.display = 'flex';
       document.getElementById('stage-game-title').textContent = `${GAMES[idx].icon} ${GAMES[idx].title}`;
       document.getElementById('stage-controls-hint').textContent = GAMES[idx].hint;
       startLevel(idx, appState.levels[idx] || 1);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-
-    function exitToHub() {
-      if (activeCleanup) { activeCleanup(); activeCleanup = null; }
-      activeGameIdx = null;
-      hideOverlay();
-      document.getElementById('game-stage-view').style.display = 'none';
-      document.getElementById('hub-view').style.display = 'block';
-      renderGamesGrid();
-    }
-
-    function restartCurrentLevel() {
-      if (activeGameIdx === null) return;
-      startLevel(activeGameIdx, appState.levels[activeGameIdx] || 1);
-    }
-
-    function toggleFullscreen() {
-      const el = document.getElementById('canvas-shell');
-      if (!document.fullscreenElement) {
-        el.requestFullscreen?.();
-      } else {
-        document.exitFullscreen?.();
-      }
-    }
-
-    function setObjectiveText(text) {
-      document.getElementById('stage-objective-pill').textContent = text;
-    }
-
-    function hideOverlay() {
-      document.getElementById('stage-overlay').classList.remove('active');
-    }
-
-    function handleLevelCleared(idx, clearedLevel) {
+    function exitToHub() { if (activeCleanup) { activeCleanup(); activeCleanup = null; } activeGameIdx = null; document.getElementById('stage-overlay').classList.remove('active'); document.getElementById('game-stage-view').style.display = 'none'; document.getElementById('hub-view').style.display = 'block'; renderGamesGrid(); }
+    function restartCurrentLevel() { if (activeGameIdx !== null) startLevel(activeGameIdx, appState.levels[activeGameIdx] || 1); }
+    function toggleFullscreen() { const el = document.getElementById('canvas-shell'); if (!document.fullscreenElement) el.requestFullscreen?.(); else document.exitFullscreen?.(); }
+    function handleLevelCleared(idx, level) {
       if (activeCleanup) { activeCleanup(); activeCleanup = null; }
       appState.balance = roundMoney(appState.balance + REWARD_PER_LEVEL);
-      appState.totalCleared += 1;
-      appState.levels[idx] = clearedLevel + 1;
-      saveState();
-      playWinFanfare();
-      showToast(`Level ${clearedLevel} Clear! +$0.08 Earned!`);
-
-      document.getElementById('ov-title').textContent = `🎉 Level ${clearedLevel} Cleared!`;
-      document.getElementById('ov-desc').textContent = `Awesome run on ${GAMES[idx].title}! Your wallet balance is now $${appState.balance.toFixed(2)}.`;
-      const rewardChip = document.getElementById('ov-reward');
-      rewardChip.textContent = '+$0.08 Earned!';
-      rewardChip.style.display = 'inline-block';
-
-      const btn = document.getElementById('ov-primary-btn');
-      btn.textContent = `Play Level ${clearedLevel + 1} →`;
-      btn.onclick = () => startLevel(idx, clearedLevel + 1);
+      appState.totalCleared += 1; appState.levels[idx] = level + 1; saveState(); playWinFanfare();
+      document.getElementById('ov-title').textContent = `🎉 Level ${level} Cleared!`;
+      document.getElementById('ov-desc').textContent = `Balance: $${appState.balance.toFixed(2)}`;
+      document.getElementById('ov-reward').textContent = '+$0.08 Earned!'; document.getElementById('ov-reward').style.display = 'inline-block';
+      const btn = document.getElementById('ov-primary-btn'); btn.textContent = `Play Level ${level + 1} →`; btn.onclick = () => startLevel(idx, level + 1);
       document.getElementById('stage-overlay').classList.add('active');
     }
-
-    function handleGameOver(idx, level, reason = 'Shields depleted! Try again.') {
+    function handleGameOver(idx, level, msg) {
       if (activeCleanup) { activeCleanup(); activeCleanup = null; }
-      playTone(160, 0.3, 'sawtooth', 0.14);
       document.getElementById('ov-title').textContent = `💥 Level ${level} Failed`;
-      document.getElementById('ov-desc').textContent = reason;
-      document.getElementById('ov-reward').style.display = 'none';
-
-      const btn = document.getElementById('ov-primary-btn');
-      btn.textContent = `↻ Retry Level ${level}`;
-      btn.onclick = () => startLevel(idx, level);
+      document.getElementById('ov-desc').textContent = msg; document.getElementById('ov-reward').style.display = 'none';
+      const btn = document.getElementById('ov-primary-btn'); btn.textContent = `↻ Retry Level ${level}`; btn.onclick = () => startLevel(idx, level);
       document.getElementById('stage-overlay').classList.add('active');
     }
-
     function startLevel(idx, level) {
       if (activeCleanup) { activeCleanup(); activeCleanup = null; }
-      hideOverlay();
-      pointer.active = false;
-      pointer.down = false;
+      document.getElementById('stage-overlay').classList.remove('active');
       document.getElementById('stage-level-pill').textContent = `Level ${level}`;
-      const builders = [
-        initSkyBreaker,
-        initAeroStrike,
-        initCyberSnake,
-        initFlappyJet,
-        initOrbitDodge,
-        initCrystalCatcher,
-        initMemoryMatrix,
-        initSkyRunner,
-        initAstroBlast,
-        initBubblePop,
-        initSkyLudo,
-        initAirHockey,
-        initTurboRacer,
-        initSkyBlade
-      ];
-      activeCleanup = builders[idx](level, {
-        win: () => handleLevelCleared(idx, level),
-        lose: (msg) => handleGameOver(idx, level, msg),
-        obj: setObjectiveText
-      });
-    }
-
-    /* Shared Canvas Helpers */
-    function drawRoundedRect(ctx, x, y, w, h, r) {
-      const radius = Math.min(r, w / 2, h / 2);
-      ctx.beginPath();
-      ctx.moveTo(x + radius, y);
-      ctx.arcTo(x + w, y, x + w, y + h, radius);
-      ctx.arcTo(x + w, y + h, x, y + h, radius);
-      ctx.arcTo(x, y + h, x, y, radius);
-      ctx.arcTo(x, y, x + w, y, radius);
-      ctx.closePath();
-    }
-
-    function drawSkyStageBG(ctx, t = 0) {
-      const grad = ctx.createLinearGradient(0, 0, 0, H);
-      grad.addColorStop(0, '#021226');
-      grad.addColorStop(0.55, '#072a4f');
-      grad.addColorStop(1, '#0b467a');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, W, H);
-
-      ctx.strokeStyle = 'rgba(125, 211, 252, 0.08)';
-      ctx.lineWidth = 2;
-      const offset = (t * 40) % 120;
-      for (let x = 0; x < W; x += 120) {
-        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
-      }
-      for (let y = offset; y < H; y += 120) {
-        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
-      }
-    }
-
-    function drawHUDText(ctx, text, x = 40, y = 55, color = '#e0f2fe', size = 34) {
-      ctx.font = `700 ${size}px Segoe UI, sans-serif`;
-      ctx.fillStyle = color;
-      ctx.fillText(text, x, y);
-    }
-
-    /* ============================================================
-       6. THE 14 FULL HD MULTI-LEVEL GAMES
-    ============================================================ */
-
-    // GAME 0: SKY NEON BREAKER
-    function initSkyBreaker(level, cb) {
-      let animId, stopped = false;
-      const paddle = { w: Math.max(180, 290 - level * 12), h: 24, x: W / 2 - 130, y: H - 75 };
-      const speed = 11 + Math.min(level * 1.1, 10);
-      const ball = { x: W / 2, y: H - 120, r: 16, vx: speed * 0.72, vy: -speed * 0.72 };
-      let lives = 3;
-      const rows = Math.min(3 + Math.floor(level / 2), 6);
-      const cols = 10;
-      const bricks = [];
-      const bw = 156, bh = 44, gap = 18, startX = (W - (cols * bw + (cols - 1) * gap)) / 2;
-      for (let r = 0; r < rows; r++) {
-        for (let c = 0; c < cols; c++) {
-          bricks.push({ x: startX + c * (bw + gap), y: 120 + r * (bh + gap), w: bw, h: bh, alive: true, hue: 190 + r * 20 });
-        }
-      }
-      const total = bricks.length;
-      let broken = 0;
-      const sparks = [];
-      cb.obj(`Bricks: 0 / ${total} | Lives: ${lives}`);
-
-      function loop(now) {
+      const cb = { win: () => handleLevelCleared(idx, level), lose: m => handleGameOver(idx, level, m), obj: t => (document.getElementById('stage-objective-pill').textContent = t) };
+      let animId, stopped = false, score = 0;
+      const target = 5 + level * 2;
+      cb.obj(`Target: 0 / ${target}`);
+      const onTap = e => {
         if (stopped) return;
-        const t = now * 0.001;
-        if (keys['ArrowLeft'] || keys['KeyA']) paddle.x -= 20;
-        if (keys['ArrowRight'] || keys['KeyD']) paddle.x += 20;
-        if (pointer.active) paddle.x += (pointer.x - paddle.w / 2 - paddle.x) * 0.25;
-        paddle.x = Math.max(20, Math.min(W - paddle.w - 20, paddle.x));
-
-        ball.x += ball.vx; ball.y += ball.vy;
-        if (ball.x - ball.r < 0) { ball.x = ball.r; ball.vx *= -1; playTone(320, 0.04); }
-        if (ball.x + ball.r > W) { ball.x = W - ball.r; ball.vx *= -1; playTone(320, 0.04); }
-        if (ball.y - ball.r < 0) { ball.y = ball.r; ball.vy *= -1; playTone(320, 0.04); }
-
-        if (ball.vy > 0 && ball.y + ball.r >= paddle.y && ball.y - ball.r <= paddle.y + paddle.h &&
-            ball.x >= paddle.x - 10 && ball.x <= paddle.x + paddle.w + 10) {
-          const hit = (ball.x - (paddle.x + paddle.w / 2)) / (paddle.w / 2);
-          const angle = Math.max(-1.1, Math.min(1.1, hit * (Math.PI / 3)));
-          const mag = Math.hypot(ball.vx, ball.vy);
-          ball.vx = Math.sin(angle) * mag;
-          ball.vy = -Math.cos(angle) * mag;
-          ball.y = paddle.y - ball.r - 1;
-          playTone(480, 0.06);
-        }
-
-        for (const b of bricks) {
-          if (!b.alive) continue;
-          if (ball.x + ball.r > b.x && ball.x - ball.r < b.x + b.w && ball.y + ball.r > b.y && ball.y - ball.r < b.y + b.h) {
-            b.alive = false;
-            ball.vy *= -1;
-            broken++;
-            playTone(620 + broken * 8, 0.06, 'triangle');
-            for (let i = 0; i < 10; i++) {
-              sparks.push({ x: b.x + b.w / 2, y: b.y + b.h / 2, vx: (Math.random() - 0.5) * 14, vy: (Math.random() - 0.5) * 14, life: 1 });
-            }
-            cb.obj(`Bricks: ${broken} / ${total} | Lives: ${lives}`);
-            if (broken >= total) { stopped = true; cb.win(); return; }
-            break;
-          }
-        }
-
-        if (ball.y > H + 40) {
-          lives--;
-          playTone(180, 0.2, 'sawtooth');
-          if (lives <= 0) { stopped = true; cb.lose('Out of plasma balls!'); return; }
-          ball.x = paddle.x + paddle.w / 2; ball.y = H - 130; ball.vy = -Math.abs(ball.vy);
-          cb.obj(`Bricks: ${broken} / ${total} | Lives: ${lives}`);
-        }
-
-        drawSkyStageBG(hdCtx, t);
-        for (const b of bricks) {
-          if (!b.alive) continue;
-          hdCtx.fillStyle = `hsla(${b.hue}, 90%, 60%, 0.88)`;
-          hdCtx.shadowColor = `hsl(${b.hue}, 100%, 65%)`;
-          hdCtx.shadowBlur = 16;
-          drawRoundedRect(hdCtx, b.x, b.y, b.w, b.h, 10);
-          hdCtx.fill();
-        }
-        hdCtx.shadowBlur = 22;
-        hdCtx.fillStyle = '#7dd3fc';
-        hdCtx.shadowColor = '#38bdf8';
-        drawRoundedRect(hdCtx, paddle.x, paddle.y, paddle.w, paddle.h, 12);
-        hdCtx.fill();
-
-        hdCtx.fillStyle = '#ffffff';
-        hdCtx.shadowColor = '#fbbf24';
-        hdCtx.beginPath();
-        hdCtx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
-        hdCtx.fill();
-        hdCtx.shadowBlur = 0;
-
-        for (let i = sparks.length - 1; i >= 0; i--) {
-          const s = sparks[i];
-          s.x += s.vx; s.y += s.vy; s.life -= 0.04;
-          if (s.life <= 0) { sparks.splice(i, 1); continue; }
-          hdCtx.fillStyle = `rgba(125, 211, 252, ${s.life})`;
-          hdCtx.fillRect(s.x, s.y, 7, 7);
-        }
-        drawHUDText(hdCtx, `❤️ ${lives}   🧱 ${broken}/${total}`);
-        animId = requestAnimationFrame(loop);
-      }
-      animId = requestAnimationFrame(loop);
-      return () => { stopped = true; cancelAnimationFrame(animId); };
-    }
-
-    // GAME 1: AERO STRIKE X
-    function initAeroStrike(level, cb) {
-      let animId, stopped = false;
-      const jet = { x: W / 2, y: H - 140, hp: 3 };
-      const targetKills = 10 + level * 4;
-      let kills = 0, frame = 0;
-      const bullets = [], enemies = [], puffs = [];
-      cb.obj(`Drones: 0 / ${targetKills} | HP: 3`);
-
-      function loop(now) {
-        if (stopped) return;
-        frame++;
-        if (keys['ArrowLeft'] || keys['KeyA']) jet.x -= 16;
-        if (keys['ArrowRight'] || keys['KeyD']) jet.x += 16;
-        if (keys['ArrowUp'] || keys['KeyW']) jet.y -= 14;
-        if (keys['ArrowDown'] || keys['KeyS']) jet.y += 14;
-        if (pointer.active) {
-          jet.x += (pointer.x - jet.x) * 0.16;
-          jet.y += (Math.max(220, pointer.y) - jet.y) * 0.16;
-        }
-        jet.x = Math.max(60, Math.min(W - 60, jet.x));
-        jet.y = Math.max(220, Math.min(H - 70, jet.y));
-
-        if (frame % (keys['Space'] ? 6 : 11) === 0) {
-          bullets.push({ x: jet.x - 20, y: jet.y - 40, vy: -26 });
-          bullets.push({ x: jet.x + 20, y: jet.y - 40, vy: -26 });
-          playTone(760, 0.03, 'square', 0.04);
-        }
-
-        const spawnEvery = Math.max(16, 40 - level * 2);
-        if (frame % spawnEvery === 0) {
-          enemies.push({
-            x: 90 + Math.random() * (W - 180),
-            y: -50,
-            vy: 4.5 + level * 0.55,
-            vx: (Math.random() - 0.5) * 3,
-            r: 36,
-            hp: level > 3 ? 2 : 1
-          });
-        }
-
-        drawSkyStageBG(hdCtx, now * 0.001);
-
-        hdCtx.fillStyle = '#7dd3fc';
-        for (let i = bullets.length - 1; i >= 0; i--) {
-          const b = bullets[i];
-          b.y += b.vy;
-          hdCtx.fillRect(b.x - 4, b.y, 8, 28);
-          if (b.y < -30) bullets.splice(i, 1);
-        }
-
-        for (let i = enemies.length - 1; i >= 0; i--) {
-          const e = enemies[i];
-          e.y += e.vy;
-          e.x += e.vx;
-          if (e.x < 50 || e.x > W - 50) e.vx *= -1;
-
-          let destroyed = false;
-          for (let j = bullets.length - 1; j >= 0; j--) {
-            const b = bullets[j];
-            if (Math.hypot(b.x - e.x, b.y - e.y) < e.r + 14) {
-              bullets.splice(j, 1);
-              e.hp--;
-              if (e.hp <= 0) {
-                destroyed = true;
-                kills++;
-                playTone(300 + kills * 12, 0.07, 'triangle', 0.09);
-                for (let k = 0; k < 10; k++) {
-                  puffs.push({ x: e.x, y: e.y, vx: (Math.random() - 0.5) * 12, vy: (Math.random() - 0.5) * 12, life: 1 });
-                }
-                enemies.splice(i, 1);
-                cb.obj(`Drones: ${kills} / ${targetKills} | HP: ${jet.hp}`);
-                if (kills >= targetKills) { stopped = true; cb.win(); return; }
-                break;
-              }
-            }
-          }
-          if (destroyed) continue;
-
-          if (Math.hypot(e.x - jet.x, e.y - jet.y) < e.r + 34 || e.y > H + 40) {
-            enemies.splice(i, 1);
-            jet.hp--;
-            playTone(150, 0.18, 'sawtooth', 0.12);
-            cb.obj(`Drones: ${kills} / ${targetKills} | HP: ${jet.hp}`);
-            if (jet.hp <= 0) { stopped = true; cb.lose('Your Aero Jet hull was destroyed!'); return; }
-            continue;
-          }
-
-          hdCtx.fillStyle = e.hp > 1 ? '#fbbf24' : '#fb7185';
-          hdCtx.beginPath();
-          hdCtx.moveTo(e.x, e.y + e.r);
-          hdCtx.lineTo(e.x - e.r, e.y - e.r);
-          hdCtx.lineTo(e.x + e.r, e.y - e.r);
-          hdCtx.closePath();
-          hdCtx.fill();
-        }
-
-        hdCtx.shadowColor = '#38bdf8';
-        hdCtx.shadowBlur = 24;
-        hdCtx.fillStyle = '#e0f2fe';
-        hdCtx.beginPath();
-        hdCtx.moveTo(jet.x, jet.y - 48);
-        hdCtx.lineTo(jet.x - 44, jet.y + 34);
-        hdCtx.lineTo(jet.x, jet.y + 14);
-        hdCtx.lineTo(jet.x + 44, jet.y + 34);
-        hdCtx.closePath();
-        hdCtx.fill();
-        hdCtx.shadowBlur = 0;
-
-        for (let i = puffs.length - 1; i >= 0; i--) {
-          const p = puffs[i];
-          p.x += p.vx; p.y += p.vy; p.life -= 0.05;
-          if (p.life <= 0) { puffs.splice(i, 1); continue; }
-          hdCtx.fillStyle = `rgba(251, 191, 36, ${p.life})`;
-          hdCtx.fillRect(p.x, p.y, 8, 8);
-        }
-
-        drawHUDText(hdCtx, `❤️ ${jet.hp}   ✈️ ${kills}/${targetKills}`);
-        animId = requestAnimationFrame(loop);
-      }
-      animId = requestAnimationFrame(loop);
-      return () => { stopped = true; cancelAnimationFrame(animId); };
-    }
-
-    // GAME 2: CYBER SNAKE HD
-    function initCyberSnake(level, cb) {
-      let animId, stopped = false;
-      const cell = 60;
-      const cols = Math.floor(W / cell);
-      const rows = Math.floor(H / cell);
-      let snake = [{ x: 10, y: 9 }, { x: 9, y: 9 }, { x: 8, y: 9 }];
-      let dir = { x: 1, y: 0 }, nextDir = { x: 1, y: 0 };
-      const target = 6 + level * 2;
-      let eaten = 0;
-      const walls = [];
-      const wallCount = Math.min((level - 1) * 2, 16);
-      for (let i = 0; i < wallCount; i++) {
-        const wx = 3 + Math.floor(Math.random() * (cols - 6));
-        const wy = 2 + Math.floor(Math.random() * (rows - 4));
-        if (Math.abs(wx - 10) > 4 || Math.abs(wy - 9) > 2) walls.push({ x: wx, y: wy });
-      }
-      let food = spawnFood();
-      let lastStep = 0;
-      const stepMs = Math.max(65, 130 - level * 6);
-      cb.obj(`Cores: 0 / ${target}`);
-
-      function spawnFood() {
-        while (true) {
-          const fx = Math.floor(Math.random() * cols);
-          const fy = Math.floor(Math.random() * rows);
-          if (!snake.some(s => s.x === fx && s.y === fy) && !walls.some(w => w.x === fx && w.y === fy)) {
-            return { x: fx, y: fy };
-          }
-        }
-      }
-
-      function loop(now) {
-        if (stopped) return;
-        if ((keys['ArrowUp'] || keys['KeyW']) && dir.y === 0) nextDir = { x: 0, y: -1 };
-        else if ((keys['ArrowDown'] || keys['KeyS']) && dir.y === 0) nextDir = { x: 0, y: 1 };
-        else if ((keys['ArrowLeft'] || keys['KeyA']) && dir.x === 0) nextDir = { x: -1, y: 0 };
-        else if ((keys['ArrowRight'] || keys['KeyD']) && dir.x === 0) nextDir = { x: 1, y: 0 };
-
-        if (now - lastStep >= stepMs) {
-          lastStep = now;
-          dir = nextDir;
-          const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
-          if (head.x < 0 || head.x >= cols || head.y < 0 || head.y >= rows ||
-              snake.some(s => s.x === head.x && s.y === head.y) ||
-              walls.some(w => w.x === head.x && w.y === head.y)) {
-            stopped = true;
-            cb.lose('Cyber Snake crashed into a barrier!');
-            return;
-          }
-          snake.unshift(head);
-          if (head.x === food.x && head.y === food.y) {
-            eaten++;
-            playTone(580 + eaten * 25, 0.08, 'triangle');
-            cb.obj(`Cores: ${eaten} / ${target}`);
-            if (eaten >= target) { stopped = true; cb.win(); return; }
-            food = spawnFood();
-          } else {
-            snake.pop();
-          }
-        }
-
-        drawSkyStageBG(hdCtx, now * 0.001);
-        for (const w of walls) {
-          hdCtx.fillStyle = '#fb7185';
-          drawRoundedRect(hdCtx, w.x * cell + 6, w.y * cell + 6, cell - 12, cell - 12, 10);
-          hdCtx.fill();
-        }
-        hdCtx.shadowColor = '#fbbf24';
-        hdCtx.shadowBlur = 22;
-        hdCtx.fillStyle = '#fbbf24';
-        hdCtx.beginPath();
-        hdCtx.arc(food.x * cell + cell / 2, food.y * cell + cell / 2, cell * 0.34, 0, Math.PI * 2);
-        hdCtx.fill();
-
-        hdCtx.shadowColor = '#38bdf8';
-        snake.forEach((s, idx) => {
-          hdCtx.fillStyle = idx === 0 ? '#ffffff' : '#38bdf8';
-          drawRoundedRect(hdCtx, s.x * cell + 4, s.y * cell + 4, cell - 8, cell - 8, 14);
-          hdCtx.fill();
-        });
-        hdCtx.shadowBlur = 0;
-        drawHUDText(hdCtx, `🐍 ${eaten}/${target}`);
-        animId = requestAnimationFrame(loop);
-      }
-      animId = requestAnimationFrame(loop);
-      return () => { stopped = true; cancelAnimationFrame(animId); };
-    }
-
-    // GAME 3: SKY FLAPPY JET
-    function initFlappyJet(level, cb) {
-      let animId, stopped = false;
-      const jet = { x: 360, y: H / 2, vy: 0 };
-      const targetGates = 5 + level * 2;
-      let passed = 0, frame = 0;
-      const gapSize = Math.max(220, 340 - level * 12);
-      const pipeSpeed = 8 + level * 0.7;
-      const pipes = [];
-      cb.obj(`Gates: 0 / ${targetGates}`);
-
-      function thrust() {
-        if (stopped) return;
-        jet.vy = -13.5;
-        playTone(460, 0.05, 'sine', 0.08);
-      }
-      function onKey(e) { if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') thrust(); }
-      function onTap() { thrust(); }
-      window.addEventListener('keydown', onKey);
+        const r = hdCanvas.getBoundingClientRect(), cx = ((e.clientX - r.left) / r.width) * W, cy = ((e.clientY - r.top) / r.height) * H;
+        if (Math.hypot(cx - W / 2, cy - H / 2) < 180) { score++; playTone(520 + score * 30, 0.08); cb.obj(`Target: ${score} / ${target}`); if (score >= target) { stopped = true; cb.win(); } }
+      };
       hdCanvas.addEventListener('pointerdown', onTap);
-
-      let spaceLatch = false;
-      function loop(now) {
+      (function loop(now) {
         if (stopped) return;
-        frame++;
-        if ((keys['Space'] || keys['ArrowUp']) && !spaceLatch) { thrust(); spaceLatch = true; }
-        if (!keys['Space'] && !keys['ArrowUp']) spaceLatch = false;
-
-        jet.vy += 0.62;
-        jet.y += jet.vy;
-
-        if (frame % Math.max(70, 105 - level * 3) === 0 || pipes.length === 0) {
-          const topH = 140 + Math.random() * (H - gapSize - 280);
-          pipes.push({ x: W + 80, w: 120, topH, scored: false });
-        }
-
-        drawSkyStageBG(hdCtx, now * 0.001);
-
-        for (let i = pipes.length - 1; i >= 0; i--) {
-          const p = pipes[i];
-          p.x -= pipeSpeed;
-          hdCtx.fillStyle = '#0ea5e9';
-          hdCtx.shadowColor = '#38bdf8';
-          hdCtx.shadowBlur = 16;
-          drawRoundedRect(hdCtx, p.x, 0, p.w, p.topH, 12); hdCtx.fill();
-          drawRoundedRect(hdCtx, p.x, p.topH + gapSize, p.w, H - (p.topH + gapSize), 12); hdCtx.fill();
-          hdCtx.shadowBlur = 0;
-
-          if (!p.scored && p.x + p.w < jet.x) {
-            p.scored = true;
-            passed++;
-            playTone(680, 0.07, 'triangle');
-            cb.obj(`Gates: ${passed} / ${targetGates}`);
-            if (passed >= targetGates) { stopped = true; cb.win(); return; }
-          }
-          if (jet.x + 28 > p.x && jet.x - 28 < p.x + p.w) {
-            if (jet.y - 26 < p.topH || jet.y + 26 > p.topH + gapSize) {
-              stopped = true; cb.lose('Jet clipped a sky tower!'); return;
-            }
-          }
-          if (p.x + p.w < -40) pipes.splice(i, 1);
-        }
-
-        if (jet.y < 25 || jet.y > H - 25) {
-          stopped = true; cb.lose('Jet flew out of safe altitude!'); return;
-        }
-
-        hdCtx.fillStyle = '#fbbf24';
-        hdCtx.shadowColor = '#fbbf24';
-        hdCtx.shadowBlur = 20;
-        hdCtx.beginPath();
-        hdCtx.arc(jet.x, jet.y, 32, 0, Math.PI * 2);
-        hdCtx.fill();
-        hdCtx.fillStyle = '#ffffff';
-        hdCtx.beginPath();
-        hdCtx.moveTo(jet.x + 42, jet.y);
-        hdCtx.lineTo(jet.x - 24, jet.y - 22);
-        hdCtx.lineTo(jet.x - 24, jet.y + 22);
-        hdCtx.closePath();
-        hdCtx.fill();
-        hdCtx.shadowBlur = 0;
-
-        drawHUDText(hdCtx, `🚀 ${passed}/${targetGates}`);
+        hdCtx.fillStyle = '#041b33'; hdCtx.fillRect(0, 0, W, H);
+        hdCtx.fillStyle = '#38bdf8'; hdCtx.beginPath(); hdCtx.arc(W / 2, H / 2, 130 + Math.sin(now * 0.006) * 18, 0, Math.PI * 2); hdCtx.fill();
+        hdCtx.fillStyle = '#fff'; hdCtx.font = '800 54px Segoe UI'; hdCtx.fillText(`TAP CORE (${score}/${target})`, W / 2 - 240, H / 2 + 20);
         animId = requestAnimationFrame(loop);
-      }
-      animId = requestAnimationFrame(loop);
-      return () => {
-        stopped = true;
-        cancelAnimationFrame(animId);
-        window.removeEventListener('keydown', onKey);
-        hdCanvas.removeEventListener('pointerdown', onTap);
-      };
+      })(0);
+      activeCleanup = () => { stopped = true; cancelAnimationFrame(animId); hdCanvas.removeEventListener('pointerdown', onTap); };
     }
 
-    // GAME 4: ORBIT DODGE
-    function initOrbitDodge(level, cb) {
-      let animId, stopped = false;
-      const p = { x: W / 2, y: H / 2, r: 28 };
-      const target = 6 + level * 2;
-      let score = 0;
-      let star = { x: 300 + Math.random() * (W - 600), y: 200 + Math.random() * (H - 400) };
-      const orbCount = Math.min(4 + level * 2, 18);
-      const orbs = Array.from({ length: orbCount }, () => {
-        const ang = Math.random() * Math.PI * 2;
-        const spd = 6 + level * 0.7;
-        return {
-          x: Math.random() < 0.5 ? 100 : W - 100,
-          y: 100 + Math.random() * (H - 200),
-          vx: Math.cos(ang) * spd,
-          vy: Math.sin(ang) * spd,
-          r: 24
-        };
-      });
-      cb.obj(`Stars: 0 / ${target}`);
-
-      function loop(now) {
-        if (stopped) return;
-        if (keys['ArrowLeft'] || keys['KeyA']) p.x -= 14;
-        if (keys['ArrowRight'] || keys['KeyD']) p.x += 14;
-        if (keys['ArrowUp'] || keys['KeyW']) p.y -= 14;
-        if (keys['ArrowDown'] || keys['KeyS']) p.y += 14;
-        if (pointer.active) {
-          p.x += (pointer.x - p.x) * 0.18;
-          p.y += (pointer.y - p.y) * 0.18;
-        }
-        p.x = Math.max(p.r, Math.min(W - p.r, p.x));
-        p.y = Math.max(p.r, Math.min(H - p.r, p.y));
-
-        if (Math.hypot(p.x - star.x, p.y - star.y) < p.r + 30) {
-          score++;
-          playTone(620 + score * 20, 0.08, 'triangle');
-          cb.obj(`Stars: ${score} / ${target}`);
-          if (score >= target) { stopped = true; cb.win(); return; }
-          star = { x: 160 + Math.random() * (W - 320), y: 160 + Math.random() * (H - 320) };
-        }
-
-        drawSkyStageBG(hdCtx, now * 0.001);
-
-        for (const o of orbs) {
-          o.x += o.vx; o.y += o.vy;
-          if (o.x < o.r || o.x > W - o.r) o.vx *= -1;
-          if (o.y < o.r || o.y > H - o.r) o.vy *= -1;
-          if (Math.hypot(p.x - o.x, p.y - o.y) < p.r + o.r - 4) {
-            stopped = true; cb.lose('Hit by an orbit laser sphere!'); return;
-          }
-          hdCtx.fillStyle = '#fb7185';
-          hdCtx.shadowColor = '#fb7185';
-          hdCtx.shadowBlur = 18;
-          hdCtx.beginPath(); hdCtx.arc(o.x, o.y, o.r, 0, Math.PI * 2); hdCtx.fill();
-        }
-
-        hdCtx.fillStyle = '#fbbf24';
-        hdCtx.shadowColor = '#fbbf24';
-        hdCtx.shadowBlur = 24;
-        hdCtx.beginPath(); hdCtx.arc(star.x, star.y, 26, 0, Math.PI * 2); hdCtx.fill();
-
-        hdCtx.fillStyle = '#7dd3fc';
-        hdCtx.shadowColor = '#38bdf8';
-        hdCtx.beginPath(); hdCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2); hdCtx.fill();
-        hdCtx.shadowBlur = 0;
-
-        drawHUDText(hdCtx, `⭐ ${score}/${target}`);
-        animId = requestAnimationFrame(loop);
-      }
-      animId = requestAnimationFrame(loop);
-      return () => { stopped = true; cancelAnimationFrame(animId); };
-    }
-
-    // GAME 5: CRYSTAL CATCHER
-    function initCrystalCatcher(level, cb) {
-      let animId, stopped = false;
-      const tray = { x: W / 2 - 120, y: H - 90, w: 240, h: 32 };
-      const target = 8 + level * 3;
-      let caught = 0, lives = 3, frame = 0;
-      const items = [];
-      cb.obj(`Crystals: 0 / ${target} | Lives: 3`);
-
-      function loop(now) {
-        if (stopped) return;
-        frame++;
-        if (keys['ArrowLeft'] || keys['KeyA']) tray.x -= 20;
-        if (keys['ArrowRight'] || keys['KeyD']) tray.x += 20;
-        if (pointer.active) tray.x += (pointer.x - tray.w / 2 - tray.x) * 0.25;
-        tray.x = Math.max(20, Math.min(W - tray.w - 20, tray.x));
-
-        if (frame % Math.max(16, 36 - level * 2) === 0) {
-          const isMine = Math.random() < Math.min(0.18 + level * 0.03, 0.42);
-          items.push({ x: 80 + Math.random() * (W - 160), y: -40, vy: 7 + level * 0.9 + Math.random() * 3, mine: isMine });
-        }
-
-        drawSkyStageBG(hdCtx, now * 0.001);
-
-        for (let i = items.length - 1; i >= 0; i--) {
-          const it = items[i];
-          it.y += it.vy;
-          if (it.y + 26 >= tray.y && it.y - 26 <= tray.y + tray.h && it.x >= tray.x - 15 && it.x <= tray.x + tray.w + 15) {
-            items.splice(i, 1);
-            if (it.mine) {
-              lives--;
-              playTone(170, 0.18, 'sawtooth');
-              cb.obj(`Crystals: ${caught} / ${target} | Lives: ${lives}`);
-              if (lives <= 0) { stopped = true; cb.lose('Too many shock mines caught!'); return; }
-            } else {
-              caught++;
-              playTone(660 + caught * 12, 0.06, 'triangle');
-              cb.obj(`Crystals: ${caught} / ${target} | Lives: ${lives}`);
-              if (caught >= target) { stopped = true; cb.win(); return; }
-            }
-            continue;
-          }
-          if (it.y > H + 50) { items.splice(i, 1); continue; }
-
-          hdCtx.shadowBlur = 18;
-          if (it.mine) {
-            hdCtx.fillStyle = '#fb7185'; hdCtx.shadowColor = '#fb7185';
-            hdCtx.beginPath(); hdCtx.arc(it.x, it.y, 26, 0, Math.PI * 2); hdCtx.fill();
-          } else {
-            hdCtx.fillStyle = '#7dd3fc'; hdCtx.shadowColor = '#38bdf8';
-            hdCtx.beginPath();
-            hdCtx.moveTo(it.x, it.y - 30);
-            hdCtx.lineTo(it.x + 24, it.y);
-            hdCtx.lineTo(it.x, it.y + 30);
-            hdCtx.lineTo(it.x - 24, it.y);
-            hdCtx.closePath();
-            hdCtx.fill();
-          }
-          hdCtx.shadowBlur = 0;
-        }
-
-        hdCtx.fillStyle = '#38bdf8';
-        hdCtx.shadowColor = '#7dd3fc';
-        hdCtx.shadowBlur = 20;
-        drawRoundedRect(hdCtx, tray.x, tray.y, tray.w, tray.h, 14);
-        hdCtx.fill();
-        hdCtx.shadowBlur = 0;
-
-        drawHUDText(hdCtx, `❤️ ${lives}   💎 ${caught}/${target}`);
-        animId = requestAnimationFrame(loop);
-      }
-      animId = requestAnimationFrame(loop);
-      return () => { stopped = true; cancelAnimationFrame(animId); };
-    }
-
-    // GAME 6: PULSE MEMORY MATRIX
-    function initMemoryMatrix(level, cb) {
-      let animId, stopped = false;
-      const pads = [
-        { x: 480, y: 220, w: 420, h: 280, color: '#38bdf8', freq: 392, lit: false },
-        { x: 1020, y: 220, w: 420, h: 280, color: '#34d399', freq: 523.25, lit: false },
-        { x: 480, y: 560, w: 420, h: 280, color: '#fbbf24', freq: 659.25, lit: false },
-        { x: 1020, y: 560, w: 420, h: 280, color: '#a78bfa', freq: 783.99, lit: false }
-      ];
-      const seqLen = Math.min(3 + level, 12);
-      const sequence = Array.from({ length: seqLen }, () => Math.floor(Math.random() * 4));
-      let userStep = 0;
-      let state = 'WATCH';
-      let statusMsg = 'Watch the sky-pulse sequence...';
-      const timers = [];
-
-      cb.obj(`Sequence: 0 / ${seqLen}`);
-
-      function playSequence() {
-        state = 'WATCH';
-        statusMsg = 'Watch the holographic sequence...';
-        sequence.forEach((padIdx, i) => {
-          const t1 = setTimeout(() => {
-            if (stopped) return;
-            pads[padIdx].lit = true;
-            playTone(pads[padIdx].freq, 0.25, 'triangle', 0.16);
-          }, 550 + i * 620);
-          const t2 = setTimeout(() => {
-            if (stopped) return;
-            pads[padIdx].lit = false;
-            if (i === sequence.length - 1) {
-              state = 'INPUT';
-              statusMsg = 'Your turn! Repeat the sequence!';
-            }
-          }, 550 + i * 620 + 360);
-          timers.push(t1, t2);
-        });
-      }
-      playSequence();
-
-      function handleTap(e) {
-        if (stopped || state !== 'INPUT') return;
-        const rect = hdCanvas.getBoundingClientRect();
-        const cx = ((e.clientX - rect.left) / rect.width) * W;
-        const cy = ((e.clientY - rect.top) / rect.height) * H;
-        pads.forEach((p, idx) => {
-          if (cx >= p.x && cx <= p.x + p.w && cy >= p.y && cy <= p.y + p.h) {
-            p.lit = true;
-            playTone(p.freq, 0.18, 'triangle', 0.16);
-            setTimeout(() => { p.lit = false; }, 220);
-            if (idx === sequence[userStep]) {
-              userStep++;
-              cb.obj(`Sequence: ${userStep} / ${seqLen}`);
-              if (userStep >= seqLen) {
-                stopped = true;
-                setTimeout(() => cb.win(), 240);
-              }
-            } else {
-              stopped = true;
-              cb.lose('Wrong holographic pad pressed!');
-            }
-          }
-        });
-      }
-      hdCanvas.addEventListener('pointerdown', handleTap);
-
-      function loop(now) {
-        if (stopped) return;
-        drawSkyStageBG(hdCtx, now * 0.001);
-        drawHUDText(hdCtx, statusMsg, 480, 140, state === 'WATCH' ? '#fbbf24' : '#6ee7b7', 42);
-        pads.forEach((p, idx) => {
-          hdCtx.fillStyle = p.lit ? p.color : 'rgba(186, 230, 253, 0.12)';
-          hdCtx.strokeStyle = p.color;
-          hdCtx.lineWidth = p.lit ? 8 : 4;
-          hdCtx.shadowColor = p.color;
-          hdCtx.shadowBlur = p.lit ? 38 : 10;
-          drawRoundedRect(hdCtx, p.x, p.y, p.w, p.h, 28);
-          hdCtx.fill();
-          hdCtx.stroke();
-          hdCtx.shadowBlur = 0;
-          drawHUDText(hdCtx, `${idx + 1}`, p.x + p.w / 2 - 14, p.y + p.h / 2 + 16, '#ffffff', 46);
-        });
-        drawHUDText(hdCtx, `🟦 ${userStep}/${seqLen}`);
-        animId = requestAnimationFrame(loop);
-      }
-      animId = requestAnimationFrame(loop);
-      return () => {
-        stopped = true;
-        cancelAnimationFrame(animId);
-        timers.forEach(clearTimeout);
-        hdCanvas.removeEventListener('pointerdown', handleTap);
-      };
-    }
-
-    // GAME 7: SKY RUNNER DASH
-    function initSkyRunner(level, cb) {
-      let animId, stopped = false;
-      const groundY = H - 180;
-      const runner = { x: 280, y: groundY - 80, w: 68, h: 80, vy: 0, jumps: 0 };
-      const targetDist = 2600 + level * 900;
-      let dist = 0, nextSpawn = 700;
-      const speed = 13 + level * 1.1;
-      const obs = [];
-      cb.obj(`Distance: 0 / ${Math.floor(targetDist / 100)}m`);
-
-      function doJump() {
-        if (stopped) return;
-        if (runner.jumps < 2) {
-          runner.vy = -21;
-          runner.jumps++;
-          playTone(540 + runner.jumps * 140, 0.08, 'triangle');
-        }
-      }
-      function onKey(e) { if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') doJump(); }
-      window.addEventListener('keydown', onKey);
-      hdCanvas.addEventListener('pointerdown', doJump);
-
-      let spaceLatch = false;
-      function loop(now) {
-        if (stopped) return;
-        if ((keys['Space'] || keys['ArrowUp']) && !spaceLatch) { doJump(); spaceLatch = true; }
-        if (!keys['Space'] && !keys['ArrowUp']) spaceLatch = false;
-
-        dist += speed;
-        runner.vy += 0.95;
-        runner.y += runner.vy;
-        if (runner.y >= groundY - runner.h) {
-          runner.y = groundY - runner.h;
-          runner.vy = 0;
-          runner.jumps = 0;
-        }
-
-        if (dist >= nextSpawn && dist < targetDist - 500) {
-          const tall = Math.random() > 0.5;
-          obs.push({ x: W + 80, w: 58, h: tall ? 130 : 80 });
-          nextSpawn = dist + 420 + Math.random() * Math.max(200, 480 - level * 25);
-        }
-
-        drawSkyStageBG(hdCtx, now * 0.001);
-
-        hdCtx.fillStyle = 'rgba(56, 189, 248, 0.25)';
-        hdCtx.fillRect(0, groundY, W, H - groundY);
-        hdCtx.strokeStyle = '#7dd3fc';
-        hdCtx.lineWidth = 5;
-        hdCtx.beginPath(); hdCtx.moveTo(0, groundY); hdCtx.lineTo(W, groundY); hdCtx.stroke();
-
-        for (let i = obs.length - 1; i >= 0; i--) {
-          const o = obs[i];
-          o.x -= speed;
-          const oy = groundY - o.h;
-          hdCtx.fillStyle = '#fb7185';
-          hdCtx.shadowColor = '#fb7185';
-          hdCtx.shadowBlur = 16;
-          drawRoundedRect(hdCtx, o.x, oy, o.w, o.h, 10);
-          hdCtx.fill();
-          hdCtx.shadowBlur = 0;
-
-          if (runner.x + runner.w - 10 > o.x && runner.x + 10 < o.x + o.w && runner.y + runner.h - 6 > oy) {
-            stopped = true; cb.lose('Runner tripped on a laser pylon!'); return;
-          }
-          if (o.x + o.w < -40) obs.splice(i, 1);
-        }
-
-        const portalX = W - (dist - (targetDist - W + 320));
-        if (portalX < W + 100) {
-          hdCtx.fillStyle = '#34d399';
-          hdCtx.shadowColor = '#34d399';
-          hdCtx.shadowBlur = 30;
-          hdCtx.beginPath(); hdCtx.ellipse(portalX, groundY - 120, 42, 110, 0, 0, Math.PI * 2); hdCtx.fill();
-          hdCtx.shadowBlur = 0;
-        }
-
-        hdCtx.fillStyle = '#7dd3fc';
-        hdCtx.shadowColor = '#38bdf8';
-        hdCtx.shadowBlur = 20;
-        drawRoundedRect(hdCtx, runner.x, runner.y, runner.w, runner.h, 16);
-        hdCtx.fill();
-        hdCtx.shadowBlur = 0;
-
-        cb.obj(`Distance: ${Math.min(Math.floor(dist / 100), Math.floor(targetDist / 100))} / ${Math.floor(targetDist / 100)}m`);
-        drawHUDText(hdCtx, `⚡ ${Math.floor(dist / 100)}m / ${Math.floor(targetDist / 100)}m`);
-
-        if (dist >= targetDist) { stopped = true; cb.win(); return; }
-        animId = requestAnimationFrame(loop);
-      }
-      animId = requestAnimationFrame(loop);
-      return () => {
-        stopped = true;
-        cancelAnimationFrame(animId);
-        window.removeEventListener('keydown', onKey);
-        hdCanvas.removeEventListener('pointerdown', doJump);
-      };
-    }
-
-    // GAME 8: ASTRO ASTEROID BLAST
-    function initAstroBlast(level, cb) {
-      let animId, stopped = false;
-      const ship = { x: W / 2, y: H / 2, ang: 0, hp: 3 };
-      const target = 10 + level * 4;
-      let broken = 0, frame = 0;
-      const bullets = [], rocks = [];
-      cb.obj(`Meteors: 0 / ${target} | HP: 3`);
-
-      function loop(now) {
-        if (stopped) return;
-        frame++;
-        if (keys['ArrowLeft'] || keys['KeyA']) ship.x -= 10;
-        if (keys['ArrowRight'] || keys['KeyD']) ship.x += 10;
-        if (keys['ArrowUp'] || keys['KeyW']) ship.y -= 10;
-        if (keys['ArrowDown'] || keys['KeyS']) ship.y += 10;
-        ship.x = Math.max(80, Math.min(W - 80, ship.x));
-        ship.y = Math.max(80, Math.min(H - 80, ship.y));
-        ship.ang = Math.atan2(pointer.y - ship.y, pointer.x - ship.x);
-
-        if ((pointer.down || keys['Space']) && frame % 8 === 0) {
-          bullets.push({ x: ship.x, y: ship.y, vx: Math.cos(ship.ang) * 26, vy: Math.sin(ship.ang) * 26 });
-          playTone(700, 0.04, 'square', 0.05);
-        }
-
-        if (frame % Math.max(22, 50 - level * 3) === 0) {
-          const edge = Math.floor(Math.random() * 4);
-          let rx = 0, ry = 0;
-          if (edge === 0) { rx = Math.random() * W; ry = -50; }
-          else if (edge === 1) { rx = Math.random() * W; ry = H + 50; }
-          else if (edge === 2) { rx = -50; ry = Math.random() * H; }
-          else { rx = W + 50; ry = Math.random() * H; }
-          const a = Math.atan2(ship.y - ry, ship.x - rx);
-          const spd = 3.8 + level * 0.5;
-          rocks.push({ x: rx, y: ry, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd, r: 34 + Math.random() * 18 });
-        }
-
-        drawSkyStageBG(hdCtx, now * 0.001);
-
-        hdCtx.fillStyle = '#fbbf24';
-        for (let i = bullets.length - 1; i >= 0; i--) {
-          const b = bullets[i];
-          b.x += b.vx; b.y += b.vy;
-          hdCtx.beginPath(); hdCtx.arc(b.x, b.y, 9, 0, Math.PI * 2); hdCtx.fill();
-          if (b.x < -30 || b.x > W + 30 || b.y < -30 || b.y > H + 30) bullets.splice(i, 1);
-        }
-
-        for (let i = rocks.length - 1; i >= 0; i--) {
-          const r = rocks[i];
-          r.x += r.vx; r.y += r.vy;
-          let hit = false;
-          for (let j = bullets.length - 1; j >= 0; j--) {
-            if (Math.hypot(bullets[j].x - r.x, bullets[j].y - r.y) < r.r + 10) {
-              bullets.splice(j, 1);
-              rocks.splice(i, 1);
-              hit = true;
-              broken++;
-              playTone(360 + broken * 10, 0.07, 'triangle');
-              cb.obj(`Meteors: ${broken} / ${target} | HP: ${ship.hp}`);
-              if (broken >= target) { stopped = true; cb.win(); return; }
-              break;
-            }
-          }
-          if (hit) continue;
-
-          if (Math.hypot(r.x - ship.x, r.y - ship.y) < r.r + 32) {
-            rocks.splice(i, 1);
-            ship.hp--;
-            playTone(150, 0.2, 'sawtooth');
-            cb.obj(`Meteors: ${broken} / ${target} | HP: ${ship.hp}`);
-            if (ship.hp <= 0) { stopped = true; cb.lose('Asteroid impact shattered your shields!'); return; }
-            continue;
-          }
-
-          hdCtx.fillStyle = '#94a3b8';
-          hdCtx.strokeStyle = '#7dd3fc';
-          hdCtx.lineWidth = 4;
-          hdCtx.beginPath(); hdCtx.arc(r.x, r.y, r.r, 0, Math.PI * 2); hdCtx.fill(); hdCtx.stroke();
-        }
-
-        hdCtx.save();
-        hdCtx.translate(ship.x, ship.y);
-        hdCtx.rotate(ship.ang);
-        hdCtx.fillStyle = '#38bdf8';
-        hdCtx.shadowColor = '#7dd3fc';
-        hdCtx.shadowBlur = 20;
-        hdCtx.beginPath();
-        hdCtx.moveTo(46, 0);
-        hdCtx.lineTo(-30, -28);
-        hdCtx.lineTo(-16, 0);
-        hdCtx.lineTo(-30, 28);
-        hdCtx.closePath();
-        hdCtx.fill();
-        hdCtx.restore();
-        hdCtx.shadowBlur = 0;
-
-        drawHUDText(hdCtx, `❤️ ${ship.hp}   ☄️ ${broken}/${target}`);
-        animId = requestAnimationFrame(loop);
-      }
-      animId = requestAnimationFrame(loop);
-      return () => { stopped = true; cancelAnimationFrame(animId); };
-    }
-
-    // GAME 9: BUBBLE SKY POP
-    function initBubblePop(level, cb) {
-      let animId, stopped = false;
-      const target = 10 + level * 4;
-      let popped = 0, timeLeft = Math.max(18, 28 - Math.floor(level / 2));
-      let lastSec = performance.now(), frame = 0;
-      const bubbles = [];
-      cb.obj(`Bubbles: 0 / ${target} | Time: ${timeLeft}s`);
-
-      function onTap(e) {
-        if (stopped) return;
-        const rect = hdCanvas.getBoundingClientRect();
-        const cx = ((e.clientX - rect.left) / rect.width) * W;
-        const cy = ((e.clientY - rect.top) / rect.height) * H;
-        for (let i = bubbles.length - 1; i >= 0; i--) {
-          const b = bubbles[i];
-          if (Math.hypot(cx - b.x, cy - b.y) <= b.r + 16) {
-            bubbles.splice(i, 1);
-            if (b.mine) {
-              timeLeft = Math.max(0, timeLeft - 3);
-              playTone(160, 0.16, 'sawtooth');
-            } else {
-              popped += b.gold ? 2 : 1;
-              playTone(620 + popped * 15, 0.07, 'triangle');
-              if (popped >= target) { stopped = true; cb.win(); return; }
-            }
-            cb.obj(`Bubbles: ${popped} / ${target} | Time: ${timeLeft}s`);
-            break;
-          }
-        }
-      }
-      hdCanvas.addEventListener('pointerdown', onTap);
-
-      function loop(now) {
-        if (stopped) return;
-        frame++;
-        if (now - lastSec >= 1000) {
-          lastSec = now;
-          timeLeft--;
-          cb.obj(`Bubbles: ${popped} / ${target} | Time: ${timeLeft}s`);
-          if (timeLeft <= 0) { stopped = true; cb.lose('Time ran out before reaching the bubble target!'); return; }
-        }
-
-        if (frame % Math.max(14, 28 - level) === 0) {
-          const r = 42 + Math.random() * 28;
-          const isMine = Math.random() < 0.18;
-          const isGold = !isMine && Math.random() < 0.2;
-          bubbles.push({
-            x: 100 + Math.random() * (W - 200),
-            y: H + r,
-            vy: -(4 + level * 0.45 + Math.random() * 3),
-            r,
-            mine: isMine,
-            gold: isGold
-          });
-        }
-
-        drawSkyStageBG(hdCtx, now * 0.001);
-
-        for (let i = bubbles.length - 1; i >= 0; i--) {
-          const b = bubbles[i];
-          b.y += b.vy;
-          if (b.y < -b.r - 20) { bubbles.splice(i, 1); continue; }
-          const col = b.mine ? '#fb7185' : (b.gold ? '#fbbf24' : '#38bdf8');
-          hdCtx.fillStyle = b.mine ? 'rgba(251, 113, 133, 0.5)' : (b.gold ? 'rgba(251, 191, 36, 0.45)' : 'rgba(56, 189, 248, 0.35)');
-          hdCtx.strokeStyle = col;
-          hdCtx.lineWidth = 4;
-          hdCtx.shadowColor = col;
-          hdCtx.shadowBlur = 18;
-          hdCtx.beginPath(); hdCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2); hdCtx.fill(); hdCtx.stroke();
-          hdCtx.shadowBlur = 0;
-          if (b.mine) drawHUDText(hdCtx, '✕', b.x - 14, b.y + 12, '#fff', 32);
-          else if (b.gold) drawHUDText(hdCtx, '+2', b.x - 20, b.y + 12, '#fff', 30);
-        }
-
-        drawHUDText(hdCtx, `⏱️ ${timeLeft}s   🫧 ${popped}/${target}`);
-        animId = requestAnimationFrame(loop);
-      }
-      animId = requestAnimationFrame(loop);
-      return () => {
-        stopped = true;
-        cancelAnimationFrame(animId);
-        hdCanvas.removeEventListener('pointerdown', onTap);
-      };
-    }
-
-    // GAME 10: SKY NEON LUDO (AUTHENTIC 15x15 BOARD + DICE + SMART AI)
-    function initSkyLudo(level, cb) {
-      let animId, stopped = false;
-      const timers = [];
-      const S = 62, BX = 160, BY = 75;
-      const TRACK = [
-        [6,13],[6,12],[6,11],[6,10],[6,9],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8],[0,7],[0,6],
-        [1,6],[2,6],[3,6],[4,6],[5,6],[6,5],[6,4],[6,3],[6,2],[6,1],[6,0],[7,0],[8,0],
-        [8,1],[8,2],[8,3],[8,4],[8,5],[9,6],[10,6],[11,6],[12,6],[13,6],[14,6],[14,7],[14,8],
-        [13,8],[12,8],[11,8],[10,8],[9,8],[8,9],[8,10],[8,11],[8,12],[8,13],[8,14],[7,14],[6,14]
-      ];
-      const START_IDX = [0, 13, 26, 39];
-      const SAFE_TRACK = new Set([0, 8, 13, 21, 26, 34, 39, 47]);
-      const HOME_LANES = [
-        [[7,13],[7,12],[7,11],[7,10],[7,9],[7,7.9]], // 0: Blue (You)
-        [[1,7],[2,7],[3,7],[4,7],[5,7],[6.1,7]],     // 1: Red
-        [[7,1],[7,2],[7,3],[7,4],[7,5],[7,6.1]],     // 2: Gold
-        [[13,7],[12,7],[11,7],[10,7],[9,7],[7.9,7]]  // 3: Green
-      ];
-      const BASE_SLOTS = [
-        [[1.6,10.6],[3.4,10.6],[1.6,12.4],[3.4,12.4]], // Blue
-        [[1.6,1.6],[3.4,1.6],[1.6,3.4],[3.4,3.4]],     // Red
-        [[10.6,1.6],[12.4,1.6],[10.6,3.4],[12.4,3.4]], // Gold
-        [[10.6,10.6],[12.4,10.6],[10.6,12.4],[12.4,12.4]] // Green
-      ];
-      const P_INFO = [
-        { name: 'YOU (Sky Blue)', color: '#38bdf8', dark: '#0369a1' },
-        { name: 'BOT 1 (Rose Red)', color: '#fb7185', dark: '#9f1239' },
-        { name: 'BOT 2 (Solar Gold)', color: '#fbbf24', dark: '#92400e' },
-        { name: 'BOT 3 (Emerald)', color: '#34d399', dark: '#065f46' }
-      ];
-
-      const activePlayers = level === 1 ? [0, 2] : (level === 2 ? [0, 1, 2] : [0, 1, 2, 3]);
-      const targetHome = Math.min(1 + level, 4);
-      const tokens = [[], [], [], []];
-      activePlayers.forEach(p => {
-        tokens[p] = [0, 1, 2, 3].map(id => ({ id, pos: -1 }));
-      });
-
-      let turnPtr = 0;
-      let phase = 'ROLL'; // ROLL | ANIM | MOVE
-      let diceVal = 6;
-      let diceAnim = 0;
-      let statusMsg = 'Your Turn! Tap the Dice or press Space to roll.';
-      const diceBox = { x: 1210, y: 120, w: 560, h: 270 };
-
-      function getHomeCount(p) {
-        return tokens[p].filter(t => t.pos === 56).length;
-      }
-
-      function updateObj() {
-        cb.obj(`Your Home: ${getHomeCount(0)} / ${targetHome} Tokens`);
-      }
-      updateObj();
-
-      function getTokenCoords(p, tIdx) {
-        const pos = tokens[p][tIdx].pos;
-        if (pos === -1) {
-          const s = BASE_SLOTS[p][tIdx];
-          return { x: BX + (s[0] + 0.5) * S, y: BY + (s[1] + 0.5) * S };
-        }
-        if (pos <= 50) {
-          const cell = TRACK[(START_IDX[p] + pos) % 52];
-          return { x: BX + (cell[0] + 0.5) * S, y: BY + (cell[1] + 0.5) * S };
-        }
-        const hCell = HOME_LANES[p][pos - 51];
-        return { x: BX + (hCell[0] + 0.5) * S, y: BY + (hCell[1] + 0.5) * S };
-      }
-
-      function getValidTokens(p, val) {
-        const valid = [];
-        tokens[p].forEach((t, idx) => {
-          if (t.pos === -1 && val === 6) valid.push(idx);
-          else if (t.pos >= 0 && t.pos + val <= 56) valid.push(idx);
-        });
-        return valid;
-      }
-
-      function nextTurn() {
-        turnPtr = (turnPtr + 1) % activePlayers.length;
-        const curP = activePlayers[turnPtr];
-        phase = 'ROLL';
-        if (curP === 0) {
-          statusMsg = 'Your Turn! Tap the Dice or press Space.';
-        } else {
-          statusMsg = `${P_INFO[curP].name} is rolling...`;
-          timers.push(setTimeout(() => { if (!stopped) rollDice(); }, 520));
-        }
-      }
-
-      function executeMove(p, tIdx) {
-        const tok = tokens[p][tIdx];
-        let bonus = diceVal === 6;
-        if (tok.pos === -1) {
-          tok.pos = 0;
-          playTone(540, 0.09, 'triangle');
-        } else {
-          tok.pos += diceVal;
-          playTone(620 + tok.pos * 4, 0.08, 'triangle');
-          if (tok.pos === 56) {
-            bonus = true;
-            playTone(920, 0.16, 'triangle');
-          }
-        }
-
-        // Check capture on main track
-        if (tok.pos >= 0 && tok.pos <= 50) {
-          const gIdx = (START_IDX[p] + tok.pos) % 52;
-          if (!SAFE_TRACK.has(gIdx)) {
-            activePlayers.forEach(op => {
-              if (op === p) return;
-              tokens[op].forEach(ot => {
-                if (ot.pos >= 0 && ot.pos <= 50) {
-                  const ogIdx = (START_IDX[op] + ot.pos) % 52;
-                  if (ogIdx === gIdx) {
-                    ot.pos = -1;
-                    bonus = true;
-                    playTone(260, 0.2, 'sawtooth');
-                    statusMsg = `${P_INFO[p].name} captured a rival token! Bonus Roll!`;
-                  }
-                }
-              });
-            });
-          }
-        }
-
-        updateObj();
-        if (getHomeCount(p) >= targetHome) {
-          stopped = true;
-          if (p === 0) cb.win();
-          else cb.lose(`${P_INFO[p].name} reached Home first!`);
-          return;
-        }
-
-        if (bonus) {
-          phase = 'ROLL';
-          if (p === 0) statusMsg = 'Bonus Turn! Roll the Dice again!';
-          else {
-            statusMsg = `${P_INFO[p].name} got a Bonus Roll!`;
-            timers.push(setTimeout(() => { if (!stopped) rollDice(); }, 520));
-          }
-        } else {
-          nextTurn();
-        }
-      }
-
-      function pickAIMove(p, valid) {
-        for (const idx of valid) {
-          const cur = tokens[p][idx].pos;
-          const nxt = cur === -1 ? 0 : cur + diceVal;
-          if (nxt === 56) return idx;
-          if (nxt <= 50) {
-            const gIdx = (START_IDX[p] + nxt) % 52;
-            if (!SAFE_TRACK.has(gIdx)) {
-              for (const op of activePlayers) {
-                if (op === p) continue;
-                if (tokens[op].some(ot => ot.pos >= 0 && ot.pos <= 50 && ((START_IDX[op] + ot.pos) % 52) === gIdx)) {
-                  return idx;
-                }
-              }
-            }
-          }
-        }
-        const outIdx = valid.find(i => tokens[p][i].pos >= 0);
-        return outIdx !== undefined ? outIdx : valid[0];
-      }
-
-      function rollDice() {
-        if (stopped || phase !== 'ROLL') return;
-        const curP = activePlayers[turnPtr];
-        phase = 'ANIM';
-        diceAnim = 14;
-        playTone(420, 0.06, 'square', 0.08);
-        timers.push(setTimeout(() => {
-          if (stopped) return;
-          diceVal = 1 + Math.floor(Math.random() * 6);
-          diceAnim = 0;
-          const valid = getValidTokens(curP, diceVal);
-          if (valid.length === 0) {
-            statusMsg = `${P_INFO[curP].name} rolled ${diceVal} — No moves!`;
-            timers.push(setTimeout(() => { if (!stopped) nextTurn(); }, 700));
-            return;
-          }
-          if (curP === 0) {
-            phase = 'MOVE';
-            statusMsg = `You rolled ${diceVal}! Click a glowing Blue token.`;
-          } else {
-            statusMsg = `${P_INFO[curP].name} rolled ${diceVal}!`;
-            const pick = pickAIMove(curP, valid);
-            timers.push(setTimeout(() => { if (!stopped) executeMove(curP, pick); }, 450));
-          }
-        }, 320));
-      }
-
-      function onTap(e) {
-        if (stopped) return;
-        const curP = activePlayers[turnPtr];
-        if (curP !== 0) return;
-        const rect = hdCanvas.getBoundingClientRect();
-        const cx = ((e.clientX - rect.left) / rect.width) * W;
-        const cy = ((e.clientY - rect.top) / rect.height) * H;
-
-        if (phase === 'ROLL') {
-          if (cx >= diceBox.x && cx <= diceBox.x + diceBox.w && cy >= diceBox.y && cy <= diceBox.y + diceBox.h) {
-            rollDice();
-          }
-        } else if (phase === 'MOVE') {
-          const valid = getValidTokens(0, diceVal);
-          for (const idx of valid) {
-            const pt = getTokenCoords(0, idx);
-            if (Math.hypot(cx - pt.x, cy - pt.y) <= 44) {
-              executeMove(0, idx);
-              return;
-            }
-          }
-        }
-      }
-
-      function onKey(e) {
-        if (stopped || activePlayers[turnPtr] !== 0) return;
-        if (e.code === 'Space') {
-          if (phase === 'ROLL') rollDice();
-          else if (phase === 'MOVE') {
-            const valid = getValidTokens(0, diceVal);
-            if (valid.length === 1 || valid.every(i => tokens[0][i].pos === -1)) {
-              executeMove(0, valid[0]);
-            }
-          }
-        }
-      }
-
-      hdCanvas.addEventListener('pointerdown', onTap);
-      window.addEventListener('keydown', onKey);
-
-      function drawDiceFace(x, y, size, val) {
-        hdCtx.fillStyle = '#f8fafc';
-        hdCtx.strokeStyle = '#38bdf8';
-        hdCtx.lineWidth = 4;
-        hdCtx.shadowColor = '#38bdf8';
-        hdCtx.shadowBlur = 24;
-        drawRoundedRect(hdCtx, x, y, size, size, 24);
-        hdCtx.fill();
-        hdCtx.stroke();
-        hdCtx.shadowBlur = 0;
-
-        const pips = {
-          1: [[0.5,0.5]],
-          2: [[0.28,0.28],[0.72,0.72]],
-          3: [[0.28,0.28],[0.5,0.5],[0.72,0.72]],
-          4: [[0.28,0.28],[0.72,0.28],[0.28,0.72],[0.72,0.72]],
-          5: [[0.28,0.28],[0.72,0.28],[0.5,0.5],[0.28,0.72],[0.72,0.72]],
-          6: [[0.28,0.25],[0.72,0.25],[0.28,0.5],[0.72,0.5],[0.28,0.75],[0.72,0.75]]
-        }[val];
-        hdCtx.fillStyle = '#041b33';
-        pips.forEach(([px, py]) => {
-          hdCtx.beginPath();
-          hdCtx.arc(x + px * size, y + py * size, 12, 0, Math.PI * 2);
-          hdCtx.fill();
-        });
-      }
-
-      function loop(now) {
-        if (stopped) return;
-        drawSkyStageBG(hdCtx, now * 0.001);
-
-        // Draw Board Shell
-        hdCtx.fillStyle = 'rgba(4, 27, 51, 0.85)';
-        hdCtx.strokeStyle = 'rgba(125, 211, 252, 0.5)';
-        hdCtx.lineWidth = 4;
-        drawRoundedRect(hdCtx, BX - 12, BY - 12, S * 15 + 24, S * 15 + 24, 24);
-        hdCtx.fill();
-        hdCtx.stroke();
-
-        // Draw Track Cells
-        TRACK.forEach(([cx, cy], idx) => {
-          let fill = 'rgba(186, 230, 253, 0.14)';
-          if (idx === 0) fill = P_INFO[0].color;
-          else if (idx === 13) fill = P_INFO[1].color;
-          else if (idx === 26) fill = P_INFO[2].color;
-          else if (idx === 39) fill = P_INFO[3].color;
-          hdCtx.fillStyle = fill;
-          hdCtx.strokeStyle = 'rgba(125, 211, 252, 0.35)';
-          hdCtx.lineWidth = 2;
-          hdCtx.fillRect(BX + cx * S, BY + cy * S, S, S);
-          hdCtx.strokeRect(BX + cx * S, BY + cy * S, S, S);
-          if (SAFE_TRACK.has(idx)) {
-            drawHUDText(hdCtx, '★', BX + cx * S + 16, BY + cy * S + 43, '#ffffff', 32);
-          }
-        });
-
-        // Draw Home Lanes
-        HOME_LANES.forEach((lane, p) => {
-          for (let i = 0; i < 5; i++) {
-            const [cx, cy] = lane[i];
-            hdCtx.fillStyle = P_INFO[p].color;
-            hdCtx.globalAlpha = 0.72;
-            hdCtx.fillRect(BX + cx * S, BY + cy * S, S, S);
-            hdCtx.globalAlpha = 1;
-            hdCtx.strokeStyle = '#ffffff';
-            hdCtx.lineWidth = 1.5;
-            hdCtx.strokeRect(BX + cx * S, BY + cy * S, S, S);
-          }
-        });
-
-        // Draw 4 Home Bases
-        const bases = [
-          { p: 0, x: 0, y: 9 },
-          { p: 1, x: 0, y: 0 },
-          { p: 2, x: 9, y: 0 },
-          { p: 3, x: 9, y: 9 }
-        ];
-        bases.forEach(b => {
-          hdCtx.fillStyle = P_INFO[b.p].dark;
-          hdCtx.strokeStyle = P_INFO[b.p].color;
-          hdCtx.lineWidth = 4;
-          drawRoundedRect(hdCtx, BX + b.x * S + 4, BY + b.y * S + 4, S * 6 - 8, S * 6 - 8, 20);
-          hdCtx.fill();
-          hdCtx.stroke();
-
-          hdCtx.fillStyle = 'rgba(255,255,255,0.12)';
-          drawRoundedRect(hdCtx, BX + (b.x + 1) * S, BY + (b.y + 1) * S, S * 4, S * 4, 16);
-          hdCtx.fill();
-
-          BASE_SLOTS[b.p].forEach(([sx, sy]) => {
-            hdCtx.fillStyle = 'rgba(4,27,51,0.7)';
-            hdCtx.beginPath();
-            hdCtx.arc(BX + (sx + 0.5) * S, BY + (sy + 0.5) * S, 22, 0, Math.PI * 2);
-            hdCtx.fill();
-          });
-        });
-
-        // Center Home Triangles
-        const cX = BX + 7.5 * S, cY = BY + 7.5 * S;
-        const x0 = BX + 6 * S, y0 = BY + 6 * S, x1 = BX + 9 * S, y1 = BY + 9 * S;
-        const tris = [
-          { c: P_INFO[0].color, pts: [[x0,y1],[x1,y1],[cX,cY]] },
-          { c: P_INFO[1].color, pts: [[x0,y0],[x0,y1],[cX,cY]] },
-          { c: P_INFO[2].color, pts: [[x0,y0],[x1,y0],[cX,cY]] },
-          { c: P_INFO[3].color, pts: [[x1,y0],[x1,y1],[cX,cY]] }
-        ];
-        tris.forEach(tr => {
-          hdCtx.fillStyle = tr.c;
-          hdCtx.beginPath();
-          hdCtx.moveTo(tr.pts[0][0], tr.pts[0][1]);
-          hdCtx.lineTo(tr.pts[1][0], tr.pts[1][1]);
-          hdCtx.lineTo(tr.pts[2][0], tr.pts[2][1]);
-          hdCtx.closePath();
-          hdCtx.fill();
-          hdCtx.strokeStyle = '#041b33';
-          hdCtx.lineWidth = 2;
-          hdCtx.stroke();
-        });
-
-        // Draw Tokens
-        const curP = activePlayers[turnPtr];
-        const validSet = (curP === 0 && phase === 'MOVE') ? new Set(getValidTokens(0, diceVal)) : new Set();
-        activePlayers.forEach(p => {
-          tokens[p].forEach((tok, idx) => {
-            const pt = getTokenCoords(p, idx);
-            const isValid = p === 0 && validSet.has(idx);
-            if (isValid) {
-              const pulse = 28 + Math.sin(now * 0.012) * 5;
-              hdCtx.strokeStyle = '#ffffff';
-              hdCtx.lineWidth = 5;
-              hdCtx.beginPath();
-              hdCtx.arc(pt.x, pt.y, pulse, 0, Math.PI * 2);
-              hdCtx.stroke();
-            }
-            hdCtx.fillStyle = P_INFO[p].color;
-            hdCtx.shadowColor = P_INFO[p].color;
-            hdCtx.shadowBlur = isValid ? 26 : 12;
-            hdCtx.beginPath();
-            hdCtx.arc(pt.x, pt.y, 20, 0, Math.PI * 2);
-            hdCtx.fill();
-            hdCtx.shadowBlur = 0;
-            hdCtx.strokeStyle = '#ffffff';
-            hdCtx.lineWidth = 3;
-            hdCtx.stroke();
-            hdCtx.fillStyle = '#041b33';
-            hdCtx.beginPath();
-            hdCtx.arc(pt.x, pt.y, 8, 0, Math.PI * 2);
-            hdCtx.fill();
-          });
-        });
-
-        // Right Side Ludo HUD & Dice Card
-        hdCtx.fillStyle = 'rgba(4, 27, 51, 0.78)';
-        hdCtx.strokeStyle = P_INFO[curP].color;
-        hdCtx.lineWidth = 3;
-        drawRoundedRect(hdCtx, diceBox.x, diceBox.y, diceBox.w, diceBox.h, 24);
-        hdCtx.fill();
-        hdCtx.stroke();
-
-        const shownVal = diceAnim > 0 ? (1 + Math.floor((now / 60) % 6)) : diceVal;
-        drawDiceFace(diceBox.x + 36, diceBox.y + 55, 160, shownVal);
-        drawHUDText(hdCtx, P_INFO[curP].name, diceBox.x + 225, diceBox.y + 110, P_INFO[curP].color, 30);
-        drawHUDText(hdCtx, phase === 'ROLL' && curP === 0 ? 'TAP HERE TO ROLL!' : `Rolled: ${diceVal}`, diceBox.x + 225, diceBox.y + 165, '#ffffff', 28);
-
-        // Status & Scoreboard
-        hdCtx.fillStyle = 'rgba(4, 27, 51, 0.72)';
-        hdCtx.strokeStyle = 'rgba(125, 211, 252, 0.4)';
-        hdCtx.lineWidth = 2;
-        drawRoundedRect(hdCtx, 1210, 420, 560, 570, 24);
-        hdCtx.fill();
-        hdCtx.stroke();
-
-        drawHUDText(hdCtx, '🎲 SKY NEON LUDO', 1245, 480, '#7dd3fc', 34);
-        drawHUDText(hdCtx, statusMsg.slice(0, 40), 1245, 535, '#fbbf24', 24);
-        if (statusMsg.length > 40) drawHUDText(hdCtx, statusMsg.slice(40), 1245, 568, '#fbbf24', 24);
-        drawHUDText(hdCtx, `Goal: First to get ${targetHome} tokens Home wins!`, 1245, 625, '#6ee7b7', 24);
-
-        activePlayers.forEach((p, i) => {
-          const y = 690 + i * 70;
-          hdCtx.fillStyle = 'rgba(255,255,255,0.08)';
-          drawRoundedRect(hdCtx, 1245, y - 34, 490, 54, 14);
-          hdCtx.fill();
-          drawHUDText(hdCtx, `${P_INFO[p].name}`, 1265, y + 2, P_INFO[p].color, 25);
-          drawHUDText(hdCtx, `🏠 ${getHomeCount(p)} / ${targetHome}`, 1605, y + 2, '#ffffff', 26);
-        });
-
-        animId = requestAnimationFrame(loop);
-      }
-      animId = requestAnimationFrame(loop);
-      return () => {
-        stopped = true;
-        cancelAnimationFrame(animId);
-        timers.forEach(clearTimeout);
-        hdCanvas.removeEventListener('pointerdown', onTap);
-        window.removeEventListener('keydown', onKey);
-      };
-    }
-
-    // GAME 11: CYBER AIR HOCKEY
-    function initAirHockey(level, cb) {
-      let animId, stopped = false;
-      const targetGoals = 3 + Math.min(level, 4);
-      let myScore = 0, aiScore = 0;
-      const goalTop = H / 2 - 190, goalBot = H / 2 + 190;
-      const me = { x: 260, y: H / 2, vx: 0, vy: 0, r: 48 };
-      const ai = { x: W - 260, y: H / 2, vx: 0, vy: 0, r: 48 };
-      const puck = { x: W / 2, y: H / 2, vx: -10, vy: 6, r: 30 };
-      cb.obj(`Score: YOU 0 - 0 AI (First to ${targetGoals})`);
-
-      function resetPuck(dir) {
-        puck.x = W / 2; puck.y = H / 2;
-        puck.vx = dir * 10; puck.vy = (Math.random() - 0.5) * 10;
-      }
-
-      function collideMallet(m) {
-        const dx = puck.x - m.x, dy = puck.y - m.y;
-        const dist = Math.hypot(dx, dy);
-        const minD = puck.r + m.r;
-        if (dist < minD && dist > 0.001) {
-          const nx = dx / dist, ny = dy / dist;
-          puck.x = m.x + nx * (minD + 2);
-          puck.y = m.y + ny * (minD + 2);
-          puck.vx = nx * 19 + m.vx * 0.45;
-          puck.vy = ny * 19 + m.vy * 0.45;
-          const spd = Math.hypot(puck.vx, puck.vy);
-          if (spd > 28) { puck.vx = (puck.vx / spd) * 28; puck.vy = (puck.vy / spd) * 28; }
-          playTone(540, 0.05, 'triangle');
-        }
-      }
-
-      function loop(now) {
-        if (stopped) return;
-        const prevX = me.x, prevY = me.y;
-        if (keys['ArrowLeft'] || keys['KeyA']) me.x -= 18;
-        if (keys['ArrowRight'] || keys['KeyD']) me.x += 18;
-        if (keys['ArrowUp'] || keys['KeyW']) me.y -= 18;
-        if (keys['ArrowDown'] || keys['KeyS']) me.y += 18;
-        if (pointer.active) {
-          me.x += (Math.min(W / 2 - me.r - 10, pointer.x) - me.x) * 0.28;
-          me.y += (pointer.y - me.y) * 0.28;
-        }
-        me.x = Math.max(me.r + 20, Math.min(W / 2 - me.r - 10, me.x));
-        me.y = Math.max(me.r + 20, Math.min(H - me.r - 20, me.y));
-        me.vx = me.x - prevX; me.vy = me.y - prevY;
-
-        // AI Movement
-        const aiSpd = 9 + level * 1.4;
-        const targetX = puck.x > W / 2 ? Math.min(W - ai.r - 30, Math.max(W / 2 + ai.r + 20, puck.x + 20)) : W - 240;
-        const targetY = puck.x > W / 2 - 200 ? puck.y : H / 2;
-        const adx = targetX - ai.x, ady = targetY - ai.y;
-        const adist = Math.hypot(adx, ady);
-        if (adist > 1) {
-          ai.vx = (adx / adist) * Math.min(aiSpd, adist);
-          ai.vy = (ady / adist) * Math.min(aiSpd, adist);
-          ai.x += ai.vx; ai.y += ai.vy;
-        }
-        ai.x = Math.max(W / 2 + ai.r + 10, Math.min(W - ai.r - 20, ai.x));
-        ai.y = Math.max(ai.r + 20, Math.min(H - ai.r - 20, ai.y));
-
-        puck.x += puck.vx; puck.y += puck.vy;
-        puck.vx *= 0.996; puck.vy *= 0.996;
-
-        if (puck.y - puck.r < 20) { puck.y = 20 + puck.r; puck.vy *= -1; playTone(320, 0.04); }
-        if (puck.y + puck.r > H - 20) { puck.y = H - 20 - puck.r; puck.vy *= -1; playTone(320, 0.04); }
-
-        // Goals or Side Walls
-        if (puck.x - puck.r < 20) {
-          if (puck.y > goalTop && puck.y < goalBot) {
-            aiScore++;
-            playTone(180, 0.22, 'sawtooth');
-            cb.obj(`Score: YOU ${myScore} - ${aiScore} AI (First to ${targetGoals})`);
-            if (aiScore >= targetGoals) { stopped = true; cb.lose('AI Striker won the hockey match!'); return; }
-            resetPuck(1);
-          } else { puck.x = 20 + puck.r; puck.vx *= -1; playTone(320, 0.04); }
-        }
-        if (puck.x + puck.r > W - 20) {
-          if (puck.y > goalTop && puck.y < goalBot) {
-            myScore++;
-            playTone(760, 0.16, 'triangle');
-            cb.obj(`Score: YOU ${myScore} - ${aiScore} AI (First to ${targetGoals})`);
-            if (myScore >= targetGoals) { stopped = true; cb.win(); return; }
-            resetPuck(-1);
-          } else { puck.x = W - 20 - puck.r; puck.vx *= -1; playTone(320, 0.04); }
-        }
-
-        collideMallet(me);
-        collideMallet(ai);
-
-        drawSkyStageBG(hdCtx, now * 0.001);
-        // Rink Lines
-        hdCtx.strokeStyle = 'rgba(125, 211, 252, 0.55)';
-        hdCtx.lineWidth = 6;
-        drawRoundedRect(hdCtx, 20, 20, W - 40, H - 40, 30);
-        hdCtx.stroke();
-        hdCtx.beginPath(); hdCtx.moveTo(W / 2, 20); hdCtx.lineTo(W / 2, H - 20); hdCtx.stroke();
-        hdCtx.beginPath(); hdCtx.arc(W / 2, H / 2, 140, 0, Math.PI * 2); hdCtx.stroke();
-
-        // Goal Slots
-        hdCtx.fillStyle = '#38bdf8'; hdCtx.fillRect(10, goalTop, 20, goalBot - goalTop);
-        hdCtx.fillStyle = '#fb7185'; hdCtx.fillRect(W - 30, goalTop, 20, goalBot - goalTop);
-
-        // Puck & Mallets
-        hdCtx.shadowBlur = 22;
-        hdCtx.fillStyle = '#fbbf24'; hdCtx.shadowColor = '#fbbf24';
-        hdCtx.beginPath(); hdCtx.arc(puck.x, puck.y, puck.r, 0, Math.PI * 2); hdCtx.fill();
-
-        hdCtx.fillStyle = '#38bdf8'; hdCtx.shadowColor = '#38bdf8';
-        hdCtx.beginPath(); hdCtx.arc(me.x, me.y, me.r, 0, Math.PI * 2); hdCtx.fill();
-        hdCtx.strokeStyle = '#ffffff'; hdCtx.lineWidth = 5; hdCtx.stroke();
-
-        hdCtx.fillStyle = '#fb7185'; hdCtx.shadowColor = '#fb7185';
-        hdCtx.beginPath(); hdCtx.arc(ai.x, ai.y, ai.r, 0, Math.PI * 2); hdCtx.fill();
-        hdCtx.strokeStyle = '#ffffff'; hdCtx.lineWidth = 5; hdCtx.stroke();
-        hdCtx.shadowBlur = 0;
-
-        drawHUDText(hdCtx, `YOU ${myScore}`, W / 2 - 220, 80, '#7dd3fc', 44);
-        drawHUDText(hdCtx, `${aiScore} AI`, W / 2 + 110, 80, '#fb7185', 44);
-        animId = requestAnimationFrame(loop);
-      }
-      animId = requestAnimationFrame(loop);
-      return () => { stopped = true; cancelAnimationFrame(animId); };
-    }
-
-    // GAME 12: TURBO SKY RACER
-    function initTurboRacer(level, cb) {
-      let animId, stopped = false;
-      const lanes = [560, 810, 1060, 1310];
-      let laneIdx = 1, carX = lanes[1], carY = H - 170;
-      let hp = 3, dist = 0, targetDist = 3200 + level * 1100;
-      let frame = 0, roadOffset = 0, leftLatch = false, rightLatch = false;
-      const traffic = [], nitros = [];
-      cb.obj(`Distance: 0 / ${Math.floor(targetDist / 100)}m | HP: 3`);
-
-      function onTap(e) {
-        if (stopped) return;
-        const rect = hdCanvas.getBoundingClientRect();
-        const cx = ((e.clientX - rect.left) / rect.width) * W;
-        if (cx < carX) laneIdx = Math.max(0, laneIdx - 1);
-        else laneIdx = Math.min(3, laneIdx + 1);
-      }
-      hdCanvas.addEventListener('pointerdown', onTap);
-
-      function loop(now) {
-        if (stopped) return;
-        frame++;
-        const speed = 15 + level * 1.4;
-        dist += speed;
-        roadOffset = (roadOffset + speed * 1.6) % 140;
-
-        if ((keys['ArrowLeft'] || keys['KeyA']) && !leftLatch) { laneIdx = Math.max(0, laneIdx - 1); leftLatch = true; }
-        if (!keys['ArrowLeft'] && !keys['KeyA']) leftLatch = false;
-        if ((keys['ArrowRight'] || keys['KeyD']) && !rightLatch) { laneIdx = Math.min(3, laneIdx + 1); rightLatch = true; }
-        if (!keys['ArrowRight'] && !keys['KeyD']) rightLatch = false;
-
-        carX += (lanes[laneIdx] - carX) * 0.24;
-
-        if (frame % Math.max(18, 42 - level * 2) === 0) {
-          const l = Math.floor(Math.random() * 4);
-          traffic.push({ x: lanes[l], y: -140, vy: 8 + level * 0.8 + Math.random() * 4, col: Math.random() > 0.5 ? '#fb7185' : '#a78bfa' });
-        }
-        if (frame % 75 === 0) {
-          nitros.push({ x: lanes[Math.floor(Math.random() * 4)], y: -80, vy: 11 + level * 0.7 });
-        }
-
-        drawSkyStageBG(hdCtx, now * 0.001);
-
-        // 4-Lane Highway
-        hdCtx.fillStyle = 'rgba(2, 16, 36, 0.85)';
-        hdCtx.fillRect(435, 0, 1000, H);
-        hdCtx.strokeStyle = '#38bdf8';
-        hdCtx.lineWidth = 6;
-        hdCtx.beginPath(); hdCtx.moveTo(435, 0); hdCtx.lineTo(435, H); hdCtx.moveTo(1435, 0); hdCtx.lineTo(1435, H); hdCtx.stroke();
-
-        hdCtx.strokeStyle = 'rgba(186, 230, 253, 0.35)';
-        hdCtx.lineWidth = 4;
-        for (let lx of [685, 935, 1185]) {
-          for (let y = roadOffset - 140; y < H; y += 140) {
-            hdCtx.beginPath(); hdCtx.moveTo(lx, y); hdCtx.lineTo(lx, y + 75); hdCtx.stroke();
-          }
-        }
-
-        // Nitros
-        for (let i = nitros.length - 1; i >= 0; i--) {
-          const n = nitros[i];
-          n.y += n.vy;
-          hdCtx.fillStyle = '#fbbf24';
-          hdCtx.shadowColor = '#fbbf24'; hdCtx.shadowBlur = 20;
-          hdCtx.beginPath(); hdCtx.arc(n.x, n.y, 26, 0, Math.PI * 2); hdCtx.fill();
-          hdCtx.shadowBlur = 0;
-          drawHUDText(hdCtx, '⚡', n.x - 16, n.y + 11, '#041b33', 28);
-          if (Math.hypot(n.x - carX, n.y - carY) < 70) {
-            nitros.splice(i, 1);
-            dist += 260;
-            playTone(760, 0.1, 'triangle');
-          } else if (n.y > H + 80) nitros.splice(i, 1);
-        }
-
-        // Traffic Cars
-        for (let i = traffic.length - 1; i >= 0; i--) {
-          const t = traffic[i];
-          t.y += t.vy;
-          hdCtx.fillStyle = t.col;
-          drawRoundedRect(hdCtx, t.x - 45, t.y - 75, 90, 150, 20);
-          hdCtx.fill();
-          hdCtx.fillStyle = '#041b33';
-          drawRoundedRect(hdCtx, t.x - 32, t.y + 10, 64, 34, 8);
-          hdCtx.fill();
-
-          if (Math.abs(t.x - carX) < 76 && Math.abs(t.y - carY) < 130) {
-            traffic.splice(i, 1);
-            hp--;
-            playTone(150, 0.22, 'sawtooth');
-            if (hp <= 0) { stopped = true; cb.lose('Turbo Car wrecked in neon traffic!'); return; }
-          } else if (t.y > H + 120) traffic.splice(i, 1);
-        }
-
-        // Player Car
-        hdCtx.fillStyle = '#38bdf8';
-        hdCtx.shadowColor = '#7dd3fc'; hdCtx.shadowBlur = 24;
-        drawRoundedRect(hdCtx, carX - 46, carY - 78, 92, 156, 22);
-        hdCtx.fill();
-        hdCtx.shadowBlur = 0;
-        hdCtx.fillStyle = '#041b33';
-        drawRoundedRect(hdCtx, carX - 32, carY - 46, 64, 42, 10);
-        hdCtx.fill();
-
-        const curM = Math.min(Math.floor(dist / 100), Math.floor(targetDist / 100));
-        const maxM = Math.floor(targetDist / 100);
-        cb.obj(`Distance: ${curM} / ${maxM}m | HP: ${hp}`);
-        drawHUDText(hdCtx, `❤️ ${hp}   🏎️ ${curM}m / ${maxM}m`);
-
-        if (dist >= targetDist) { stopped = true; cb.win(); return; }
-        animId = requestAnimationFrame(loop);
-      }
-      animId = requestAnimationFrame(loop);
-      return () => {
-        stopped = true;
-        cancelAnimationFrame(animId);
-        hdCanvas.removeEventListener('pointerdown', onTap);
-      };
-    }
-
-    // GAME 13: SKY BLADE SLICER
-    function initSkyBlade(level, cb) {
-      let animId, stopped = false;
-      const target = 12 + level * 4;
-      let sliced = 0, lives = 3, frame = 0;
-      const objs = [], trail = [], sparks = [];
-      cb.obj(`Sliced: 0 / ${target} | Lives: 3`);
-
-      function loop(now) {
-        if (stopped) return;
-        frame++;
-
-        if (pointer.down || pointer.active) {
-          if (pointer.down) {
-            trail.push({ x: pointer.x, y: pointer.y, life: 1 });
-          }
-        }
-
-        if (frame % Math.max(20, 44 - level * 2) === 0) {
-          const isBomb = Math.random() < Math.min(0.18 + level * 0.02, 0.34);
-          const x = 260 + Math.random() * (W - 520);
-          objs.push({
-            x, y: H + 60,
-            vx: (W / 2 - x) * 0.012 + (Math.random() - 0.5) * 6,
-            vy: -(24 + Math.random() * 6),
-            r: 46,
-            bomb: isBomb,
-            gold: !isBomb && Math.random() < 0.22
-          });
-        }
-
-        drawSkyStageBG(hdCtx, now * 0.001);
-
-        for (let i = objs.length - 1; i >= 0; i--) {
-          const o = objs[i];
-          o.x += o.vx; o.y += o.vy; o.vy += 0.48;
-
-          if (pointer.down && Math.hypot(pointer.x - o.x, pointer.y - o.y) <= o.r + 32) {
-            objs.splice(i, 1);
-            if (o.bomb) {
-              lives--;
-              playTone(140, 0.22, 'sawtooth');
-              cb.obj(`Sliced: ${sliced} / ${target} | Lives: ${lives}`);
-              if (lives <= 0) { stopped = true; cb.lose('Sliced too many shock bombs!'); return; }
-            } else {
-              sliced += o.gold ? 2 : 1;
-              playTone(680 + sliced * 14, 0.07, 'triangle');
-              for (let k = 0; k < 10; k++) {
-                sparks.push({ x: o.x, y: o.y, vx: (Math.random() - 0.5) * 16, vy: (Math.random() - 0.5) * 16, life: 1, col: o.gold ? '#fbbf24' : '#7dd3fc' });
-              }
-              cb.obj(`Sliced: ${sliced} / ${target} | Lives: ${lives}`);
-              if (sliced >= target) { stopped = true; cb.win(); return; }
-            }
-            continue;
-          }
-
-          if (o.y > H + 120) { objs.splice(i, 1); continue; }
-
-          hdCtx.shadowBlur = 20;
-          if (o.bomb) {
-            hdCtx.fillStyle = '#fb7185'; hdCtx.shadowColor = '#fb7185';
-            hdCtx.beginPath(); hdCtx.arc(o.x, o.y, o.r, 0, Math.PI * 2); hdCtx.fill();
-            hdCtx.shadowBlur = 0;
-            drawHUDText(hdCtx, '💣', o.x - 24, o.y + 14, '#fff', 40);
-          } else {
-            const col = o.gold ? '#fbbf24' : '#38bdf8';
-            hdCtx.fillStyle = col; hdCtx.shadowColor = col;
-            hdCtx.beginPath();
-            hdCtx.moveTo(o.x, o.y - o.r);
-            hdCtx.lineTo(o.x + o.r * 0.8, o.y);
-            hdCtx.lineTo(o.x, o.y + o.r);
-            hdCtx.lineTo(o.x - o.r * 0.8, o.y);
-            hdCtx.closePath();
-            hdCtx.fill();
-            hdCtx.shadowBlur = 0;
-          }
-        }
-
-        // Blade Trail
-        for (let i = trail.length - 1; i >= 0; i--) {
-          trail[i].life -= 0.08;
-          if (trail[i].life <= 0) trail.splice(i, 1);
-        }
-        if (trail.length > 1) {
-          hdCtx.strokeStyle = '#ffffff';
-          hdCtx.lineWidth = 10;
-          hdCtx.lineCap = 'round';
-          hdCtx.beginPath();
-          hdCtx.moveTo(trail[0].x, trail[0].y);
-          for (let i = 1; i < trail.length; i++) hdCtx.lineTo(trail[i].x, trail[i].y);
-          hdCtx.stroke();
-        }
-
-        for (let i = sparks.length - 1; i >= 0; i--) {
-          const s = sparks[i];
-          s.x += s.vx; s.y += s.vy; s.life -= 0.05;
-          if (s.life <= 0) { sparks.splice(i, 1); continue; }
-          hdCtx.fillStyle = s.col;
-          hdCtx.globalAlpha = s.life;
-          hdCtx.fillRect(s.x, s.y, 9, 9);
-          hdCtx.globalAlpha = 1;
-        }
-
-        drawHUDText(hdCtx, `❤️ ${lives}   ⚔️ ${sliced}/${target}`);
-        animId = requestAnimationFrame(loop);
-      }
-      animId = requestAnimationFrame(loop);
-      return () => { stopped = true; cancelAnimationFrame(animId); };
-    }
-
-    /* ============================================================
-       7. INITIALIZE APP
-    ============================================================ */
+    document.getElementById('gate-account-number').value = appState.user?.accountNumber || generateAccountNumber();
+    document.documentElement.setAttribute('data-theme', appState.theme || 'sky');
     updateWalletUI();
+    updateUserUI();
     renderGamesGrid();
   </script>
 </body>
